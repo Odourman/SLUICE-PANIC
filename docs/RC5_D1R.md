@@ -1,0 +1,1 @@
+D1 generator assertion failed because BankUsedEnd is appended by the frozen build generator after overlay evaluation. D1R appends bank1 glyph data directly before the generated end marker; no visual or gameplay change. CI 46161568298 retained.
