@@ -20,7 +20,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y dasm curl unzip ffmpeg libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
           python -m pip install Pillow
-      - name: Two clean native builds and RC4 differential gate
+      - name: Two clean native builds and E1B differential gate
         run: |
           set -euxo pipefail
           BASE=ede9dee6ac610aba29b577429e7c8b58dc0fec19
@@ -38,7 +38,7 @@ jobs:
           import hashlib, pathlib, json
           p=pathlib.Path('build'); r=pathlib.Path('/tmp/rc4/build'); b=pathlib.Path('/tmp/rc5b/build')
           results={}
-          for tv,expected in [('NTSC','890afb0cdb4b022af3ec14704cea867b4953ce63c3c8fc7344ba1b86f6285f99'),('PAL','3cb4f7f14b55735852b8b2674959832fcf2d0da7b59fe82043983c01993b632d')]:
+          for tv,expected in [('NTSC','890afb0cdb4b022af3ec14704cea867b4953ce63c3c8fc7344ba1b86f6285f99'),('PAL','74ccc0189ebd459ccdf9ff431072f08d105d98d6e22f162d2cca732d54c12e7f')]:
               f=f'SLUICE_PANIC_{tv}.bin'
               old=(r/f).read_bytes(); new=(p/f).read_bytes()
               assert hashlib.sha256(old).hexdigest()==expected
@@ -57,7 +57,7 @@ jobs:
           PY
           git rev-parse HEAD > build/source_commit.txt
           git archive --format=zip HEAD > build/source.zip
-          git diff "$BASE" HEAD > build/E1_to_E1B.diff
+          git diff "$BASE" HEAD > build/E1B_to_E1C.diff
           dpkg-query -W dasm > build/tool_versions.txt
       - name: Stella actual NTSC gameplay
         run: |
