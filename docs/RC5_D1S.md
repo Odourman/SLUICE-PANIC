@@ -1,0 +1,1 @@
+D1R native bank1 placement guard ERR at line 1064 (CI 46161674110). D1S relocates static text tables to page FB00, allowing alternative prep code to use F700–F8FF; sprite page F900 and glyph page FA00 preserved. Rebuild and actual raster/text gate.
