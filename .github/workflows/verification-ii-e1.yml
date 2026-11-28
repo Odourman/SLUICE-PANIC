@@ -1,0 +1,44 @@
+name: Verification II E1 independent native build
+on:
+  push:
+    branches: [verification/rc5-e1-independent-final]
+    paths: ['.github/workflows/verification-ii-e1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build exact frozen E1 twice
+        shell: bash
+        run: |
+          set -euxo pipefail
+          ref=2eb0f79775c4410b466032de6ac38a83516df54e
+          mkdir -p /tmp/v2a /tmp/v2b evidence
+          git archive "$ref" | tar -x -C /tmp/v2a
+          git archive "$ref" | tar -x -C /tmp/v2b
+          sudo apt-get update
+          sudo apt-get install -y dasm
+          dpkg-query -W dasm > evidence/versions.txt
+          git rev-parse "$ref" > evidence/source_commit.txt
+          (cd /tmp/v2a && python tools/build_rc5_e1.py build) | tee evidence/a.log
+          (cd /tmp/v2b && python tools/build_rc5_e1.py build) | tee evidence/b.log
+          for n in 0 1 2 3; do
+            for ext in bin lst sym; do cmp "/tmp/v2a/build/NTSC_bank$n.$ext" "/tmp/v2b/build/NTSC_bank$n.$ext"; done
+            cmp "/tmp/v2a/build/bank$n.asm" "/tmp/v2b/build/bank$n.asm"
+          done
+          cp -a /tmp/v2a/build/NTSC* /tmp/v2a/build/bank*.asm /tmp/v2a/build/SLUICE_PANIC_NTSC.bin evidence/
+          cmp /tmp/v2a/build/SLUICE_PANIC_NTSC.bin /tmp/v2b/build/SLUICE_PANIC_NTSC.bin
+          echo '698711fbbb8f2a0c71fe86464890d3be35cba312e1df4cdff7653a6adb71bec4  evidence/SLUICE_PANIC_NTSC.bin' | sha256sum -c
+          (cd evidence && sha256sum NTSC_bank*.bin SLUICE_PANIC_NTSC.bin > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VERIFICATION_II_NATIVE_E1
+          path: evidence/
