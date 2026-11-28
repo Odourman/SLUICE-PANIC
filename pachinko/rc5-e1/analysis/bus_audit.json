@@ -1,0 +1,293 @@
+{
+  "counts": {
+    "files": 22,
+    "bus_accesses": 140737,
+    "alias_semantic_reads": 4269,
+    "alias_writes": 1094,
+    "reserved_mirror_writes": 0,
+    "direct_stack_reserve_writes": 0,
+    "stack_mirror_writes": 458
+  },
+  "alias_reads_by_owner": {
+    "hud": 360,
+    "lane": 3724,
+    "text": 65,
+    "best": 120
+  },
+  "alias_sites": {
+    "b2:f05b:a8:W": 6,
+    "b2:f065:a9:W": 6,
+    "b2:f071:aa:W": 6,
+    "b2:f07b:ab:W": 6,
+    "b2:f087:ac:W": 6,
+    "b2:f091:ad:W": 6,
+    "b2:f095:a8:R": 30,
+    "b2:f09d:a9:R": 30,
+    "b2:f0a2:aa:R": 30,
+    "b2:f0aa:ab:R": 30,
+    "b2:f0b2:ac:R": 30,
+    "b2:f0b7:ad:R": 30,
+    "b2:f0bf:a8:R": 30,
+    "b2:f0bf:a8:W": 60,
+    "b2:f0c1:a9:R": 30,
+    "b2:f0c1:a9:W": 60,
+    "b2:f0c3:aa:R": 30,
+    "b2:f0c3:aa:W": 60,
+    "b2:f0c5:ab:R": 30,
+    "b2:f0c5:ab:W": 60,
+    "b2:f0c7:ac:R": 30,
+    "b2:f0c7:ac:W": 60,
+    "b2:f0c9:ad:R": 30,
+    "b2:f0c9:ad:W": 60,
+    "b1:f298:a8:W": 19,
+    "b1:f29a:a8:R": 76,
+    "b1:f2c7:a8:R": 76,
+    "b1:f2da:a9:W": 76,
+    "b1:f2de:aa:W": 76,
+    "b1:f2e0:ac:W": 76,
+    "b1:f2e4:ab:W": 76,
+    "b1:f31b:a8:R": 76,
+    "b1:f33d:ad:W": 76,
+    "b1:f381:ad:R": 76,
+    "b1:f3ad:ad:R": 76,
+    "b1:f3b1:a8:R": 76,
+    "b1:f3d7:ab:R": 120,
+    "b1:f3d7:ac:R": 120,
+    "b1:f3e0:a9:R": 120,
+    "b1:f3e0:aa:R": 120,
+    "b1:f3f7:ad:R": 76,
+    "b1:f42f:a8:R": 76,
+    "b1:f42f:a8:W": 152,
+    "b1:f431:a8:R": 76,
+    "b1:f3c4:a9:R": 640,
+    "b1:f3c4:aa:R": 640,
+    "b1:f3c8:ab:R": 640,
+    "b1:f3c8:ac:R": 640,
+    "b1:f681:ad:W": 2,
+    "b1:f72b:ad:R": 65,
+    "b1:f68f:ad:W": 2,
+    "b1:f6a0:ad:W": 2,
+    "b1:f798:a8:W": 2,
+    "b1:f7a2:a9:W": 2,
+    "b1:f7b0:aa:W": 2,
+    "b1:f7ba:ab:W": 2,
+    "b1:f7c8:ac:W": 2,
+    "b1:f7d2:ad:W": 2,
+    "b1:f7d8:a8:R": 10,
+    "b1:f7e0:a9:R": 10,
+    "b1:f7e5:aa:R": 10,
+    "b1:f7ef:ab:R": 10,
+    "b1:f7f7:ac:R": 10,
+    "b1:f7fc:ad:R": 10,
+    "b1:f804:a8:R": 10,
+    "b1:f804:a8:W": 20,
+    "b1:f806:a9:R": 10,
+    "b1:f806:a9:W": 20,
+    "b1:f808:aa:R": 10,
+    "b1:f808:aa:W": 20,
+    "b1:f80a:ab:R": 10,
+    "b1:f80a:ab:W": 20,
+    "b1:f80c:ac:R": 10,
+    "b1:f80c:ac:W": 20,
+    "b1:f80e:ad:R": 10,
+    "b1:f80e:ad:W": 20,
+    "b1:f6af:ad:W": 2,
+    "b1:f62a:ad:W": 1,
+    "b1:f638:ad:W": 1,
+    "b1:f64a:ad:W": 1,
+    "b1:f664:ad:W": 1,
+    "b1:f670:ad:W": 1,
+    "b1:f37b:ad:W": 2
+  },
+  "alias_read_before_local_write_candidates": [],
+  "hotspot_hist": {
+    "4": 22
+  },
+  "audio_writes": {
+    "18": 28,
+    "16": 14,
+    "1a": 27,
+    "19": 16,
+    "17": 9,
+    "15": 9
+  },
+  "files": [
+    [
+      "raw/forced/max_os.bus.gz",
+      7625,
+      256,
+      95,
+      4,
+      247
+    ],
+    [
+      "raw/input_edges/trace_000512.bus.gz",
+      10492,
+      80,
+      70,
+      4,
+      247
+    ],
+    [
+      "raw/input_edges/trace_000514.bus.gz",
+      10460,
+      85,
+      71,
+      4,
+      247
+    ],
+    [
+      "raw/input_edges/trace_004838.bus.gz",
+      11029,
+      140,
+      136,
+      4,
+      247
+    ],
+    [
+      "raw/input_edges/trace_005130.bus.gz",
+      6212,
+      256,
+      96,
+      4,
+      247
+    ],
+    [
+      "raw/input_edges/trace_005630.bus.gz",
+      6209,
+      256,
+      96,
+      4,
+      247
+    ],
+    [
+      "raw/opposed/frame_10.bus.gz",
+      5408,
+      196,
+      29,
+      4,
+      249
+    ],
+    [
+      "raw/opposed/frame_11.bus.gz",
+      5352,
+      196,
+      29,
+      4,
+      251
+    ],
+    [
+      "raw/opposed/frame_12.bus.gz",
+      5264,
+      196,
+      29,
+      4,
+      249
+    ],
+    [
+      "raw/opposed/frame_13.bus.gz",
+      5352,
+      196,
+      29,
+      4,
+      251
+    ],
+    [
+      "raw/opposed/frame_14.bus.gz",
+      5415,
+      196,
+      29,
+      4,
+      249
+    ],
+    [
+      "raw/opposed/frame_15.bus.gz",
+      5359,
+      196,
+      29,
+      4,
+      251
+    ],
+    [
+      "raw/opposed/frame_16.bus.gz",
+      5498,
+      196,
+      29,
+      4,
+      249
+    ],
+    [
+      "raw/opposed/frame_17.bus.gz",
+      5486,
+      196,
+      29,
+      4,
+      251
+    ],
+    [
+      "raw/opposed/frame_18.bus.gz",
+      5283,
+      196,
+      29,
+      4,
+      251
+    ],
+    [
+      "raw/opposed/frame_19.bus.gz",
+      5446,
+      196,
+      29,
+      4,
+      251
+    ],
+    [
+      "raw/opposed/frame_20.bus.gz",
+      5503,
+      196,
+      29,
+      4,
+      249
+    ],
+    [
+      "raw/opposed/frame_21.bus.gz",
+      5446,
+      196,
+      29,
+      4,
+      251
+    ],
+    [
+      "raw/opposed/frame_22.bus.gz",
+      5502,
+      196,
+      29,
+      4,
+      249
+    ],
+    [
+      "raw/opposed/frame_8.bus.gz",
+      5413,
+      196,
+      29,
+      4,
+      249
+    ],
+    [
+      "raw/opposed/frame_9.bus.gz",
+      5352,
+      196,
+      29,
+      4,
+      251
+    ],
+    [
+      "raw/witness_e1/max_os.bus.gz",
+      7631,
+      256,
+      95,
+      4,
+      247
+    ]
+  ],
+  "limits": "per retained callback trace, owner boundaries inferred from exact E1 symbols; no global or all-path proof"
+}

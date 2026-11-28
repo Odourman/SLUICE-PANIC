@@ -1,0 +1,6 @@
+ID	Severity	Status	Observation	Reproduction/evidence	Recommendation
+PACH-E1-001	UNCLASSIFIED_TOOLING	INCONCLUSIVE	Opposed UP+DOWN becomes DOWN in Stella; original check FAIL	raw/input_edges/result.json frame 589; raw/opposed/result.json four SWCHA DF observations	Test actual electrical input bits or different core; do not patch ROM on this evidence
+PACH-E1-002	LOW	OBSERVATION	FIRE START text reaches x0 in emulator	raw/visual text captures	Check physical TV overscan before changing presentation
+PACH-E1-003	LOW	OBSERVATION	Blue fish mean luma difference 25.82/255 against blue water; purple bonus shares fish color	raw/visual/pixels.json and result.json	Human readability test; consider palette only after evidence/MAIN decision
+PACH-E1-004	LOW	BALANCE_REVIEW	Fast RAM-informed agents reach level and score caps lossless; slower cadence loses lives	raw/classic expert reactive; pixel_v2_4 pixel_v2_12; analysis/natural_metrics.json	Human NTSC pilot, no automatic difficulty change
+SP-VER-011	HISTORICAL	E1_PASS_BOUNDED	A2R 4/4 263 lines; E1 0/4 same witnesses; forced matrix 3199 normal intervals	raw/witness_a2r; raw/witness_e1; raw/forced	Independent timing/reachability proof still required

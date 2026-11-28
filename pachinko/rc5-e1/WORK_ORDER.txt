@@ -1,0 +1,588 @@
+# SLUICE PANIC! – PACHINKO II
+## RC5 E1 – EXTENDED ADVERSARIAL STRESS TEST CAMPAIGN
+
+### MAIN II – OFFICIAL AUTHORIZATION
+
+MAIN II har granskat och accepterat RC5 E1 som experimentell spelbar kandidat för fortsatt testning.
+
+Du auktoriseras härmed att genomföra en fullständig och omfattande stresstestkampanj.
+
+Du får fria händer att utveckla testmetoder, improvisera och fatta samtliga testtekniska beslut inom uppdragets omfattning.
+
+Användaren behöver inte fatta några testtekniska detaljbeslut.
+
+Ditt uppdrag är att försöka få spelet att misslyckas, identifiera svagheter och lämna konkreta förbättringsrekommendationer.
+
+Utför hela uppdraget.
+
+## 1. Projektkällor och verktyg
+
+Kontrollera automatiskt åtkomst till och använd:
+
+- GitHub.
+- Google Drive.
+- Projektfiler.
+- Tidigare PACHINKO-resultat.
+- HEALTH-resultat.
+- VERIFICATION-resultat.
+- Relevant Atari 2600-research.
+- DASM.
+- Stella.
+- Stella Debugger.
+- Gopher2600.
+- GitHub Actions.
+- Python.
+- Tillgängliga instrumenterings- och analysverktyg.
+
+Repository:
+https://github.com/Odourman/SLUICE-PANIC
+
+Projektmapp:
+https://drive.google.com/drive/folders/1-lCLCjOm0g6ku5t2tvw2KrUIPt1S53Q4
+
+Ändringsregister:
+https://github.com/Odourman/SLUICE-PANIC/issues/10
+
+MAIN:s godkännande av E1:
+https://github.com/Odourman/SLUICE-PANIC/issues/10#issuecomment-7241885789
+
+PACHINKO-auktorisation:
+https://github.com/Odourman/SLUICE-PANIC/issues/10#issuecomment-7241998013
+
+## 2. Exakt testkandidat
+
+**RC5 E1**
+
+Utvecklingsbranch:
+`feature/rc5-playable-redesign`
+
+Commit:
+`2eb0f79775c4410b466032de6ac38a83516df54e`
+
+NTSC SHA-256:
+`698711fbbb8f2a0c71fe86464890d3be35cba312e1df4cdff7653a6adb71bec4`
+
+ROM-storlek:
+16 384 byte, standard F6.
+
+Komplett leveranspaket:
+https://drive.google.com/file/d/11bbqUlqJQnVgv1g5UCyDSShXf4_pxleY/view
+
+ZIP SHA-256:
+`cf50b6375ad088fbd1ac0e893d1ac8b3f9442b93fa4c59cd571d88839fd4d44b`
+
+Tidigare utvecklingstester:
+https://github.com/Odourman/SLUICE-PANIC/actions/runs/46161970726
+
+Läs PACHINKO-handoffen i leveranspaketet.
+
+Verifiera faktisk ROM-identitet före testning.
+
+## 3. Avgränsningar
+
+RC4 förblir fryst vid:
+
+`cef328950e82a86b104cb05226f6f6e02d170553`
+
+Ändra inte RC4 eller RC5:s utvecklingskod.
+
+Använd en separat testbranch, exempelvis:
+
+`pachinko/rc5-e1-extended-stress`
+
+Du får skapa testverktyg, instrumentering och särskilda diagnostiska experiment.
+
+Skilj tydligt mellan:
+
+- Testning av den exakta E1-ROM-filen.
+- Framtvingade RAM-tillstånd.
+- Instrumenterade emulatorer.
+- Modifierade diagnostiska ROM-filer.
+- Teoretiska modeller.
+
+Resultat från modifierade ROM-filer får inte automatiskt tillskrivas den exakta E1-kandidaten.
+
+NTSC prioriteras. Ingen omfattande PAL-kampanj behövs.
+
+## 4. Övergripande stresstestning
+
+Eftersträva minst en miljon distinkta aktiva gameplayframes, fördelade över varierade teststrategier och slumpsekvenser, om tillgängliga verktyg och resurser medger detta.
+
+Prioritera verklig testtäckning framför enbart stora antal bildrutor.
+
+Genomför bland annat:
+
+- Långvarigt Classic-spel.
+- Långvarigt Expert-spel.
+- Strategiskt optimalt spel.
+- Nybörjarliknande spel.
+- Långsamma reaktioner.
+- Snabba reaktioner.
+- Slumpmässiga handlingar.
+- Avsiktligt dåliga beslut.
+- Extrem inputstress.
+- Upprepade förluster.
+- Upprepade omstarter.
+- Långvarig inaktivitet.
+- Maximal nivåprogression.
+- Maximala poängvärden.
+
+Använd reproducerbara slumpfrön och dokumenterade inputsekvenser.
+
+Återanvänd tidigare giltig evidens, men räkna inte tidigare utvecklingstester som nya PACHINKO-resultat.
+
+## 5. SP-VER-011 – timingstress
+
+Det tidigare rasterproblemet korrigerades inom ROM DEVELOPMENT:s testade omfattning.
+
+Försök aktivt återskapa problemet i E1.
+
+Testa:
+
+- Samtidiga utfall i två, tre och fyra kanaler.
+- Fiskar, bomber och bonusbläckfisk i olika kombinationer.
+- Samtidiga korrekta och felaktiga beslut.
+- Nivåövergångar.
+- Poänguppdateringar.
+- Sessionsrekord.
+- Extra liv.
+- Sista livets förlust.
+- Start av kollapssekvens.
+- Slut på kollapssekvens.
+- Maximala kodvägar.
+- Samtidiga inputhändelser.
+- Övergångar mellan spel och textskärmar.
+
+Mät faktisk rasterlängd genom emulatorinstrumentering.
+
+Kontrollera särskilt:
+
+- 262 rasterlinjer.
+- 19 912 CPU-cykler per normalt fullständigt bildintervall.
+- Overscan-budget.
+- VBLANK-budget.
+- WSYNC.
+- Page crossings.
+- TIA-registerskrivningar.
+- Bankväxlingar.
+
+Undersök om extrema naturligt nåbara situationer kan orsaka rasteröverskridanden.
+
+Redovisa framtvingade och naturliga testfall separat.
+
+## 6. RAM, stack och minnessäkerhet
+
+Aktuell RAM-fördelning:
+
+- 91 allokerade byte.
+- 13 oallokerade byte.
+- 24 byte stackreserv.
+- Ingen ny RAM-allokering i RC5.
+
+Kontrollera:
+
+- Stackdjup.
+- Stacköverskridanden.
+- Oavsiktliga RAM-skrivningar.
+- Läsning före skrivning.
+- Scratch-alias.
+- Indexerade minnesåtkomster.
+- Livscykler för återanvända variabler.
+- Minneskonflikter mellan spelmotor och presentation.
+- Minneskonflikter under explosioner.
+- Minneskonflikter under kollaps.
+- Minneskonflikter under nivåövergångar.
+- Minneskonflikter under reset och restart.
+
+Granska särskilt den återanvändning av befintliga flaggor och RAM-resurser som införts i RC5, inklusive bonusflaggan i dirty-variabeln och HUD:s nya alias.
+
+Kontrollera att de oallokerade adresserna $DB–$E7 inte används otillåtet.
+
+## 7. Bonusbläckfisken
+
+Stresstesta den nya föremålstypen särskilt noggrant.
+
+Fastställda regler:
+
+- Öppen port: +250 poäng.
+- Stängd port: ingen påföljd.
+- Ingen livsförlust.
+- Ingen påverkan på felfri omgång vid missad bonus.
+- Räknas inte bland de åtta obligatoriska föremålen.
+- Introduceras från nivå 4.
+- Tillgänglig från början av Expert.
+
+Kontrollera:
+
+- Förekomstfrekvens.
+- Begränsningen till högst en bonusbläckfisk per omgång.
+- Slumpfördelning.
+- Omgångens progression.
+- Bonus samtidigt med andra föremål.
+- Bonus vid nivåövergång.
+- Bonus vid livsförlust.
+- Bonus vid sista livets förlust.
+- Bonus nära poängtalet 999999.
+- Bonus nära nivåtaket.
+- Oavsiktlig påverkan på dirty-flaggan.
+- Dubbel poängutdelning.
+- Förlorade poäng.
+- Bonusobjekt som överlever en omgångsövergång.
+- Potentiell blockering av obligatoriska föremål.
+
+Försök hitta strategier där bonusbläckfisken kan exploateras för oproportionerligt höga poäng.
+
+Undersök om bonusobjektet påverkar den ordinarie spawnfördelningen på ett sätt som försämrar variationen eller progressionen.
+
+## 8. Spelbalans och rättvisa
+
+Genomför en omfattande kvantitativ analys av spelbalansen.
+
+Undersök per nivå och spelläge:
+
+- Föremål per tidsenhet.
+- Hastighetsfördelning.
+- Spawnintervall.
+- Antal samtidiga föremål.
+- Minsta tillgängliga reaktionstid.
+- Avstånd mellan föremål.
+- Portmanövreringar per tidsenhet.
+- Nödvändiga kanalförflyttningar.
+- Andel fiskar, bomber och bonusbläckfiskar.
+- Poängutveckling.
+- Livsförlustfrekvens.
+- Felfria omgångar.
+- Extraliv.
+- Svårighetstoppar.
+
+Försök identifiera naturligt nåbara situationer där spelaren inte kan undvika livsförlust trots optimala handlingar och de fastställda kontrollreglerna.
+
+Undersök om spelet blir:
+
+- För lätt.
+- För svårt.
+- För monotont.
+- För kaotiskt.
+- För repetitivt.
+- Orättvist.
+- Alltför beroende av tur.
+- Exploaterbart genom enkla repetitiva strategier.
+
+Föreslå konkreta ändringar av hastigheter, spawnintervall, bonusfrekvens och nivåprogression där evidensen motiverar detta.
+
+Skilj kvantitativa resultat från subjektiv spelupplevelse. Automatiserade spelstrategier ersätter inte mänsklig provspelning.
+
+## 9. Grafisk stresstestning
+
+Granska faktisk emulatorgrafik från E1.
+
+Kontrollera:
+
+- Samtliga sex fiskfärger.
+- Samtliga simfaser.
+- Fiskarnas dubbelbredd.
+- Bläckfiskens animationer.
+- Svart bombkropp.
+- Grå stubin.
+- Gnistan.
+- Slussvaktens samtliga poser.
+- Samtliga vattenpaletter.
+- Portarnas öppna och stängda tillstånd.
+- Samtliga kanaler.
+- Grafiska överlappningar.
+- Eventuellt spriteflimmer.
+- Oavsiktliga fragment.
+- Positioneringsfel.
+- Grafik som sveper runt skärmen.
+- Färginstabilitet.
+- Gråskalekontrast.
+
+Kontrollera att fiskarnas och bläckfiskens synliga främre kant överensstämmer med spelmekanikens bedömningsposition.
+
+Undersök samtliga relevanta spritepositioner, inklusive spawn och passage genom porten.
+
+## 10. Explosioner och kollaps
+
+Stresstesta samtliga explosionsstadier.
+
+Kontrollera:
+
+- Lokal explosion vid missad fisk.
+- Lokal explosion vid bombmisstag.
+- Samtliga fem animationsstadier.
+- Explosion i varje kanal.
+- Upprepade livsförluster.
+- Sista livets förlust.
+- Kedjeexplosion.
+- Portarnas successiva förstörelse.
+- Kanalfragment.
+- Övergång till Game Over.
+
+Den slutliga kollapssekvensen ska pågå i cirka 96 NTSC-bildrutor.
+
+Kontrollera att sekvensen inte orsakar:
+
+- Dubbel livsförlust.
+- Oavsiktlig poängutdelning.
+- Förlorad slutpoäng.
+- Oavsiktlig omstart.
+- Hängning.
+- Rasterfel.
+- Trasig inputstatus.
+
+Bedöm även om förstörelsesekvensen kan förbättras estetiskt eller rytmiskt.
+
+## 11. Titel, Game Over och sessionsrekord
+
+Kontrollera:
+
+- SLUICE PANIC!
+- CLASSIC.
+- EXPERT.
+- GAME OVER.
+- BEST.
+- Dynamisk slutpoäng.
+- Dynamiskt sessionsrekord.
+- Poäng med en till sex siffror.
+- Poängtalet 999999.
+- Rekorduppdatering vid samtidiga utfall.
+- Rekord efter Game Over.
+- Rekord efter restart.
+- Rekord efter RESET.
+- Rekord efter byte av spelläge.
+
+Kontrollera läsbarhet, textgeometri och att inga tecken eller siffror blir korrupta.
+
+Låt Game Over-skärmen ligga kvar under långa perioder.
+
+Testa upprepade växlingar mellan samtliga presentationstillstånd.
+
+## 12. Inputstress
+
+Stresstesta standardjoystickens samtliga relevanta kombinationer.
+
+Testa särskilt:
+
+- UP och DOWN.
+- Snabba riktningsbyten.
+- Hållen riktning.
+- FIRE.
+- Hållen FIRE.
+- Upprepade FIRE-tryckningar.
+- SELECT.
+- Hållen SELECT över Game Over.
+- RESET.
+- Samtidig SELECT och RESET.
+- Input under lokal explosion.
+- Input under slutkollaps.
+- Input vid nivåövergång.
+- Input under titel och Game Over.
+
+Kontrollera att inga tidigare korrigerade RC4-inputproblem återintroducerats.
+
+## 13. Ljudstress
+
+Analysera spelets faktiska ljudutgång.
+
+Kontrollera:
+
+- Portmanövrering.
+- Fiskpoäng.
+- Bombpoäng.
+- Bonusbläckfisk.
+- Lokal explosion.
+- Nivåövergång.
+- Extraliv.
+- Game Over.
+- Kedjeexplosion.
+
+Testa samtidiga ljudhändelser och prioritetskonflikter.
+
+Undersök:
+
+- Fastnade ljud.
+- Oavsiktlig tystnad.
+- Överdriven upprepning.
+- Ljudregister som inte återställs.
+- Ljud under RESET.
+- Ljud efter restart.
+- Ljudsynkronisering med explosionsanimationer.
+- Eventuell clipping.
+- Oavsiktliga ljudavbrott.
+
+Leverera faktiska PCM- eller WAV-inspelningar samt gameplayvideo med ljud.
+
+Dokumentera tekniska ljudresultat separat från subjektiv ljudbedömning.
+
+## 14. Regression mot RC4
+
+RC5 innebär omfattande förändringar, men flera grundfunktioner ska vara oförändrade.
+
+Kontrollera att tidigare verifierade regler fortfarande gäller:
+
+- Tre startliv.
+- Fisk +100.
+- Bomb +25.
+- Livsförlust vid felaktig obligatorisk portbedömning.
+- Åtta obligatoriska utfall per omgång.
+- Felfri omgång +500.
+- Extraliv enligt tidigare regler.
+- Poängtak 999999.
+- Nivåtak 255.
+- Classic och Expert.
+- Sessionsrekord.
+- Kontrollfunktioner.
+
+Identifiera avsedda förändringar respektive oavsiktliga regressioner.
+
+Kräv inte byteidentisk spelstatus där RC5 avsiktligt förändrat regler eller presentation.
+
+## 15. Testmetodik
+
+Använd flera kompletterande metoder:
+
+- Naturliga automatiserade spelkampanjer.
+- Deterministiska återspelningar.
+- Strategiska spelagenter.
+- Slumpmässig input.
+- Adversarial input.
+- Framtvingade extremtillstånd.
+- Gränsvärdestester.
+- Tillståndsmatriser.
+- Källkodsanalys.
+- CPU-instrumentering.
+- TIA-instrumentering.
+- Bildanalys.
+- Ljudanalys.
+- Stella och Gopher2600.
+- Negativa kontrolltester.
+
+Försök reproducera konstaterade fel flera gånger.
+
+Minimera reproduktionssekvenser där det är möjligt.
+
+Dokumentera testernas faktiska täckning och begränsningar.
+
+## 16. Felklassificering
+
+Skapa ett strukturerat felregister.
+
+Använd följande allvarlighetsgrader:
+
+- CRITICAL: krasch, korrupt spelstatus eller allvarligt hårdvarufel.
+- HIGH: betydande spelmekaniskt fel, naturligt nåbart rasterfel eller allvarlig exploatering.
+- MEDIUM: tydligt balansproblem, grafikfel, ljudfel eller kontrollproblem.
+- LOW: mindre estetisk avvikelse eller förbättringsmöjlighet.
+
+För varje fel ska du dokumentera:
+
+- Unikt fel-ID.
+- Allvarlighetsgrad.
+- Berörd funktion.
+- Exakt ROM-hash.
+- Emulator och version.
+- Reproduktionssekvens.
+- Förväntat resultat.
+- Faktiskt resultat.
+- Naturligt eller framtvingat tillstånd.
+- Råevidens.
+- Rekommenderad korrigeringsmetod.
+
+Skilj mellan bekräftade fel, misstänkta fel och förbättringsförslag.
+
+## 17. Gameplayvideo
+
+Spela in en sammanhängande demonstrationsvideo från den exakta E1-ROM-filen.
+
+Visa:
+
+- Titelskärm.
+- Classic.
+- Expert.
+- Nivåprogression.
+- Fiskarnas färgvariationer.
+- Bonusbläckfisk.
+- Intensiva spelsituationer.
+- Lokala explosioner.
+- Slutkollaps.
+- Game Over.
+- Sessionsrekord.
+- Omstart.
+
+Spela även in separata videosekvenser av eventuella konstaterade fel.
+
+Samtliga gameplayvideor ska innehålla faktiskt emulatorljud där det är möjligt.
+
+## 18. Slutleverans
+
+Leverera ett komplett ZIP-paket med:
+
+- Fullständig PACHINKO-slutrapport.
+- Exakt testad ROM-identitet.
+- Testskript.
+- Bygginstruktioner för testverktyg.
+- Slumpfrön.
+- Inputsekvenser.
+- Emulatorversioner.
+- Rådata.
+- Rastermätningar.
+- RAM- och stackanalys.
+- Spelbalansanalys.
+- Nivåstatistik.
+- Felregister.
+- Negativa kontrollresultat.
+- Grafikbilder.
+- Gameplayvideor.
+- Ljudinspelningar.
+- Rekommenderade korrigeringar.
+- Dokumenterade begränsningar.
+- Manifest.
+- SHA-256.
+
+Publicera på Google Drive och GitHub.
+
+Uppdatera issue #10 med slutresultat och länkar.
+
+## 19. Handoff
+
+Skapa separata överlämningar till:
+
+### MAIN II
+
+Sammanfattning av resultat, konstaterade fel, spelbalans, risker och rekommendation om nästa steg.
+
+### ROM DEVELOPMENT V
+
+Konkreta korrigeringsförslag med reproduktionssekvenser och teknisk evidens.
+
+Överlämningen innebär inte automatiskt auktorisation att ändra spelkoden.
+
+### VERIFICATION II
+
+Hashbundet testunderlag, identifierade riskområden, reproducerbara testfall och relevant råevidens.
+
+VERIFICATION ska självständigt genomföra den kommande oberoende verifieringen.
+
+Ange vilka verktyg och plugins mottagande chattar ska kontrollera och använda automatiskt.
+
+## 20. Slutlig disposition
+
+Använd den disposition som faktiskt stöds av resultaten:
+
+- PACHINKO_COMPLETE_NO_BLOCKING_FINDINGS
+- PACHINKO_COMPLETE_CORRECTIONS_REQUIRED
+- PACHINKO_INCONCLUSIVE
+
+Lämna en tydlig rekommendation om E1 ska gå vidare till VERIFICATION II eller först korrigeras av ROM DEVELOPMENT V.
+
+Godkänn inte kommersiell release.
+
+Ändra inte produktkoden.
+
+Om du möter tekniska hinder ska du försöka lösa dem genom alternativa verktyg och metoder.
+
+Avsluta inte arbetet vid första hindret.
+
+Målet är att identifiera så många verkliga problem som möjligt innan RC5 går vidare till slutlig verifiering och fysisk provspelning.
+
+Utför uppdraget fullt ut.

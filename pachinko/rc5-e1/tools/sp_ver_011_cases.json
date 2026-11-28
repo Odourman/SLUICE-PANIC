@@ -1,0 +1,254 @@
+[
+  {
+    "case": "level12_color_validFalse",
+    "keys": [
+      "Fire",
+      "Up"
+    ],
+    "pre": {
+      "mode": 1,
+      "variant": 1,
+      "active": 4,
+      "keeper": 1,
+      "gates": 3,
+      "lives": 1,
+      "level": 12,
+      "roundN": 4,
+      "dirty": 0,
+      "fireHeld": 0,
+      "selectHeld": 0,
+      "resetHeld": 0,
+      "oldDir": 0,
+      "moveDelay": 0,
+      "phase": 0,
+      "motionPhase": 2,
+      "score": [
+        153,
+        153,
+        153
+      ],
+      "sessionBest": [
+        153,
+        153,
+        153
+      ],
+      "kind": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "pos": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "delay": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "speed": 2,
+      "spawnGap": 100,
+      "hudValid": 0,
+      "pose": 0,
+      "poseTimer": 1,
+      "flashTimer": 1,
+      "bonusTimer": 1,
+      "snd0": 1,
+      "snd1": 4,
+      "priority": 0
+    }
+  },
+  {
+    "case": "level12_color_validTrue",
+    "keys": [
+      "Fire",
+      "Up"
+    ],
+    "pre": {
+      "mode": 1,
+      "variant": 1,
+      "active": 4,
+      "keeper": 1,
+      "gates": 3,
+      "lives": 1,
+      "level": 12,
+      "roundN": 4,
+      "dirty": 0,
+      "fireHeld": 0,
+      "selectHeld": 0,
+      "resetHeld": 0,
+      "oldDir": 0,
+      "moveDelay": 0,
+      "phase": 0,
+      "motionPhase": 2,
+      "score": [
+        153,
+        153,
+        153
+      ],
+      "sessionBest": [
+        153,
+        153,
+        153
+      ],
+      "kind": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "pos": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "delay": [
+        0,
+        100,
+        100,
+        100
+      ],
+      "speed": 2,
+      "spawnGap": 100,
+      "hudValid": 0,
+      "pose": 0,
+      "poseTimer": 1,
+      "flashTimer": 1,
+      "bonusTimer": 1,
+      "snd0": 1,
+      "snd1": 4,
+      "priority": 0
+    }
+  },
+  {
+    "case": "level252_color_validFalse",
+    "keys": [
+      "Fire",
+      "Up"
+    ],
+    "pre": {
+      "mode": 1,
+      "variant": 1,
+      "active": 4,
+      "keeper": 1,
+      "gates": 3,
+      "lives": 1,
+      "level": 252,
+      "roundN": 4,
+      "dirty": 0,
+      "fireHeld": 0,
+      "selectHeld": 0,
+      "resetHeld": 0,
+      "oldDir": 0,
+      "moveDelay": 0,
+      "phase": 0,
+      "motionPhase": 2,
+      "score": [
+        153,
+        153,
+        153
+      ],
+      "sessionBest": [
+        153,
+        153,
+        153
+      ],
+      "kind": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "pos": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "delay": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "speed": 2,
+      "spawnGap": 100,
+      "hudValid": 0,
+      "pose": 0,
+      "poseTimer": 1,
+      "flashTimer": 1,
+      "bonusTimer": 1,
+      "snd0": 1,
+      "snd1": 4,
+      "priority": 0
+    }
+  },
+  {
+    "case": "level252_color_validTrue",
+    "keys": [
+      "Fire",
+      "Up"
+    ],
+    "pre": {
+      "mode": 1,
+      "variant": 1,
+      "active": 4,
+      "keeper": 1,
+      "gates": 3,
+      "lives": 1,
+      "level": 252,
+      "roundN": 4,
+      "dirty": 0,
+      "fireHeld": 0,
+      "selectHeld": 0,
+      "resetHeld": 0,
+      "oldDir": 0,
+      "moveDelay": 0,
+      "phase": 0,
+      "motionPhase": 2,
+      "score": [
+        153,
+        153,
+        153
+      ],
+      "sessionBest": [
+        153,
+        153,
+        153
+      ],
+      "kind": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "pos": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "delay": [
+        0,
+        100,
+        100,
+        100
+      ],
+      "speed": 2,
+      "spawnGap": 100,
+      "hudValid": 0,
+      "pose": 0,
+      "poseTimer": 1,
+      "flashTimer": 1,
+      "bonusTimer": 1,
+      "snd0": 1,
+      "snd1": 4,
+      "priority": 0
+    }
+  }
+]

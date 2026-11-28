@@ -1,0 +1,18 @@
+Scope	Disposition	New coverage	Evidence/limit
+Identity/PACK	PASS	541/541 source delivery; exact E1 ROM; two native builds	ref/source and raw/ci
+Natural stress	PASS_BOUNDED	1000000 primary active; 18000 extra held/novice; 833029 primary semantic comparisons	raw/classic expert reactive chaos held novice
+Pixel-only	PASS_BOUNDED	2x12000 v2 callbacks; v1 classifier defect preserved	raw/pixel*; not human reactions
+Replays	PASS_BOUNDED	24576 callbacks, all 128 RAM bytes; negative mutation 3/3	raw/replay_*
+SP-VER-011	PASS_BOUNDED	4 old E1/A2R pairs; A2R positive negative-control detection	raw/witness_*; no universal proof
+Forced simultaneous	PASS_BOUNDED	1600 cases; 3199 full raster intervals	raw/forced; injected not natural
+Natural raster	PASS_BOUNDED	3840 primary regular plus 164 held/novice	instrumented samples only
+Memory/stack	PASS_BOUNDED	140737 bus access sample; F7 min SP	analysis/bus_audit; no all-path proof
+Bonus	PASS_BOUNDED	4114 injection cases; all nonzero seeds at 4 levels and 4 dirty combinations	raw/bonus_seeds; natural_metrics
+Fairness	PARTIAL	131 model snapshots; 1 actual input counterfactual	analysis/fairness; 9 local infeasible; not global proof
+Graphics	PARTIAL	1644 injected pixel comparisons, 28 text captures; actual video	all overlap/phase combinations not exhaustive
+Collapse	PASS_BOUNDED	2x96 video frames, score retention; targeted input	all five local stages not individually isolated
+Input	PARTIAL	14/15 checks pass; one tooling-explained fail	raw/input_edges and opposed; raw opposed pins not exercised
+Audio	PARTIAL	actual PCM/WAV and TIA accesses; 0 clipping	no complete priority matrix or human auditory evaluation
+Gopher	PASS_BOUNDED	3600-frame video determinism 1 success 0 fail	CI; no second-controller campaign
+RC4 regression	PARTIAL	legacy semantics/oracles and historic witness comparisons	no full differential run
+PAL/hardware/human	NOT_RUN	NTSC emulator-only mandate	independent follow-up
