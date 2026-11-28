@@ -1,0 +1,1 @@
+RC5-E1 candidate. D1S native pass but direct title/game-over measurement 263 lines (35/35); trim one tail blank and clear PF after text/digits. Levels 7-12 gap 10/16/10/14, 13+ 8/12/16/10 by motionPhase; level 9+ quarter-step bursts and 13+ alternating quiet/busy. Existing min gap 8, max speed 3, RNG semantics and RAM unchanged. Pending native builds and direct full regression.
