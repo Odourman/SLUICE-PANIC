@@ -1,0 +1,2 @@
+# RC5 A3R
+A3 actual 2128 forced graphic callbacks / 2127 raster intervals all normal; double-width fish observed 16 pixels vs 8, right edge one color clock farther right than T2 (e.g. gate x119 ->120). A3R offset 12 instead of 11 compensates TIA double-width delay. Clamp near left boundary (positions 8..11) retains visible sprite instead of wrapping. Gate tick unchanged at pos112. Need actual pixel edge recheck and timing regression. Bomb body $00, fuse $08 rows 1/2; actual sample black and grayscale, no body stripe.
