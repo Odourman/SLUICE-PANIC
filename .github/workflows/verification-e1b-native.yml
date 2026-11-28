@@ -1,0 +1,39 @@
+name: Independent E1B native identity
+on:
+  push:
+    branches: [verification/rc5-e1b-targeted-delta]
+    paths: ['.github/workflows/verification-e1b-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y dasm
+          mkdir -p /tmp/e1ba /tmp/e1bb evidence
+          ref=ede9dee6ac610aba29b577429e7c8b58dc0fec19
+          git archive "$ref" | tar -x -C /tmp/e1ba
+          git archive "$ref" | tar -x -C /tmp/e1bb
+          (cd /tmp/e1ba && python tools/build_rc5_e1b_final.py build) | tee evidence/a.log
+          (cd /tmp/e1bb && python tools/build_rc5_e1b_final.py build) | tee evidence/b.log
+          for n in 0 1 2 3; do
+            for ext in bin lst sym; do cmp "/tmp/e1ba/build/NTSC_bank$n.$ext" "/tmp/e1bb/build/NTSC_bank$n.$ext"; done
+            cmp "/tmp/e1ba/build/bank$n.asm" "/tmp/e1bb/build/bank$n.asm"
+          done
+          cp /tmp/e1ba/build/NTSC* /tmp/e1ba/build/bank*.asm /tmp/e1ba/build/SLUICE_PANIC_NTSC.bin evidence/
+          cmp /tmp/e1ba/build/SLUICE_PANIC_NTSC.bin /tmp/e1bb/build/SLUICE_PANIC_NTSC.bin
+          echo '890afb0cdb4b022af3ec14704cea867b4953ce63c3c8fc7344ba1b86f6285f99  evidence/SLUICE_PANIC_NTSC.bin' | sha256sum -c
+          dpkg-query -W dasm > evidence/versions.txt
+          (cd evidence && sha256sum *.bin > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E1B_INDEPENDENT_NATIVE
+          path: evidence/
