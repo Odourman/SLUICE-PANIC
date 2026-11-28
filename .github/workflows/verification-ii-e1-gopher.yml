@@ -1,0 +1,41 @@
+name: Verification II E1 Gopher controller gameplay
+on:
+  push:
+    branches: [verification/rc5-e1-independent-final]
+    paths: ['.github/workflows/verification-ii-e1-gopher.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gopher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - name: Build exact E1 and execute independent controller harness
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y dasm libsdl2-dev libgl1-mesa-dev libasound2-dev
+          python tools/build_rc5_e1.py build
+          echo '698711fbbb8f2a0c71fe86464890d3be35cba312e1df4cdff7653a6adb71bec4  build/SLUICE_PANIC_NTSC.bin' | sha256sum -c
+          mkdir -p evidence
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher2600
+          cp verification/II/rc5-e1/gopher-controller.go /tmp/gopher2600/verify_e1_controller.go
+          git -C /tmp/gopher2600 rev-parse HEAD > evidence/gopher_commit.txt
+          go version > evidence/go_version.txt
+          (cd /tmp/gopher2600 && go run verify_e1_controller.go "$GITHUB_WORKSPACE/build/SLUICE_PANIC_NTSC.bin") > evidence/controller.jsonl
+          cp verification/II/rc5-e1/gopher-controller.go evidence/
+          wc -l evidence/controller.jsonl
+          test "$(wc -l < evidence/controller.jsonl)" -eq 6000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VERIFICATION_II_E1_GOPHER_CONTROLLER
+          path: evidence/
+          if-no-files-found: error
