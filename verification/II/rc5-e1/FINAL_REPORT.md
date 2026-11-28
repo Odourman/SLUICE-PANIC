@@ -1,0 +1,14 @@
+# VERIFICATION II — RC5 E1 independent verification
+Disposition: VERIFICATION_INCONCLUSIVE. MAIN authorization: issue #10 comment 7242313757.
+Exact E1 commit 2eb0f79775c4410b466032de6ac38a83516df54e; NTSC ROM SHA256 698711fbbb8f2a0c71fe86464890d3be35cba312e1df4cdff7653a6adb71bec4. RC4 remains cef328950e82a86b104cb05226f6f6e02d170553. No production changes or promotion.
+
+## New evidence
+- Two independent clean native DASM builds, exact ROM and four banks. CI https://github.com/Odourman/SLUICE-PANIC/actions/runs/46166312552. Local generated four assembly banks match; vectors/stub checked, listing subset 3958 bytes checked. Original evidence manifests 541/541 and 438/438.
+- Stella 6.7.1: new independent semantic oracle 768/768 forced four-arrival cases, 6/6 bonus carry/spawn checks. 2453/2453 complete intervals 19912 cycles (262 lines); 803 active natural frames; 14790736 bus accesses; observed stack 8 bytes, no monitored free-RAM/direct stack reserve writes. Phase alias observer 573637 reads and 173918 writes, no warnings; not universal proof. PCM peak 20851, no clipping. Max measured OS/VB first poll 1889/1513 cycles, not WCET.
+- Historical negative control reproduced: A2R four 263-line intervals; E1 eight 262-line intervals, no errors.
+- Gopher2600 v0.55.0 controller-only CI https://github.com/Odourman/SLUICE-PANIC/actions/runs/46166694007 SUCCESS. 6000 callbacks, 4648 active; boot partial 39 lines then 5999/5999 262-line intervals; two game-over entries, restart, both variants, level 25, score/best 19975. No exhaustive cross-emulator equivalence.
+- No confirmed new product defect. SP-VER-011 bounded pass; PACH-E1-001 electrical input unresolved, 002 overscan, 003 palette readability, 004 balance remain. Full WCET/reachability, all-bank alias/index proof, exhaustive input/graphics/audio and standard Stella comparison outstanding. Physical/human, PAL and interactive debugger NOT_RUN. Prior million campaign not counted as new.
+
+## Deliverable and handoff
+Complete checkpoint ZIP (84 manifest entries, 3361975 bytes, SHA256 1aa1e39161146a362ab1ab6243838fc63137abb6a8a816252828beb2fa64b167): https://drive.google.com/file/d/1zb6DvaTO8Xca4FJHbijv7a_XbCDsQ3oN/view
+Includes full detailed report, source archive, exact native build evidence, new test scripts and raw data, PCM, captures, negative control, Gopher raw data, test matrix, issue register, manifest and MAIN handoff. No full technical acceptance yet; retain exact E1 development candidate, no corrective development order without confirmed fault. Finish outstanding gates, do not repeat completed ones. No release or merge.
