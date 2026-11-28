@@ -1,0 +1,8 @@
+ID	Status	Disposition
+SP-VER-011	CLOSED_BOUNDED	Reopen on spawn/motion/round/level changes
+VER2-E1-WSYNC	OPEN_CHANGE_RISK	76/76, no slack; current exact E1 observed good; physical pilot
+PACH-E1-001	ROM_PASS_BOUNDED_TOOLING_RETAINED	30 raw CF reads neutral, electrical not tested
+PACH-E1-002	OPEN_LOW_PHYSICAL	FIRE START x0 overscan check
+PACH-E1-003	OPEN_LOW_PHYSICAL	Blue fish contrast/readability check
+PACH-E1-004	OPEN_LOW_HUMAN	Human balance
+VER2-E1-GATE	CLOSED_DOCUMENTED_SCOPE	No confirmed digital blocker, no release
