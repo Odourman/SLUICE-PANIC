@@ -1,0 +1,1 @@
+C1 native failed at bank2.asm line342, branch out of range -143 bytes, CI 46161243163. C1R replaces expanded art-loop backward branch with inverse short branch and absolute JMP in active HUD and retained legacy presentation. No other scope change.
