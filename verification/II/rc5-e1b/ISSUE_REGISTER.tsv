@@ -1,0 +1,11 @@
+ID	Status	Finding
+SP-VER-011	CLOSED_BOUNDED	Reopen on motion/spawn/level changes
+E1B-NEG-001	CLOSED_BOUNDED	Initial E1B forced raster fault reproduced4/4; final corrected
+E1B-VER-001	OPEN_LOW_HUMAN	L8 global and local gap both shorten
+E1B-VER-002	OPEN_CHANGE_RISK	Visible path76/76
+E1B-VER-003	PASS_BOUNDED	Expert PCM timing differs; subjective listening separate
+E1B-VER-004	CLOSED_TOOLING	Invalid injected sound timer left AUDV0 on; proper reset/start control quiet
+E1B-VER-005	CLOSED_TOOLING	Dead score scratch history mismatch; identical prestate match
+PACH-E1-001	OPEN_PHYSICAL	Electrical input
+PACH-E1-002/003	OPEN_PHYSICAL	Overscan and blue contrast
+PACH-E1-004	OPEN_HUMAN	Human balance

@@ -1,0 +1,12 @@
+Area	Status	Evidence
+Native identity and source diff	PASS	CI46173561600,176/38/0/0
+Title and text kernel	PASS_BOUNDED	6 titles correct;6 GO identical
+Classic pacing and transitions	PASS_BOUNDED	432 pace;304 transitions;160 density
+Bonus	PASS_BOUNDED	72 outcomes;12 carry
+SP-VER-011 and E1B negative	CLOSED_BOUNDED	Negative4/4;final passes
+Timing and visible kernel	PASS_BOUNDED	2123/2123;WCET1715;max76
+RAM/stack/alias	PASS_BOUNDED	13.985M bus;0 monitored invalid;SP F7
+Expert equivalence	PASS_BOUNDED	3500/3500;628 forced event values
+Gopher cross emulator	PASS_BOUNDED	6000/6000
+PCM and restart	PASS_BOUNDED	Different waveform; no clipping; valid drain silent
+Physical/human/PAL	NOT_RUN_SEPARATE	No release
