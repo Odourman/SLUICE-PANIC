@@ -1,0 +1,63 @@
+name: Pachinko E1 isolated native and second-core checks
+on:
+  push:
+    branches: [pachinko/rc5-e1-extended-stress]
+    paths: ['.github/workflows/pachinko-e1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-gopher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dasm curl unzip libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
+      - name: Exact E1 two clean native builds
+        run: |
+          set -euxo pipefail
+          E1=2eb0f79775c4410b466032de6ac38a83516df54e
+          mkdir -p /tmp/pach-a /tmp/pach-b evidence
+          git archive "$E1" | tar -x -C /tmp/pach-a
+          git archive "$E1" | tar -x -C /tmp/pach-b
+          (cd /tmp/pach-a && python tools/build_rc5_e1.py build) | tee evidence/native_a.log
+          (cd /tmp/pach-b && python tools/build_rc5_e1.py build) | tee evidence/native_b.log
+          cmp /tmp/pach-a/build/SLUICE_PANIC_NTSC.bin /tmp/pach-b/build/SLUICE_PANIC_NTSC.bin
+          cp /tmp/pach-a/build/SLUICE_PANIC_NTSC.bin evidence/E1_NTSC.bin
+          echo '698711fbbb8f2a0c71fe86464890d3be35cba312e1df4cdff7653a6adb71bec4  evidence/E1_NTSC.bin' | sha256sum -c
+          dpkg-query -W dasm > evidence/versions.txt
+          echo "$E1" > evidence/source_commit.txt
+          cp /tmp/pach-a/build/NTSC.sym evidence/
+          python - <<'PY'
+          import pathlib, hashlib, json
+          b=pathlib.Path('evidence/E1_NTSC.bin').read_bytes()
+          assert len(b)==16384
+          pathlib.Path('evidence/banks.json').write_text(json.dumps([hashlib.sha256(b[i:i+4096]).hexdigest() for i in range(0,len(b),4096)]))
+          PY
+      - name: Actual Gopher 2600 deterministic video repeat
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 -o /tmp/gopher2600 https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x /tmp/gopher2600
+          sha256sum /tmp/gopher2600 > evidence/gopher.sha256
+          /tmp/gopher2600 version | tee evidence/gopher_version.txt
+          /tmp/gopher2600 regress add -frames 3600 "$PWD/evidence/E1_NTSC.bin" | tee evidence/gopher_add.log
+          /tmp/gopher2600 regress run | tee evidence/gopher_run.log
+          grep -Eiq '1 success' evidence/gopher_run.log
+          grep -Eiq '0 fail' evidence/gopher_run.log
+      - name: Manifest
+        if: always()
+        run: |
+          if [ -d evidence ]; then (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt); fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PACHINKO_E1_NATIVE_GOPHER
+          path: evidence/
+          if-no-files-found: error
