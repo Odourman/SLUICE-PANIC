@@ -1,0 +1,45 @@
+name: E1E all initial F6 banks
+on:
+  push:
+    branches: [verification/rc5-e1e-independent-equivalence]
+    paths: ['.github/workflows/verification-e1e-boot.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: E1E_INDEPENDENT_NATIVE
+          run-id: 46275454333
+          github-token: ${{ github.token }}
+          path: native
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev libgl1-mesa-dev libasound2-dev
+          mkdir -p evidence
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher2600
+          cp verification/II/rc5-e1e/gopher-boot.go /tmp/gopher2600/verify_e1e_boot.go
+          (cd /tmp/gopher2600 && python "$GITHUB_WORKSPACE/verification/II/rc5-e1e/gopher-instrument.py")
+          (cd /tmp/gopher2600 && go build -o /tmp/boot verify_e1e_boot.go)
+          git -C /tmp/gopher2600 rev-parse HEAD > evidence/gopher_commit.txt
+          for i in 0 1 2 3; do
+            /tmp/boot native/d/SLUICE_PANIC_NTSC.bin 37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28 "$i" > evidence/d-$i.jsonl
+            /tmp/boot native/e/SLUICE_PANIC_NTSC.bin 8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b "$i" > evidence/e-$i.jsonl
+            cmp evidence/d-$i.jsonl evidence/e-$i.jsonl
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E1E_GOPHER_BOOT
+          path: evidence/
