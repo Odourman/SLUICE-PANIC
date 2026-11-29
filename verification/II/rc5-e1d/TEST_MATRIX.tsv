@@ -1,0 +1,12 @@
+Area	Status	Evidence
+Native identity B/C/D	PASS	Independent native D twice/C once; exact source/listing/bank/ROM
+Combined delta	PASS	594/1456 changed bytes; dependency mapping
+Rules/pacing/bonus	PASS_BOUNDED	991 engine assertions; same controller schedule
+Collisions/lifetimes	PASS_BOUNDED	48 cases/ROM,9547 corrected assertions; 32 local,16 terminal
+Tail and palette	PASS_BOUNDED	24/24 actual phase/color;6 body columns stable
+Open bomb/collapse	PASS_BOUNDED	1960 equal comparisons including fish/bonus
+Timing/SP-VER-011	CLOSED_BOUNDED	4357/4357;negative reproduced;max76
+Memory/alias/index	PASS_BOUNDED	136/136 reachable nonboot;no monitored violations
+Gopher/Stella	PASS_BOUNDED	6000/6000 exact91 bytes
+PCM/audio	PASS_BOUNDED	C/D equal PCM and relative write timing; B/C differs
+Physical/human/PAL	NOT_RUN_SEPARATE	No release

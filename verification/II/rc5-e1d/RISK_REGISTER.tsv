@@ -1,0 +1,11 @@
+ID	Status	Finding
+SP-VER-011	CLOSED_BOUNDED	Historical negative reproduced; D passes; reopen on timing/layout change
+E1D-WSYNC	OPEN_CHANGE_RISK	76/76 visible path; no observed overrun
+E1D-TOOL-01	CLOSED_TOOLING	Callback vs logical tick and render latency oracle corrected
+E1D-TOOL-02	CLOSED_TOOLING	Stale framebuffer on repeated initialization; one core/reset control passes
+E1D-TOOL-03	CLOSED_TOOLING	TV palette expectation corrected
+E1D-TOOL-04	CLOSED_TOOLING	Gopher apt mirror failure; retry success
+E1D-PCM	PASS_BOUNDED	C/D equal; B/C differs; human sound separate
+PACH-E1-001	OPEN_PHYSICAL	Electrical input
+PACH-E1-002/003	OPEN_PHYSICAL	Overscan/blue contrast
+PACH-E1-004	OPEN_HUMAN	Exact E1D final human trial
