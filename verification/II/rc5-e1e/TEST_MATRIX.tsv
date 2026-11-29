@@ -1,0 +1,11 @@
+Area	Disposition	Evidence
+Native/Diff	PASS	4 clean builds,513 FF,675 same symbols
+ROM reachability	PASS_BOUNDED	1779 sites,58 read sites,6499 pairs
+All initial banks	PASS_BOUNDED	4/4,48 matched frames
+Stella	PASS_BOUNDED	4378/4378 output,4376 full hashes; cold register-only explained
+Standard Stella	PASS	6000/6000 RAM/pixels/PCM
+Gopher	PASS_BOUNDED	6000/6000 ordinary/deep, actual two-channel signal equal
+Rules	PASS_BOUNDED	202/202 oracle
+Memory/Timing	PASS_BOUNDED	No removed/forbidden accesses; identical WCET
+Negative controls	PASS	3 detected; cold repeat control
+Physical/human/PAL	NOT_RUN_SEPARATE	No promotion

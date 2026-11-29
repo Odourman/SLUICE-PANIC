@@ -1,0 +1,7 @@
+ID	Status	Finding
+E1E-BOOT-REG	CLOSED_TOOLING	Same-ROM cold A/X/Y variation
+E1E-DUMMY	PASS_BOUNDED	F27B retained; mutant detected
+E1E-WCET	OPEN_CHANGE_RISK	76/76 exact path
+SP-VER-011	CLOSED_BOUNDED	Witnesses pass
+E1E-SCOPE	OPEN_SEPARATE	Physical/human/PAL, not corrupt-state proof
+E1E-PROMOTION	PENDING_MAIN	Frozen E1D, no runtime benefit
