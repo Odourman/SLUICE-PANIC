@@ -1,0 +1,46 @@
+name: E1E Gopher bus and audio equivalence
+on:
+  push:
+    branches: [verification/rc5-e1e-independent-equivalence]
+    paths: ['.github/workflows/verification-e1e-gopher-deep.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gopher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: E1E_INDEPENDENT_NATIVE
+          run-id: 46275454333
+          github-token: ${{ github.token }}
+          path: native
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev libgl1-mesa-dev libasound2-dev
+          mkdir -p evidence
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher2600
+          git -C /tmp/gopher2600 rev-parse HEAD > evidence/gopher_commit.txt
+          go version > evidence/go_version.txt
+          cp verification/II/rc5-e1e/gopher-deep.go /tmp/gopher2600/verify_e1e_deep.go
+          (cd /tmp/gopher2600 && python "$GITHUB_WORKSPACE/verification/II/rc5-e1e/gopher-instrument.py")
+          git -C /tmp/gopher2600 diff > evidence/instrumentation.patch
+          (cd /tmp/gopher2600 && go run verify_e1e_deep.go "$GITHUB_WORKSPACE/native/d/SLUICE_PANIC_NTSC.bin" 37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28 "$GITHUB_WORKSPACE/evidence/d.audio.raw") > evidence/d.jsonl
+          (cd /tmp/gopher2600 && go run verify_e1e_deep.go "$GITHUB_WORKSPACE/native/e/SLUICE_PANIC_NTSC.bin" 8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b "$GITHUB_WORKSPACE/evidence/e.audio.raw") > evidence/e.jsonl
+          test "$(wc -l < evidence/d.jsonl)" -eq 6000
+          cmp evidence/d.jsonl evidence/e.jsonl
+          cmp evidence/d.audio.raw evidence/e.audio.raw
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E1E_GOPHER_DEEP
+          path: evidence/
