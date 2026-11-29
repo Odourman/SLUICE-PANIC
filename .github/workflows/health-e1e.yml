@@ -1,0 +1,50 @@
+name: E1E isolated native source cleanup
+on:
+  push:
+    branches: [health/e1e-final-source-cleanup]
+  pull_request:
+    branches: [feature/rc5-playable-redesign]
+    paths: ['tools/build_rc5_e1e.py', '.github/workflows/health-e1e.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install native DASM
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y dasm
+      - name: Two clean native builds and exact byte gates
+        run: |
+          set -euxo pipefail
+          BASE=8d148ba71b1b0721105506314d11e62ed9c4ce01
+          git merge-base --is-ancestor "$BASE" HEAD
+          git diff --exit-code "$BASE" HEAD -- src graphics tools/build_rc2.py tools/build_rc5_a1.py tools/build_rc5_e1d.py
+          mkdir -p /tmp/e1e_a /tmp/e1e_b evidence
+          git archive HEAD | tar -x -C /tmp/e1e_a
+          git archive HEAD | tar -x -C /tmp/e1e_b
+          (cd /tmp/e1e_a && python tools/build_rc5_e1e.py build/e1e) | tee evidence/native_a.log
+          (cd /tmp/e1e_b && python tools/build_rc5_e1e.py build/e1e) | tee evidence/native_b.log
+          for file in /tmp/e1e_a/build/e1e/*.bin /tmp/e1e_a/build/e1e/*.asm /tmp/e1e_a/build/e1e/*.sym /tmp/e1e_a/build/e1e/diff.json; do
+            cmp "$file" "/tmp/e1e_b/build/e1e/$(basename "$file")"
+          done
+          cp -a /tmp/e1e_a/build/e1e evidence/candidate
+          cp -a /tmp/e1e_a/build/e1e_baseline evidence/baseline
+          git rev-parse HEAD > evidence/source_commit.txt
+          git archive --format=zip HEAD > evidence/source.zip
+          dpkg-query -W dasm > evidence/tool_versions.txt
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E1E_NATIVE_SOURCE_CLEANUP
+          path: evidence/
+          if-no-files-found: error
