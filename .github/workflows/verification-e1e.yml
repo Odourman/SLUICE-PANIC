@@ -1,0 +1,79 @@
+name: E1E independent equivalence
+on:
+  push:
+    branches: [verification/rc5-e1e-independent-equivalence]
+    paths: ['.github/workflows/verification-e1e.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y dasm
+          mkdir -p /tmp/d1 /tmp/d2 /tmp/e1 /tmp/e2 evidence
+          for n in 1 2; do
+            git archive 8d148ba71b1b0721105506314d11e62ed9c4ce01 | tar -x -C /tmp/d$n
+            git archive fa385d6e0305617c3cde27898a1934daf0b956a3 | tar -x -C /tmp/e$n
+            (cd /tmp/d$n && python tools/build_rc5_e1d.py build) > evidence/d$n.log
+            (cd /tmp/e$n && python tools/build_rc5_e1e.py build/e1e) > evidence/e$n.log
+          done
+          for spec in d:build e:build/e1e; do
+            k=${spec%:*}; p=${spec#*:}
+            mkdir -p evidence/$k
+            for n in 0 1 2 3; do
+              for ext in bin sym; do cmp "/tmp/${k}1/$p/NTSC_bank$n.$ext" "/tmp/${k}2/$p/NTSC_bank$n.$ext"; done
+              cmp "/tmp/${k}1/$p/bank$n.asm" "/tmp/${k}2/$p/bank$n.asm"
+              cp "/tmp/${k}1/$p/NTSC_bank$n."{bin,lst,sym} "/tmp/${k}1/$p/bank$n.asm" evidence/$k/
+              cp "/tmp/${k}2/$p/NTSC_bank$n.lst" evidence/$k/repeat_bank$n.lst
+            done
+            cmp "/tmp/${k}1/$p/SLUICE_PANIC_NTSC.bin" "/tmp/${k}2/$p/SLUICE_PANIC_NTSC.bin"
+            cp "/tmp/${k}1/$p/SLUICE_PANIC_NTSC.bin" evidence/$k/
+          done
+          echo '37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28  evidence/d/SLUICE_PANIC_NTSC.bin' | sha256sum -c
+          echo '8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b  evidence/e/SLUICE_PANIC_NTSC.bin' | sha256sum -c
+          dpkg-query -W dasm > evidence/versions.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E1E_INDEPENDENT_NATIVE
+          path: evidence/
+  gopher:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: E1E_INDEPENDENT_NATIVE
+          path: native
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev libgl1-mesa-dev libasound2-dev
+          mkdir -p evidence
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher2600
+          cp verification/II/rc5-e1e/gopher-controller.go /tmp/gopher2600/verify_e1e_controller.go
+          git -C /tmp/gopher2600 rev-parse HEAD > evidence/gopher_commit.txt
+          go version > evidence/go_version.txt
+          (cd /tmp/gopher2600 && go run verify_e1e_controller.go "$GITHUB_WORKSPACE/native/d/SLUICE_PANIC_NTSC.bin" 37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28) > evidence/d.jsonl
+          (cd /tmp/gopher2600 && go run verify_e1e_controller.go "$GITHUB_WORKSPACE/native/e/SLUICE_PANIC_NTSC.bin" 8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b) > evidence/e.jsonl
+          test "$(wc -l < evidence/d.jsonl)" -eq 6000
+          cmp evidence/d.jsonl evidence/e.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: E1E_GOPHER_AB
+          path: evidence/
