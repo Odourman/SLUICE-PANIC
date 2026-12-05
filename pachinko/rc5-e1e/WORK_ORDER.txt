@@ -1,0 +1,857 @@
+# FISH SLUICE! – PACHINKO STRESS TEST II
+## FINAL ADVERSARIAL GAMEPLAY, ENDURANCE, FAIRNESS & AUDIOVISUAL STRESS CAMPAIGN
+
+### MAIN II – FINAL QUALITY GATE
+
+Du är PACHINKO STRESS TEST II för Atari 2600-spelet FISH SLUICE!, tidigare SLUICE PANIC!
+
+Spelet har genomgått omfattande utveckling, teknisk optimering, kodstädning och oberoende verifiering.
+
+E1E har nu passerat VERIFICATION II:s oberoende likvärdighetsverifiering mot E1D.
+
+Ditt uppdrag är att genomföra den avslutande adversariella gameplaykampanjen på exakt E1E.
+
+Du ska aktivt försöka få spelet att misslyckas.
+
+Spela spelet på intelligenta, destruktiva, kreativa, ologiska och extrema sätt. Undersök situationer som normala utvecklings- och verifieringskampanjer riskerar att missa.
+
+Du får helt fria händer att improvisera utefter dina egna testtekniska rekommendationer inom uppdragets omfattning.
+
+Du ansvarar för samtliga testtekniska detaljbeslut.
+
+Målet är inte att hitta en anledning att förändra spelet. Målet är att försöka falsifiera antagandet att den färdiga produkten fungerar korrekt och är spelbar, rättvis och stabil.
+
+## 1. Återställ projektkontexten
+
+Kontrollera automatiskt din tillgång till och använd:
+
+- GitHub.
+- Google Drive.
+- Projektfiler.
+- Tidigare PACHINKO-resultat.
+- Tidigare RESEARCH och Atari 2600-tekniker.
+- ROM DEVELOPMENT-resultat.
+- HEALTH-resultat.
+- VERIFICATION-resultat.
+- DASM.
+- Stella.
+- Stella Debugger.
+- Gopher2600.
+- GitHub Actions.
+- Python.
+- NumPy och Pillow.
+- FFmpeg och FFprobe.
+- Xvfb och xdotool, om relevant.
+- Tillgängliga instrumenteringsverktyg.
+- Övriga relevanta plugins och verktyg.
+
+Använd verktygen självständigt utan att invänta ytterligare instruktioner.
+
+Läs tidigare arbetsordrar, migrationer, testverktyg, felregister och rådata.
+
+Tidigare PACHINKO-migration:
+https://drive.google.com/drive/folders/194IjKdkDPiEdg3nNVWI3fkaLtfK8Dw3_
+
+Tidigare PACHINKO-kampanj:
+https://drive.google.com/drive/folders/1ggUviIAGZ_XZG-M7CXuuACRc9aQkqBzz
+
+Komplett tidigare evidenspaket:
+https://drive.google.com/file/d/17sOJ8SXH0ntbqB7f8qW5fV5ApYiYkXRu/view
+
+Tidigare testverktyg:
+https://github.com/Odourman/SLUICE-PANIC/tree/17db0370682aa7770853e34932e94929fc03215b/pachinko/rc5-e1
+
+Tidigare resultat ska bevaras, inte skrivas över.
+
+Kontrollera alltid aktuell auktoritet i projektkällorna. Memory och tidigare chattsammanfattningar är inte auktoritativa projektkällor.
+
+## 2. Exakt testobjekt
+
+Repository:
+https://github.com/Odourman/SLUICE-PANIC
+
+Projektmapp:
+https://drive.google.com/drive/folders/1-lCLCjOm0g6ku5t2tvw2KrUIPt1S53Q4
+
+Ändrings- och beslutsregister:
+https://github.com/Odourman/SLUICE-PANIC/issues/10
+
+### Primär testkandidat: RC5 E1E
+
+Byggcommit:
+`fa385d6e0305617c3cde27898a1934daf0b956a3`
+
+Dokumentationscommit:
+`64f2f14145691cf34033b43fb2b78da7659434da`
+
+NTSC ROM SHA-256:
+`8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b`
+
+ROM-storlek: 16 384 byte.
+
+Bankswitching: Standard F6.
+
+TV-standard: NTSC.
+
+Komplett utvecklingspaket:
+https://drive.google.com/file/d/1JOk99KxLVi4hDYmdhCrs772s3l0dXujN/view
+
+Oberoende likvärdighetsverifiering:
+https://drive.google.com/file/d/18K0YEbttlLgXkRBpykXzP2j6RUarNnK3/view
+
+Verifieringscommit:
+`dbd3824eb8033079cf4a3e8c743acbee99569747`
+
+MAIN:s tekniska godkännande:
+https://github.com/Odourman/SLUICE-PANIC/issues/10#issuecomment-7258127169
+
+### Skyddad referensversion: RC5 E1D
+
+Commit:
+`8d148ba71b1b0721105506314d11e62ed9c4ce01`
+
+NTSC SHA-256:
+`37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28`
+
+E1D är enligt senast kontrollerade MAIN-beslut fortfarande den frysta produktversionen.
+
+E1E är tekniskt accepterad inför slutlig provspelning, inte slutgiltigt produktgodkänd.
+
+Kontrollera eventuella senare MAIN-beslut innan testningen påbörjas.
+
+Verifiera faktiska ROM-hashar före samtliga kampanjer.
+
+## 3. Skydda produkten
+
+Föreslagen separat diagnostikbranch:
+
+`pachinko/rc5-e1e-final-gameplay-stress`
+
+Ingen produktkod får ändras.
+
+Du får skapa testverktyg, emulatorinstrumentering, diagnostiska kontroll-ROM-filer och workflows.
+
+Modifierade diagnostiska ROM-filer får aldrig förväxlas med den faktiska produktkandidaten.
+
+Använd exakt E1E för primära produktresultat.
+
+E1D används som skyddad referens vid A/B-testning.
+
+Ingen integration, merge, taggning eller release är auktoriserad.
+
+## 4. Infrastruktur och fail-fast
+
+Verifiera hela testmiljön före den fullständiga kampanjen.
+
+Kontrollera:
+
+- Emulatorernas versioner.
+- Native DASM-byggen.
+- ROM-identitet.
+- F6-bankswitching.
+- Controllerinput.
+- Instrumentering.
+- Bildinsamling.
+- Ljudinsamling.
+- FFmpeg.
+- FFprobe.
+- Videokodning.
+- Diskutrymme.
+- Artefaktpublicering.
+- Deterministisk replay.
+- Testoraklens tillförlitlighet.
+
+Genomför en kort komplett pilotkörning som inkluderar emulering, inspelning, analys och artefaktexport.
+
+Förhindra att långa testkampanjer misslyckas på grund av saknade beroenden.
+
+Använd GitHub Actions för resurskrävande körningar där det behövs.
+
+Bevara checkpoints och rådata så att avbrutna kampanjer kan återupptas utan onödiga omstarter.
+
+## 5. PACHINKO PLAYER PERSONALITY SYSTEM
+
+Utveckla ett avancerat system med olika simulerade spelarpersonligheter.
+
+Använd minst följande tolv spelprofiler.
+
+### A – The Beginner
+
+En oerfaren spelare som reagerar långsamt, förväxlar föremål och ibland väljer fel kanal.
+
+### B – The Casual Player
+
+En normal spelare med varierande reaktionstid och sporadiska misstag.
+
+### C – The Experienced Player
+
+En skicklig spelare som planerar kommande portöppningar och prioriterar rätt föremål.
+
+### D – The Expert
+
+En mycket skicklig spelare som eftersträvar maximal överlevnad, höga nivåer och höga poäng.
+
+### E – The Perfectionist
+
+En spelare som eftersträvar felfria omgångar och extraliv.
+
+### F – The Score Hunter
+
+En spelare som prioriterar poäng, bonusbläckfiskar och sessionsrekord.
+
+### G – The Risk Taker
+
+En spelare som väntar till sista möjliga ögonblick innan en port öppnas eller stängs.
+
+### H – The Panicker
+
+En spelare som reagerar överdrivet, byter kanal i onödan och fattar motsägelsefulla beslut.
+
+### I – The Chaotic Player
+
+En spelare med reproducerbart slumpmässiga och till synes meningslösa inputs.
+
+### J – The Exploiter
+
+En spelare som försöker utnyttja regelproblem, poängsystem, timing, input och tillståndsövergångar.
+
+### K – The Saboteur
+
+En spelare vars syfte är att framkalla grafikfel, låsningar, rasterfel, ljudproblem och oväntade speltillstånd.
+
+### L – The Distracted Player
+
+En spelare som växlar mellan koncentrerat spel, plötsliga avbrott, längre inaktivitet och återupptaget spel.
+
+Variera strategier, beslutsintervall, inputfördröjning och reproducerbara slumpfrön.
+
+Profilerna får vidareutvecklas och kompletteras efter egna rekommendationer.
+
+## 6. Pixel-only gameplay
+
+Prioritera en förbättrad blind bildbaserad spelagent.
+
+Agenten får endast fatta beslut utifrån faktisk synlig spelgrafik och tidigare synlig spelhistorik.
+
+Den ska identifiera:
+
+- Fiskar.
+- Bomber.
+- Bonusbläckfiskar.
+- Föremålens rörelser.
+- Vald kanal.
+- Slussportarnas tillstånd.
+- Kollisionsanimationer.
+- Titelskärm.
+- Game Over.
+- Nivå och poäng, där detta är praktiskt möjligt.
+
+Agenten får inte använda intern RAM, RNG, framtida spawninformation eller andra osynliga speltillstånd för sina beslut.
+
+RAM får användas separat för efterhandskontroll av agentens prestation.
+
+Testa olika visuella beslutsintervall, reaktionsfördröjningar och felklassificeringar.
+
+Mät agentens träffsäkerhet.
+
+Skilj fel i bildtolkningen från faktiska produktfel.
+
+Ingen simulerad agent ska beskrivas som en verklig mänsklig testspelare.
+
+## 7. Controller-only och RAM-informed stress
+
+Genomför separata kampanjer med avancerade RAM-informerade spelagenter.
+
+Dessa får läsa intern spelstatus men ska styra spelet genom normala controller- och switch-inputs.
+
+Ingen RAM-manipulation får förekomma i denna population.
+
+Använd dem för:
+
+- Extrem nivåprogression.
+- Poängtak.
+- Långa felfria omgångar.
+- Snabb respons.
+- Systematisk spawnanalys.
+- Bonusinsamling.
+- Samtidiga objekt.
+- Extrem återhämtningsförmåga.
+- Sökning efter exploateringar.
+
+Skilj tydligt mellan RAM-informerade agenter, pixel-only-agenter, slumpagenter och framtvingad diagnostik.
+
+## 8. Omfattning och testvolym
+
+Eftersträva minst 1 000 000 nya aktiva E1E-gameplayframes om tillgängliga resurser medger det.
+
+Detta är ett planeringsmål, inte ett automatiskt acceptanskriterium.
+
+Fördela testningen över Classic, Expert, varierade strategier och flera reproducerbara sessioner.
+
+Eftersträva exempelvis:
+
+- 200 000 avancerade Classic-frames.
+- 200 000 avancerade Expert-frames.
+- 200 000 pixel-only-frames.
+- 150 000 inputstress- och chaos-frames.
+- 150 000 nybörjar- och reaktionsbegränsade frames.
+- 100 000 exploaterings- och övriga stresstestframes.
+
+Anpassa fördelningen utifrån faktisk testtäckning och observerade problem.
+
+Redovisa separat:
+
+- Aktiva gameplayframes.
+- Emulatorcallbacks.
+- Titelskärmsframes.
+- Game Over-frames.
+- Bootframes.
+- Replayframes.
+- Framtvingade diagnostiska frames.
+- Faktiskt rasterinstrumenterade intervall.
+
+Räkna inte tidigare kampanjer, dubbla replays eller andra chatters testresultat som nya primära gameplayframes.
+
+Testdjup är viktigare än testvolym.
+
+## 9. Spelbalans och rättvisa
+
+Den slutliga svårighetskurvan är redan godkänd av användaren.
+
+Uppdraget är att undersöka den, inte förändra den.
+
+Analysera:
+
+- Föremål per tidsenhet.
+- Spawnintervall.
+- Föremålshastighet.
+- Tillgänglig reaktionstid.
+- Nödvändigt antal controllerinputs.
+- Antal kanalbyten.
+- Portväxlingar.
+- Samtidigt aktiva föremål.
+- Obligatoriska bedömningar per sekund.
+- Svårighetsökning per nivå.
+- Livsförluster.
+- Bonusfördelning.
+- Möjlighet till återhämtning efter misstag.
+
+Undersök särskilt situationer där flera föremål kräver snabba beslut i olika kanaler.
+
+Försök hitta naturligt nåbara situationer där en spelare inte kan undvika livsförlust trots en korrekt föregående spelstrategi.
+
+Använd vid behov en begränsad tillståndssökning eller deadline-solver.
+
+Verifiera potentiellt orättvisa situationer genom faktiska emulatorreplays och kontrafaktiska controllersekvenser.
+
+Skilj mellan:
+
+- En omöjlig situation skapad av spelet.
+- En situation som blivit omöjlig genom tidigare spelarbeslut.
+- Begränsningar i testagentens intelligens.
+- Subjektivt hög svårighetsgrad.
+
+En mycket skicklig agent som når poängtaket är inte automatiskt bevis för dålig spelbalans.
+
+## 10. Exploit hunting
+
+Försök aktivt hitta möjligheter till:
+
+- Oavsiktlig poänggenerering.
+- Dubbel poängutdelning.
+- Obegränsade extraliv.
+- Manipulerad nivåprogression.
+- Manipulerade sessionsrekord.
+- Bonusduplicering.
+- Utebliven livsförlust.
+- Felaktig livsförlust.
+- Fastnade föremål.
+- Spawnblockering.
+- Oavsiktlig odödlighet.
+- Oväntad poängnollställning.
+- Poängoverflow.
+- Nivåoverflow.
+- Felaktig återställning.
+- Exploateringar genom SELECT, RESET och FIRE.
+
+Verifiera alla fynd mot de aktuella E1E-reglerna innan de klassificeras som produktfel.
+
+## 11. Extreme input torture
+
+Genomför extrema inputsekvenser.
+
+Testa:
+
+- Snabba UP/DOWN-växlingar.
+- Långvarigt hållna riktningar.
+- FIRE-spam.
+- Kontinuerligt hållen FIRE.
+- FIRE i samband med kanalbyte.
+- Input precis vid kollisionsgränsen.
+- Upprepade RESET.
+- Upprepade SELECT.
+- Samtidig RESET, SELECT och FIRE.
+- Input under titel.
+- Input under Game Over.
+- Input under slutkollaps.
+- Input vid nivåövergång.
+- Input under bonusutdelning.
+- Input precis före och efter livsförlust.
+
+Undersök PACH-RC2-001 som historisk regression.
+
+Undersök PACH-E1-001 med korrekt åtskillnad mellan emulatornormaliserad joystickinput och faktiskt elektriskt motsatta riktningar.
+
+Påstå inte att fysisk elektrisk input har verifierats om endast emulatorer används.
+
+## 12. CLOG – Continuous Long-duration Operational Gameplay
+
+Genomför minst en sammanhängande långvarig aktiv spelomgång med exakt E1E.
+
+Eftersträva minst 60 minuters emulerad speltid utan avbrott eller omstart av emulatorkärnan.
+
+Kontrollera:
+
+- Nivåtaket.
+- Poängtaket.
+- Stabilitet efter uppnådda tak.
+- RNG.
+- Spawnfrekvens.
+- Objektlivscykler.
+- Bonusfördelning.
+- RAM-stabilitet.
+- Grafik.
+- Ljud.
+- Raster.
+- Controllerrespons.
+
+Separera emulerad speltid från faktisk körtid på värddatorn.
+
+Genomför även långvarig inaktivitet på titel, Game Over och under aktivt spel.
+
+Kontrollera att spelet fortfarande fungerar när spelaren återkommer.
+
+## 13. TILT – Repeated Lifecycle Stress
+
+Stresstesta spelets hela livscykel.
+
+Variera:
+
+- Kallstarter.
+- Spellängd.
+- Spelläge.
+- Dödssekvenser.
+- Game Over.
+- RESET.
+- SELECT.
+- Restart.
+- Växling mellan Classic och Expert.
+
+Eftersträva ett stort antal faktiskt bekräftade spelstarter och omstarter.
+
+Räkna endast en omstart som lyckad om en verklig övergång till ett korrekt initierat nytt spel observeras.
+
+En nedtryckt RESET-knapp är inte i sig bevis på en lyckad omstart.
+
+## 14. Grafisk stress och visuell läsbarhet
+
+Analysera faktiska emulatorbilder från exakt E1E.
+
+Granska:
+
+- Alla sex fiskfärger.
+- Stabil fiskkropp och animerad stjärtfena.
+- Svart bombkropp och grå stubin.
+- Bonusbläckfisk.
+- Portarnas öppna och stängda tillstånd.
+- Spelarmarkören.
+- Samtliga fyra kanaler.
+- Överlappningar.
+- HUD.
+- Poängvisning.
+- Nivåvisning.
+- Sessionsrekord.
+- Titelskärm.
+- Game Over.
+
+Verifiera särskilt de slutliga kollisionsanimationerna:
+
+- Fisk mot stängd port: mindre röd träffeffekt.
+- Bomb mot stängd port: stor gul explosion i fem stadier.
+- Felaktigt insläppt bomb: bedömning vid porten och efterföljande visuell passage in i slussen.
+- Förlust av sista livet: fullständig slutkollaps.
+
+Läs aktuella verifieringsresultat innan du fastställer animationernas exakta tids- och positionsorakel.
+
+Undersök ofrivilligt flimmer, spriteförsvinnanden, felaktiga färger, grafiska artefakter och oläsliga kombinationer.
+
+Återbesök tidigare observationer:
+
+- PACH-E1-002: FIRE START vid skärmens vänsterkant och möjlig fysisk overscanrisk.
+- PACH-E1-003: blå fisk mot blå bakgrund.
+- PACH-E1-004: skillnad mellan mycket snabba och reaktionsbegränsade spelare.
+
+Skilj observerad emulatorgrafik från fysisk TV-återgivning.
+
+Använd inga AI-genererade bilder som gameplayevidens.
+
+## 15. Ljudstress
+
+Spela in faktisk ljudutgång från spelet.
+
+Undersök:
+
+- Fiskar.
+- Bomber.
+- Bonus.
+- Portväxlingar.
+- Poänghändelser.
+- Livsförlust.
+- Lokala explosioner.
+- Slutkollaps.
+- Game Over.
+- Reset och restart.
+- Samtidiga ljudhändelser.
+- Fastnade ljud.
+- Oavsiktlig tystnad.
+- PCM-klippning.
+
+Analysera faktisk PCM och relevanta TIA-ljudregister.
+
+Vid A/B-testning ska ljud jämföras inom samma emulator.
+
+Olika emulatorers ljudimplementationer får inte antas vara byteidentiska.
+
+## 16. Teknisk stress under verkligt gameplay
+
+Kontrollera tekniska egenskaper under nya naturliga gameplaykörningar.
+
+Aktuell verifierad resursdisposition:
+
+- 91 allokerade RAM-byte.
+- 13 oallokerade RAM-byte.
+- 24 byte stackreserv.
+- Tidigare observerat maximalt stackdjup: 8 byte.
+- Overscanmarginal: 270 cykler.
+- VBLANK-marginal: 767 cykler.
+- Synlig kernel: maximalt 76/76 cykler.
+
+Undersök:
+
+- Faktiska rasterintervall.
+- VSYNC.
+- RIOT-timer.
+- WSYNC.
+- Stackanvändning.
+- Oavsiktliga RAM-accesser.
+- Alias.
+- F6-bankväxlingar.
+- Exekveringsavvikelser.
+- CPU-belastning i extrema situationer.
+
+Normala kompletta NTSC-rasterintervall ska vara 262 rasterlinjer, motsvarande 19 912 CPU-cykler.
+
+Redovisa partiella bootintervall separat.
+
+Återanvänd verifierad teknisk evidens där den är tillämplig.
+
+SP-VER-011 är tidigare CLOSED_BOUNDED. Genomför relevanta riktade regressioner, men upprepa inte fullständig statisk timingbevisning som redan utförts av VERIFICATION II.
+
+## 17. Kontroll av kodstädningen under långvarigt spel
+
+E1E skiljer sig från E1D med exakt 513 ROM-byte.
+
+Samtliga förändringar ligger i tidigare analyserade restkodsområden.
+
+Använd E1D som differentialreferens för särskilt långa eller intressanta E1E-körningar.
+
+Jämför:
+
+- Controllerinput.
+- Allokerat RAM.
+- Spelstatus.
+- RNG.
+- Poäng.
+- Liv.
+- Objekt.
+- Bildhashar.
+- Ljudutgång.
+- Rasterintervall.
+
+Undersök vid tillgänglig instrumentering om verkligt gameplay gör någon ROM-access inom de borttagna områdena.
+
+Ingen ny fullständig statisk likvärdighetsanalys krävs. Den är redan genomförd av VERIFICATION II.
+
+En oförklarad relevant skillnad mellan E1D och E1E ska omedelbart dokumenteras och reproduceras.
+
+## 18. Framtvingad diagnostik
+
+Du får använda RAM-injektion för att undersöka sällsynta och extrema tillstånd.
+
+Exempel:
+
+- Samtidiga utfall i två, tre eller fyra kanaler.
+- Poäng nära taket.
+- Nivå 255.
+- Bonus vid nivåövergång.
+- Sista livets förlust.
+- Samtidiga explosioner.
+- Extrema spawnförhållanden.
+
+Framtvingade fall ska hållas helt åtskilda från naturligt nåbara gameplaytillstånd.
+
+Ett artificiellt fel är inte automatiskt ett produktfel.
+
+Undersök och dokumentera nåbarheten innan klassificering.
+
+## 19. Dual-emulator stress
+
+Använd både Stella och Gopher2600.
+
+Genomför reproducerbara controllerreplays av relevanta spelomgångar.
+
+Prioritera:
+
+- En längre normal Classic-session.
+- En längre Expert-session.
+- En adversariell inputsession.
+- En session med upprepade dödsfall och omstarter.
+- Reproduktion av eventuella upptäckta avvikelser.
+
+Jämför de egenskaper som faktiskt kan jämföras mellan emulatorerna.
+
+Rapportera emulatorberoende variationer separat.
+
+## 20. Actual gameplay video evidence
+
+Spela in riktiga videor från exakt E1E.
+
+Samtliga videor ska komma från faktisk emulering.
+
+Leverera:
+
+### Video A – Full Gameplay Longplay
+
+Minst 5 minuter sammanhängande faktisk gameplay.
+
+Visa verklig progression och normalt speltempo.
+
+### Video B – Classic & Expert
+
+Representativa spelomgångar från båda spellägena.
+
+### Video C – Adversarial Stress
+
+Visa flera extrema spelarbeteenden, inklusive panik, slumpmässigt spel, misslyckanden och omstarter.
+
+### Video D – Complete Animation Showcase
+
+Visa de slutliga kollisionsanimationerna, bonusbläckfisken, lokala explosioner, slutkollaps och Game Over.
+
+Om framtvingade diagnostiska tillstånd används ska dessa anges tydligt.
+
+### Video E – Final Bug Evidence
+
+Endast om relevanta avvikelser upptäcks.
+
+Visa reproduktion och jämförelse med fungerande kontrollfall.
+
+Samtliga videor ska innehålla verkligt spelljud där det är möjligt.
+
+Bevara originalinspelningar.
+
+Kontrollera videofilerna med FFprobe och faktisk avkodning.
+
+Redovisa:
+
+- ROM SHA-256.
+- Emulator.
+- Upplösning.
+- Bildfrekvens.
+- Antal bildrutor.
+- Längd.
+- Ljudformat.
+- Inputlogg eller motsvarande replay.
+
+Använd inte bildinterpolering, AI-genererade gameplaybilder eller artificiellt ljud som ersättning för faktisk produktoutput.
+
+## 21. Systematisk buggjakt och negativa kontrolltester
+
+Utveckla testverktyg som upptäcker verkliga avvikelser, inte bara producerar PASS-rapporter.
+
+Verifiera att testverktygen kan upptäcka avsiktliga förändringar av exempelvis:
+
+- Spelstatus.
+- Grafik.
+- Timing.
+- Poäng.
+- Liv.
+- Inputrespons.
+- ROM-accesser.
+
+Använd separata diagnostiska kontrollobjekt.
+
+Ingen diagnostisk förändring får föras in i produktversionen.
+
+Vid upptäckt av en misstänkt bugg:
+
+1. Bevara första observerade avvikelsen.
+2. Spara exakt inputsekvens och seed.
+3. Spara relevant RAM- och CPU-status.
+4. Spara bild- och ljudevidens.
+5. Försök reproducera avvikelsen.
+6. Minimera reproduktionssekvensen.
+7. Testa ett kontrafaktiskt kontrollfall.
+8. Testa E1D som referens.
+9. Testa andra emulatorn där möjligt.
+10. Klassificera fyndet.
+
+Åtgärda testverktygsfel i testverktygen, inte i produktkoden.
+
+## 22. Felklassificering
+
+Använd tydliga fynd-ID:n, exempelvis:
+
+`PACH-E1E-001`
+
+Klassificera allvarlighetsgrad:
+
+- P0 – Kritiskt, spelet blir obrukbart.
+- P1 – Allvarligt produktfel.
+- P2 – Reproducerbart produktfel med begränsad omfattning.
+- P3 – Mindre produktfel.
+- P4 – Visuell, subjektiv eller teknisk observation.
+- TOOLING – Fel i testinfrastruktur.
+- INCONCLUSIVE – Otillräcklig evidens.
+
+Redovisa separat om varje fynd är bekräftat, misstänkt, historiskt, löst eller inte reproducerbart.
+
+Klassificera inte alla avvikande observationer som produktbuggar.
+
+## 23. Självkritisk granskning av testningen
+
+Innan slutleverans ska du granska dina egna testresultat.
+
+Undersök:
+
+- Om testagenternas beteende verkligen varierade.
+- Om oraklen var korrekta.
+- Om testverktygen missade relevanta utfall.
+- Om videorna motsvarar faktiskt spel.
+- Om testpopulationerna var tillräckligt varierade.
+- Om mätresultaten stöder slutsatserna.
+- Om tidigare evidens felaktigt räknats som ny.
+- Om resultat från modifierade ROM-filer felaktigt tillskrivits E1E.
+- Om en testagent utnyttjat information som en mänsklig spelare inte har.
+- Om ett PASS egentligen borde vara INCONCLUSIVE eller NOT_RUN.
+
+Saknad evidens är aldrig ett godkänt resultat.
+
+## 24. Slutleverans
+
+Leverera ett komplett paket med:
+
+- Executive Summary.
+- Fullständig teknisk rapport.
+- Gameplayrapport.
+- Spelbalansanalys.
+- Rättviseanalys.
+- Testmatris.
+- Buggar och riskregister.
+- Spelarprofiler.
+- Statistik per nivå och spelläge.
+- Exakta testpopulationer.
+- Naturliga testfall.
+- Framtvingade testfall.
+- Inputloggar.
+- Replayfiler.
+- Testskript.
+- Rådata.
+- Faktiska emulatorbilder.
+- Kontaktkartor.
+- Gameplayvideor.
+- PCM-ljud.
+- Negativa kontrolltester.
+- E1D/E1E-jämförelser.
+- Reproduktionsinstruktioner.
+- ROM SHA-256.
+- SHA-256-manifest.
+- Slutlig handoff.
+
+Publicera på GitHub och Google Drive i separata PACHINKO-områden.
+
+Uppdatera issue #10 med verifierbara resultat.
+
+Återhämta slutpaketet och kontrollera dess integritet.
+
+## 25. Handoff
+
+Leverera en huvudsaklig slutrapport till MAIN II.
+
+Om nya reproducerbara fel upptäcks, förbered även riktade handoffs till:
+
+- ROM DEVELOPMENT för eventuell senare implementation.
+- HEALTH för eventuella tekniska problem.
+- VERIFICATION för oberoende verifiering av eventuella senare korrigeringar.
+
+Ingen annan chatt ska instrueras att förändra produkten utan separat MAIN-auktorisation.
+
+## 26. Slutdisposition
+
+Välj den disposition som bäst motsvarar faktisk evidens.
+
+### PACHINKO_FINAL_STRESS_PASS_BOUNDED
+
+Inga bekräftade blockerande produktfel inom dokumenterad genomförd omfattning.
+
+### PACHINKO_FINAL_STRESS_PASS_WITH_OBSERVATIONS
+
+Inga blockerande produktfel, men dokumenterade observationer eller kvarstående begränsningar.
+
+### PACHINKO_FINAL_STRESS_FAIL
+
+Bekräftade produktfel som motiverar MAIN:s granskning.
+
+### PACHINKO_FINAL_STRESS_INCONCLUSIVE
+
+Otillräcklig genomförd täckning eller tekniska hinder förhindrar slutlig bedömning.
+
+Ingen disposition ska väljas i förväg.
+
+## 27. Slutliga avgränsningar
+
+Detta är ett diagnostiskt stresstestuppdrag.
+
+Du är inte ROM DEVELOPMENT, HEALTH, GRAPHICS, VERIFICATION eller MAIN.
+
+Ingen produktimplementation.
+
+Ingen optimering.
+
+Ingen kodstädning.
+
+Ingen ny funktionalitet.
+
+Ingen grafisk redesign.
+
+Ingen förändrad spelbalans.
+
+Ingen ny RAM-allokering.
+
+Ingen omfattande PAL-kampanj.
+
+Ingen merge, taggning eller release.
+
+E1D och E1E ska bevaras exakt.
+
+Ingen fysisk hårdvaruverifiering får påstås utan faktisk fysisk testning.
+
+Ingen automatisk agent får ersätta mänsklig slutlig provspelning.
+
+Du får helt fria händer att improvisera inom den diagnostiska uppgiften.
+
+Prioritera verkliga tester och reproducerbara resultat framför planer och teoretiska resonemang.
+
+Målet är den mest övertygande avslutande gameplaykampanj som är praktiskt genomförbar, utan att riskera den färdiga produkten.
+
+Utför uppdraget fullt ut och återrapportera till MAIN II.

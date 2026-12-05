@@ -1,0 +1,18 @@
+Area	Status	New coverage	Limit
+Identity and native builds	PASS	Exact E1D/E1E hashes, 513 FF-only allowed bytes, four clean DASM builds in CI and retrieved banks	No source change
+RAIN	PASS_BOUNDED	1,014,000 active primary frames, 1,045,280 callbacks, 845,040 semantic comparisons; 12 simulated policy types plus two pixel agents and video	Heuristics, not human or mathematical optimum
+CLOG	PASS_BOUNDED	216,000 uninterrupted Expert active frames, caps, zero losses	60 min emulator nominal, not hardware
+TILT	PASS_BOUNDED	259 observed mode-entry starts, 178 observed reset initialized, 244 Game Over, 210 completed collapses	Separate counts; not all lifecycle sequences
+Pixel-only	PASS_WITH_LIMITS	100,000 primary active, 16,660 keeper checks and 64,720 gate comparisons	Colored object group, not independent bonus/HUD recognition
+Fairness	PASS_BOUNDED	135/135 projected 24-frame plans, 6 actual counterfactuals avoided loss	Not exhaustive or universal
+Natural timing	PASS_BOUNDED	1,832 primary traced callbacks, 1,100 paired regular intervals, 15 boot partials	Not per-frame full trace
+Forced timing	PASS_BOUNDED	240 injected mixed arrivals and 4 historical witnesses; 479+8 regular intervals	Forced, not natural
+Negative controls	PASS_BOUNDED	A2R timing four, start-lives and title mutation detected	Does not replace independent prior dummy-read verification
+Memory/stack	PASS_BOUNDED	Primary sampled trace SP F7 min, zero direct free writes or removed reads	Not new all-path alias/CPU proof
+Stella differential	PASS	608+18008 callbacks same inputs, 91 bytes/pixel hashes/PCM and sampled raster equal	Same core, exact D/E
+Dual emulator	PASS_BOUNDED	4x12000 Gopher rows each D/E; 48,000 Stella replays all 91-byte equal to Gopher E	Cross-core PCM/video byte identity not asserted
+Graphics	PASS_WITH_OBSERVATIONS	1644 forced pixel cases, 28 title/score captures, native PNG/contact sheets, zero empty objects	TV overscan and physical colors not run; not exhaustive overlaps
+Animation	PASS_BOUNDED	36 forced fixtures and 44 assertions, red fish/yellow bomb source/visual records, transit, terminal 96 frames	Not new complete pixel-oracle every animation phase; prior independent evidence retained
+Input	PARTIAL	14/15 directed assertions, opposed four SWCHA bus probes, historical RC2 regression pass	Electrical both pins untested
+Audio and video	PASS_BOUNDED	Four actual MP4 and PCM WAV, FFprobe/decode checked, 0 PCM clipping; TIA write trace animation	No exhaustive event priority or human audio evaluation
+Physical/human/PAL	NOT_RUN	NTSC emulator only	Separate MAIN decision/human trial

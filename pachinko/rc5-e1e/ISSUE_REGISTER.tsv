@@ -1,0 +1,7 @@
+ID	Severity	Status	Observation	Evidence	Recommendation
+PACH-E1E-001	TOOLING/INCONCLUSIVE	REPRODUCED_HISTORICAL	Simultaneous UP+DOWN normalized to DOWN by Stella; input edge test fails literal neutral assertion	input_edges result 14/15; opposed raw SWCHA DF vs EF for UP, four dual-direction probes DF	No ROM patch; test physical pins separately
+PACH-E1E-002	P4	OBSERVATION	FIRE START extends x0..155 at native 160-pixel width	visual_e1e actual title PNG and contact_3, SUMMARY bounds	Check physical overscan before any layout change; no clipping observed in emulator
+PACH-E1E-003	P4	OBSERVATION	Blue fish on blue water has mean luminance difference 25.818/255	visual_e1e/pixels.json palette cases	Human grayscale/TV readability test; no speculative palette edit
+PACH-E1E-004	P4	OBSERVATION	Fast agent can remain lossless to caps, slower/chaotic policies lose lives; approved difficulty remains unchanged	profile and CLOG data, fairness counterfactuals	Human final trial, no balance change based on agent alone
+PACH-E1E-005	INCONCLUSIVE	COVERAGE_LIMIT	Pixel classifier recognizes black bomb vs colored moving object; does not fully distinguish fish/bonus or read HUD digits; 222 gate classification errors	pixel_fast and pixel_slow result; per-decision visual checks	Do not treat AI as human or classifier errors as product bugs
+SP-VER-011	HISTORICAL	CLOSED_BOUNDED_RETEST_PASS	A2R four 263-line negative controls reproduced, E1E 8 normal paired intervals	negative_a2r, witness, forced	Preserve 76/76 change risk and previous conditional timing proof
