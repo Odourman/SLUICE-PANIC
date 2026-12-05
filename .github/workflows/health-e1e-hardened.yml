@@ -1,0 +1,120 @@
+name: E1E hardened native build (lab only)
+on:
+  push:
+    branches: [health/e1e-build-chain-hardening]
+  pull_request:
+    branches: [health/e1e-final-source-cleanup]
+    paths: ['tools/build_e1e_hardened.py', 'tools/test_e1e_hardened.py', '.github/workflows/health-e1e-hardened.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare isolated inputs and exact shared-kit DASM component
+        shell: bash
+        run: |
+          set -euo pipefail
+          diag="$RUNNER_TEMP/hardening-diagnostics"
+          mkdir "$diag"
+          work=$(mktemp -d "$RUNNER_TEMP/e1e-native.XXXXXXXX")
+          printf 'WORK=%s\nDIAG=%s\n' "$work" "$diag" >> "$GITHUB_ENV"
+          git rev-parse HEAD | tee "$diag/infrastructure_commit.txt"
+          git merge-base --is-ancestor 64f2f14145691cf34033b43fb2b78da7659434da HEAD
+          git diff --exit-code 64f2f14145691cf34033b43fb2b78da7659434da HEAD -- src graphics tools/build_rc2.py tools/build_rc5_a1.py tools/build_rc5_e1d.py tools/build_rc5_e1e.py .github/workflows/health-e1e.yml
+          git archive --format=zip 8d148ba71b1b0721105506314d11e62ed9c4ce01 > "$work/D.zip"
+          git archive --format=zip fa385d6e0305617c3cde27898a1934daf0b956a3 > "$work/E.zip"
+          # Same binary as approved shared kit (verified locally from Drive).
+          # CI has no private Drive credential; do not substitute another DASM build.
+          curl --fail --location --retry 3 --silent --show-error 'https://deb.debian.org/debian/pool/main/d/dasm/dasm_2.20.15~20201109+really2.20.14.1-2_amd64.deb' -o "$work/dasm.deb"
+          dpkg-deb -x "$work/dasm.deb" "$work/dasm-package"
+          printf '%s  %s\n' cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291 "$work/dasm-package/usr/bin/dasm" | sha256sum -c | tee "$diag/tool_identity.log"
+          python3 --version | tee "$diag/python_version.log"
+      - name: Two fresh full generator builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset PYTHONOPTIMIZE PYTHONPATH
+          export GITHUB_SHA=$(git rev-parse HEAD)
+          for n in a b; do
+            python3 -I tools/build_e1e_hardened.py build --dzip "$WORK/D.zip" --ezip "$WORK/E.zip" --dasm "$WORK/dasm-package/usr/bin/dasm" --output "$WORK/validated-$n" 2>&1 | tee "$DIAG/build-$n.log"
+          done
+          for version in D E; do
+            for f in "$WORK/validated-a/$version/"*.asm "$WORK/validated-a/$version/"*.sym "$WORK/validated-a/$version/"*.bin; do
+              cmp "$f" "$WORK/validated-b/$version/$(basename "$f")"
+            done
+          done
+      - name: Negative control laboratory
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset PYTHONOPTIMIZE PYTHONPATH
+          python3 tools/test_e1e_hardened.py --valid "$WORK/validated-a" --dzip "$WORK/D.zip" --ezip "$WORK/E.zip" --dasm "$WORK/dasm-package/usr/bin/dasm" 2>&1 | tee "$DIAG/negative_controls.log"
+      - name: Final identity and exact inventory gate
+        id: gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I tools/build_e1e_hardened.py verify "$WORK/validated-a" | tee "$DIAG/final-a.log"
+          python3 -I tools/build_e1e_hardened.py verify "$WORK/validated-b" | tee "$DIAG/final-b.log"
+          echo 'validated=yes' >> "$GITHUB_OUTPUT"
+      - name: Validated NTSC output (not a release)
+        if: ${{ success() && steps.gate.outputs.validated == 'yes' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_VALIDATED_NTSC_LAB_${{ github.run_id }}_${{ github.run_attempt }}
+          path: |
+            ${{ env.WORK }}/validated-a
+            ${{ env.WORK }}/validated-b
+          if-no-files-found: error
+      - name: Diagnostic logs only (may contain failures, never ROMs)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_DIAGNOSTICS_ONLY_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hardening-diagnostics/*.log
+          if-no-files-found: warn
+  reject_probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Exercise actual rejected publication path
+        id: gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d "$RUNNER_TEMP/reject-probe.XXXXXXXX")
+          echo "PROBE=$dir" >> "$GITHUB_ENV"
+          if python3 -O tools/build_e1e_hardened.py build --dzip "$dir/D.zip" --ezip "$dir/E.zip" --dasm "$dir/dasm" --output "$dir/validated" > "$dir/rejection.log" 2>&1; then
+            echo 'unexpected acceptance' >&2
+            exit 1
+          fi
+          cat "$dir/rejection.log"
+          grep -F 'REJECTED: optimized Python/PYTHONOPTIMIZE forbidden' "$dir/rejection.log"
+          test ! -e "$dir/validated"
+          echo 'expected rejection; validated marker deliberately absent' >> "$dir/rejection.log"
+      - name: Must be skipped for rejected output
+        if: ${{ success() && steps.gate.outputs.validated == 'yes' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: FORBIDDEN_REJECTION_PROBE_VALIDATED_${{ github.run_id }}
+          path: ${{ env.PROBE }}/validated
+          if-no-files-found: error
+      - name: Rejection proof only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_REJECTION_PROOF_ONLY_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ env.PROBE }}/rejection.log
+          if-no-files-found: warn
