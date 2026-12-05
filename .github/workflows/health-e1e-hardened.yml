@@ -33,7 +33,7 @@ jobs:
           git archive --format=zip fa385d6e0305617c3cde27898a1934daf0b956a3 > "$work/E.zip"
           # Same binary as approved shared kit (verified locally from Drive).
           # CI has no private Drive credential; do not substitute another DASM build.
-          curl --fail --location --retry 3 --silent --show-error 'https://deb.debian.org/debian/pool/main/d/dasm/dasm_2.20.15~20201109+really2.20.14.1-2_amd64.deb' -o "$work/dasm.deb"
+          curl --fail --location --retry 3 --silent --show-error 'https://archive.ubuntu.com/ubuntu/pool/universe/d/dasm/dasm_2.20.15~20201109+really2.20.14.1-2_amd64.deb' -o "$work/dasm.deb"
           dpkg-deb -x "$work/dasm.deb" "$work/dasm-package"
           printf '%s  %s\n' cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291 "$work/dasm-package/usr/bin/dasm" | sha256sum -c | tee "$diag/tool_identity.log"
           python3 --version | tee "$diag/python_version.log"
