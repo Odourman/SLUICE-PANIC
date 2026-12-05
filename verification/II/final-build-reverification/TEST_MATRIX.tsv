@@ -1,0 +1,12 @@
+Area	Disposition	Evidence
+Archives	PASS	192/192,203/203;11/8 nested CRC
+Toolchain	PASS_BOUNDED	50/50; double native; Gopher1800+120; alternative Stella GUI
+Native	PASS	One new D/E pair;32 groups exact;513 FF-only;0 E delta
+MAIN-BUILD-001	CLOSED_VERIFIED_BOUNDED	23/23 original ACCEPT to corrected REJECT; publish rejects
+VER-BUILD-003	CLOSED_VERIFIED_BOUNDED	Independent semantic reconstruction; rebound negative tests
+VER-BUILD-002	CLOSED_VERIFIED_BOUNDED	4/4 jobs; actual consumer/finalize;13 consumer/8 final tests
+BUILD-ASSERT	PASS_BOUNDED	4 actual optimized interpreter rejects
+BUILD-STALE	PASS_BOUNDED	stale/dangling/race/SIGKILL
+VER-BUILD-004	DOCUMENTED_VERIFIED	root/payload symlink reject; empty dirs ignored
+HEALTH suites	REVIEWED_PASS	28/79 actual rows;56 prior names
+Product acceptance	RETAINED	Exact identity; no new runtime tests

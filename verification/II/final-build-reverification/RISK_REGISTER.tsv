@@ -1,0 +1,10 @@
+ID	Disposition	Residual scope
+MAIN-BUILD-001	CLOSED_VERIFIED_BOUNDED	Trusted documented provenance not digital attestation
+VER-BUILD-002	CLOSED_VERIFIED_BOUNDED	Authenticated current successful run metadata; no retraction guarantee
+VER-BUILD-003	CLOSED_VERIFIED_BOUNDED	PAL historical build-only report
+VER-BUILD-004	DOCUMENTED_VERIFIED	Stable trusted parent; empty dirs ignored
+BUILD-ASSERT	PASS_BOUNDED	Legacy direct commands not hardened
+BUILD-STALE	PASS_BOUNDED	Hidden staging may remain; no power-loss durability
+SP-VER-011	CLOSED_BOUNDED	Prior evidence unchanged
+VISIBLE-76	CHANGE_RISK	No active ROM changes
+PHYSICAL/HUMAN/PAL	NOT_RUN_SEPARATE	Separate trial/promotion
