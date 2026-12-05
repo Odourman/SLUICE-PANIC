@@ -113,8 +113,18 @@ def inventory(root: Path) -> dict:
 def verify(root: Path) -> None:
     identity(root / 'D', root / 'E')
     receipt = json.loads((root / 'receipt.json').read_text())
-    require(receipt['status'] == 'VALIDATED_NTSC_BUILD' and receipt['rom'] == ROM and receipt['trees'] == TREES and receipt['commits'] == COMMITS and receipt['dasm_sha256'] == DASM, 'receipt identity')
-    require(json.loads((root / 'manifest.json').read_text()) == inventory(root), 'manifest/inventory mismatch')
+    expected_receipt = {'status': 'VALIDATED_NTSC_BUILD', 'rom': ROM, 'trees': TREES, 'commits': COMMITS, 'dasm_sha256': DASM, 'bank_sha256': BANK, 'asm_symbols_sha256': ASM_SYM, 'normalized_listings_sha256': LISTING, 'diff_counts': [0,84,40,389], 'approved_kit_sha256': KIT, 'optimize': 0, 'wrapper_sha256': digest(Path(__file__))}
+    require(all(receipt.get(k) == v for k, v in expected_receipt.items()), 'receipt identity')
+    files = inventory(root)
+    expected_files = {'D-build.log', 'E-build.log', 'receipt.json', 'D/bank_report.json', 'E/diff.json', 'E/FISH_SLUICE_RC5_E1E_NTSC.bin'}
+    for v in ['D', 'E']:
+        expected_files.update({v+'/SLUICE_PANIC_NTSC.bin', v+'/NTSC.sym'})
+        expected_files.update(v+f'/bank{i}.asm' for i in range(4))
+        expected_files.update(v+f'/NTSC_bank{i}.{ext}' for i in range(4) for ext in ['bin','sym','lst'])
+        require((root/v/'NTSC.sym').read_bytes() == (root/v/'NTSC_bank0.sym').read_bytes(), v+' symbol alias identity')
+    expected_files.update(f'D/NTSC_bank{i}.log' for i in range(4))
+    require(set(files) == expected_files, 'unexpected/missing delivery files')
+    require(json.loads((root / 'manifest.json').read_text()) == files, 'manifest/inventory mismatch')
 
 def publish(stage: Path, output: Path) -> None:
     verify(stage)
@@ -142,9 +152,15 @@ def build(dzip: Path, ezip: Path, dasm: Path, output: Path) -> None:
         env = {'PATH': str(work / 'bin') + ':/usr/bin:/bin', 'HOME': str(work / 'home'), 'LC_ALL': 'C.UTF-8', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null', 'PYTHONHASHSEED': '0'}
         stage = work / 'validated'
         stage.mkdir()
+        source_hashes = []
+        generator_hashes = {}
         for version, archive, generator in [('D', dzip, 'build_rc5_e1d.py'), ('E', ezip, 'build_rc5_e1e.py')]:
             source = work / ('source' + version)
-            extract(archive, source, version, env)
+            snapshot = work / ('input' + version + '.zip')
+            shutil.copyfile(archive, snapshot)
+            source_hashes.append(digest(snapshot))
+            extract(snapshot, source, version, env)
+            generator_hashes[version] = {str(f.relative_to(source)): digest(f) for f in [source/'src/main.asm', source/'graphics/V1/asm/graphics_data.inc', source/'tools/build_rc2.py', source/'tools/build_rc5_a1.py', source/'tools/build_rc5_e1d.py', source/'tools'/generator]}
             run([sys.executable, '-I', '-c', 'import sys; sys.exit(0 if __debug__ and sys.flags.optimize == 0 else 1)'], source, env)
             dest = work / ('native' + version)
             run([sys.executable, '-I', 'tools/' + generator, str(dest)], source, env, stage / (version + '-build.log'))
@@ -157,7 +173,7 @@ def build(dzip: Path, ezip: Path, dasm: Path, output: Path) -> None:
         read_version(work / 'nativeE_baseline', 'D')
         identity(stage / 'D', stage / 'E')
         tool(executable)
-        receipt = {'status': 'VALIDATED_NTSC_BUILD', 'commits': COMMITS, 'trees': TREES, 'rom': ROM, 'bank_sha256': BANK, 'asm_symbols_sha256': ASM_SYM, 'normalized_listings_sha256': LISTING, 'diff_counts': [0,84,40,389], 'dasm_sha256': DASM, 'dasm_version': '2.20.14.1 (pinned binary)', 'approved_kit_sha256': KIT, 'python': sys.version, 'optimize': sys.flags.optimize, 'git': run(['git','--version'], work, env), 'wrapper_sha256': digest(Path(__file__)), 'infrastructure_commit_ci': os.environ.get('GITHUB_SHA'), 'ci_run_id': os.environ.get('GITHUB_RUN_ID'), 'commands': ['python -I tools/build_rc5_e1d.py <fresh D>', 'python -I tools/build_rc5_e1e.py <fresh E>'], 'source_zip_sha256': [digest(dzip), digest(ezip)], 'result': 'all mandatory local gates passed; not product promotion'}
+        receipt = {'status': 'VALIDATED_NTSC_BUILD', 'commits': COMMITS, 'trees': TREES, 'rom': ROM, 'bank_sha256': BANK, 'asm_symbols_sha256': ASM_SYM, 'normalized_listings_sha256': LISTING, 'diff_counts': [0,84,40,389], 'dasm_sha256': DASM, 'dasm_version': '2.20.14.1 (pinned binary)', 'approved_kit_sha256': KIT, 'python': sys.version, 'optimize': sys.flags.optimize, 'git': run(['git','--version'], work, env), 'wrapper_sha256': digest(Path(__file__)), 'infrastructure_commit_ci': os.environ.get('GITHUB_SHA'), 'ci_run_id': os.environ.get('GITHUB_RUN_ID'), 'commands': ['python -I tools/build_rc5_e1d.py <fresh D>', 'python -I tools/build_rc5_e1e.py <fresh E>'], 'source_zip_sha256': source_hashes, 'generator_inputs_sha256': generator_hashes, 'result': 'all mandatory local gates passed; not product promotion'}
         (stage / 'receipt.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
         (stage / 'manifest.json').write_text(json.dumps(inventory(stage), indent=2, sort_keys=True) + '\n')
         publish(stage, output)
