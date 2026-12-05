@@ -1,0 +1,39 @@
+name: E1E mandatory job timeout barrier (diagnostics only)
+on:
+  push:
+    branches: [health/e1e-build-provenance-correction]
+    paths: ['.github/workflows/health-e1e-provenance-timeout-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  native_model:
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - id: gate
+        run: echo 'pass=yes' >> "$GITHUB_OUTPUT"
+  negative_model:
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - id: gate
+        run: echo 'pass=yes' >> "$GITHUB_OUTPUT"
+  cancelled_by_timeout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - id: gate
+        run: |
+          echo 'Diagnostic only: deliberate mandatory job timeout; no product output'
+          sleep 120
+          echo 'pass=yes' >> "$GITHUB_OUTPUT"
+  final_after_timeout:
+    needs: [native_model, negative_model, cancelled_by_timeout]
+    if: ${{ success() && needs.native_model.result == 'success' && needs.negative_model.result == 'success' && needs.cancelled_by_timeout.result == 'success' && needs.native_model.outputs.gate == 'yes' && needs.negative_model.outputs.gate == 'yes' && needs.cancelled_by_timeout.outputs.gate == 'yes' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 99
