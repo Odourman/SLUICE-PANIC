@@ -1,0 +1,11 @@
+ID	Severity	Disposition	Recommendation
+MAIN-BUILD-001	HIGH infrastructure	OPEN_BLOCK_ADOPTION	Strict typed complete receipt and trusted comparison
+VER-BUILD-002	HIGH infrastructure	OPEN_BLOCK_ADOPTION	Global all-job publication barrier
+VER-BUILD-003	MEDIUM infrastructure	OPEN	Semantic report validation, define log requirements
+VER-BUILD-004	INFO	DOCUMENT	Root symlink/file-only manifest/trusted stable paths
+BUILD-ASSERT	RESIDUAL	PASS_BOUNDED	Historical commands excluded
+BUILD-STALE	RESIDUAL	PASS_BOUNDED	Hidden staging, no power-loss guarantee
+SP-VER-011	HISTORICAL	CLOSED_BOUNDED	Retain witnesses
+VISIBLE-76	CHANGE_RISK	OPEN	No layout changes
+PACH-E1E-001/002/003/004	PHYSICAL/HUMAN	OPEN_SEPARATE	Electrical, overscan, contrast, fairness
+PAL/HARDWARE	SEPARATE	NOT_RUN	Separate trial

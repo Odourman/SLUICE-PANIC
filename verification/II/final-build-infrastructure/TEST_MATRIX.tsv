@@ -1,0 +1,14 @@
+Area	Disposition	Evidence
+Toolchain	PASS_WITH_HOST_WORKAROUND	50/50, DASM double, Gopher1800, actual alternate GUI
+Native	PASS	3 D/E pairs, exact prior identity
+ROM/Bank/ASM/symbol/listing	PASS	513 FF-only D->E,0 E->new E
+BUILD-ASSERT	PASS_BOUNDED	-O,-OO,env,-I env reject
+BUILD-STALE	PASS_BOUNDED	stale/dangling/race/SIGKILL
+BUILD-IDENTITY provenance	FAIL	MAIN-BUILD-001 actual verify/publish accept
+Supporting evidence	FAIL	VER-BUILD-003
+BUILD-CI per job	PASS_BOUNDED	old failure no artifact; final both success
+BUILD-CI global	FAIL	diagnostic run47521360013
+HEALTH lab rerun	PASS	28/28
+Independent lab	FAIL	56 unique;23 substantive unexpected acceptance
+Product evidence	PASS_BOUNDED	8 archives,1014000 primary active,5 matched replay windows
+Physical/human/PAL	NOT_RUN_SEPARATE	prior gates unchanged
