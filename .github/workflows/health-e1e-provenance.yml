@@ -1,0 +1,175 @@
+name: E1E provenance corrected global publication (lab only)
+on:
+  push:
+    branches: [health/e1e-build-provenance-correction]
+    paths:
+      - 'tools/build_e1e_provenance.py'
+      - 'tools/test_e1e_provenance_*.py'
+      - 'tools/e1e_ci_gate.py'
+      - '.github/workflows/health-e1e-provenance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.ref == 'refs/heads/health/e1e-build-provenance-correction'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pinned source and approved DASM component
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/provenance-native"
+          mkdir "$work" "$work/intermediate" "$work/logs"
+          echo "WORK=$work" >> "$GITHUB_ENV"
+          git merge-base --is-ancestor 695b41ef75bcd4232cf43fc1d1c297d6e836ac3a HEAD
+          git diff --exit-code 695b41ef75bcd4232cf43fc1d1c297d6e836ac3a HEAD -- src graphics tools/build_rc2.py tools/build_rc5_a1.py tools/build_rc5_e1d.py tools/build_rc5_e1e.py tools/build_e1e_hardened.py .github/workflows/health-e1e.yml .github/workflows/health-e1e-hardened.yml
+          git archive --format=zip 8d148ba71b1b0721105506314d11e62ed9c4ce01 > "$work/D.zip"
+          git archive --format=zip fa385d6e0305617c3cde27898a1934daf0b956a3 > "$work/E.zip"
+          curl --fail --location --retry 3 --silent --show-error 'https://archive.ubuntu.com/ubuntu/pool/universe/d/dasm/dasm_2.20.15~20201109+really2.20.14.1-2_amd64.deb' -o "$work/dasm.deb"
+          dpkg-deb -x "$work/dasm.deb" "$work/dasm-package"
+          printf '%s  %s\n' cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291 "$work/dasm-package/usr/bin/dasm" | sha256sum -c | tee "$work/logs/tool.log"
+          python3 tools/e1e_ci_gate.py context "$work/context.json"
+      - name: Fresh native generator pairs and strict provenance
+        run: |
+          set -euo pipefail
+          unset PYTHONOPTIMIZE PYTHONPATH
+          for n in a b; do
+            python3 -I tools/build_e1e_provenance.py build --ci-context "$WORK/context.json" --dzip "$WORK/D.zip" --ezip "$WORK/E.zip" --dasm "$WORK/dasm-package/usr/bin/dasm" --output "$WORK/intermediate/$n" 2>&1 | tee "$WORK/logs/build-$n.log"
+          done
+          python3 tools/e1e_ci_gate.py mark-native "$WORK/intermediate" --ci-context "$WORK/context.json"
+      - name: Unvalidated native intermediate only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_UNVALIDATED_NATIVE_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ env.WORK }}/intermediate/
+          if-no-files-found: error
+      - name: Positive native marker
+        id: gate
+        run: echo 'pass=yes' >> "$GITHUB_OUTPUT"
+      - name: Diagnostic logs only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_PROVENANCE_NATIVE_LOGS_ONLY_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-native/logs/*.log
+          if-no-files-found: warn
+  negative:
+    needs: native
+    if: ${{ success() && needs.native.outputs.gate == 'yes' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: E1E_UNVALIDATED_NATIVE_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-negative/native
+      - name: Run real negative controls and validate reports
+        run: |
+          set -euo pipefail
+          unset PYTHONOPTIMIZE PYTHONPATH
+          work="$RUNNER_TEMP/provenance-negative"
+          mkdir "$work/negative"
+          python3 tools/e1e_ci_gate.py context "$work/context.json"
+          python3 tools/e1e_ci_gate.py check-native "$work/native" --ci-context "$work/context.json"
+          curl --fail --location --retry 3 --silent --show-error 'https://archive.ubuntu.com/ubuntu/pool/universe/d/dasm/dasm_2.20.15~20201109+really2.20.14.1-2_amd64.deb' -o "$work/dasm.deb"
+          dpkg-deb -x "$work/dasm.deb" "$work/dasm-package"
+          printf '%s  %s\n' cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291 "$work/dasm-package/usr/bin/dasm" | sha256sum -c
+          common=(--valid "$work/native/a" --dzip "$work/native/a/source-D.zip" --ezip "$work/native/a/source-E.zip" --dasm "$work/dasm-package/usr/bin/dasm" --ci-context "$work/context.json")
+          python3 tools/test_e1e_provenance_legacy.py "${common[@]}" 2>&1 | tee "$work/negative/legacy.log"
+          python3 tools/test_e1e_provenance_regression.py "${common[@]}" --report "$work/negative/regression.json" 2>&1 | tee "$work/negative/regression.log"
+          python3 tools/e1e_ci_gate.py mark-regression "$work/negative" "$work/native" --ci-context "$work/context.json"
+      - name: Unvalidated regression evidence only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_UNVALIDATED_REGRESSION_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-negative/negative/
+          if-no-files-found: error
+      - name: Positive negative-control marker
+        id: gate
+        run: echo 'pass=yes' >> "$GITHUB_OUTPUT"
+      - name: Diagnostic logs only on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_PROVENANCE_NEGATIVE_LOGS_ONLY_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-negative/negative/*.log
+          if-no-files-found: warn
+  reject_probe:
+    if: github.ref == 'refs/heads/health/e1e-build-provenance-correction'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Actual optimized interpreter rejection
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/provenance-probe"
+          mkdir "$work"
+          python3 tools/e1e_ci_gate.py context "$work/context.json"
+          python3 tools/e1e_ci_gate.py reject-probe "$work/reject" --ci-context "$work/context.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_UNVALIDATED_REJECT_PROOF_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-probe/reject/
+          if-no-files-found: error
+      - name: Positive reject-probe marker
+        id: gate
+        run: echo 'pass=yes' >> "$GITHUB_OUTPUT"
+  publish:
+    needs: [native, negative, reject_probe]
+    if: ${{ success() && needs.native.result == 'success' && needs.negative.result == 'success' && needs.reject_probe.result == 'success' && needs.native.outputs.gate == 'yes' && needs.negative.outputs.gate == 'yes' && needs.reject_probe.outputs.gate == 'yes' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: E1E_UNVALIDATED_NATIVE_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-final/native
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: E1E_UNVALIDATED_REGRESSION_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-final/negative
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: E1E_UNVALIDATED_REJECT_PROOF_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-final/reject
+      - name: Revalidate actual intermediate bytes and all three positive markers
+        id: final
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/provenance-final"
+          python3 tools/e1e_ci_gate.py context "$work/context.json"
+          python3 tools/e1e_ci_gate.py finalize "$work/native" "$work/negative" "$work/reject" "$work/final" --ci-context "$work/context.json"
+          python3 tools/e1e_ci_gate.py verify-bundle "$work/final" --ci-context "$work/context.json"
+          echo 'pass=yes' >> "$GITHUB_OUTPUT"
+      - name: Sole final validated lab output (not a release)
+        if: ${{ success() && steps.final.outputs.pass == 'yes' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_FINAL_VALIDATED_NTSC_LAB_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/provenance-final/final/
+          if-no-files-found: error
