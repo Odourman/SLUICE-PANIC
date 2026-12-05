@@ -1,0 +1,93 @@
+name: Pachinko E1E native and dual-core stress
+on:
+  push:
+    branches: [pachinko/rc5-e1e-final-gameplay-stress]
+    paths: ['.github/workflows/pachinko-e1e-final.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y dasm
+          mkdir -p /tmp/d1 /tmp/d2 /tmp/e1 /tmp/e2 evidence
+          for n in 1 2; do
+            git archive 8d148ba71b1b0721105506314d11e62ed9c4ce01 | tar -x -C /tmp/d$n
+            git archive fa385d6e0305617c3cde27898a1934daf0b956a3 | tar -x -C /tmp/e$n
+            (cd /tmp/d$n && python tools/build_rc5_e1d.py build) > evidence/d$n.log
+            (cd /tmp/e$n && python tools/build_rc5_e1e.py build/e1e) > evidence/e$n.log
+          done
+          for spec in d:build e:build/e1e; do
+            k=${spec%:*}; p=${spec#*:}
+            mkdir -p evidence/$k
+            for n in 0 1 2 3; do
+              for ext in bin sym; do cmp "/tmp/${k}1/$p/NTSC_bank$n.$ext" "/tmp/${k}2/$p/NTSC_bank$n.$ext"; done
+              cmp "/tmp/${k}1/$p/bank$n.asm" "/tmp/${k}2/$p/bank$n.asm"
+              cp "/tmp/${k}1/$p/NTSC_bank$n."{bin,lst,sym} "/tmp/${k}1/$p/bank$n.asm" evidence/$k/
+              cp "/tmp/${k}2/$p/NTSC_bank$n.lst" evidence/$k/repeat_bank$n.lst
+            done
+            cmp "/tmp/${k}1/$p/SLUICE_PANIC_NTSC.bin" "/tmp/${k}2/$p/SLUICE_PANIC_NTSC.bin"
+            cp "/tmp/${k}1/$p/SLUICE_PANIC_NTSC.bin" evidence/$k/
+          done
+          echo '37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28  evidence/d/SLUICE_PANIC_NTSC.bin' | sha256sum -c
+          echo '8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b  evidence/e/SLUICE_PANIC_NTSC.bin' | sha256sum -c
+          dpkg-query -W dasm > evidence/versions.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PACHINKO_E1E_NATIVE
+          path: evidence/
+  gopher:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [classic, expert, chaos, lifecycle]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: PACHINKO_E1E_NATIVE
+          path: native
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev libgl1-mesa-dev libasound2-dev
+          mkdir -p evidence
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher2600
+          cp pachinko/rc5-e1e/gopher-stress.go /tmp/gopher2600/pachinko_e1e.go
+          git -C /tmp/gopher2600 rev-parse HEAD > evidence/gopher_commit.txt
+          go version > evidence/go_version.txt
+          profile="${{ matrix.profile }}"
+          n=12000
+          (cd /tmp/gopher2600 && go run pachinko_e1e.go "$GITHUB_WORKSPACE/native/d/SLUICE_PANIC_NTSC.bin" 37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28 "$profile" "$n") > evidence/d.jsonl
+          (cd /tmp/gopher2600 && go run pachinko_e1e.go "$GITHUB_WORKSPACE/native/e/SLUICE_PANIC_NTSC.bin" 8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b "$profile" "$n") > evidence/e.jsonl
+          test "$(wc -l < evidence/d.jsonl)" -eq "$n"
+          cmp evidence/d.jsonl evidence/e.jsonl
+          python - <<'PY'
+          import json,collections,pathlib
+          a=[json.loads(s) for s in pathlib.Path('evidence/e.jsonl').read_text().splitlines()]
+          h=collections.Counter(x['raster'] for x in a)
+          assert all(x['raster']==262 for x in a[1:]),h
+          assert all(0<=x['lives']<=3 and x['mode'] in (0,1,2) and 1<=x['level']<=255 for x in a)
+          pathlib.Path('evidence/summary.json').write_text(json.dumps({'frames':len(a),'active':sum(x['mode']==1 for x in a),'raster':dict(h),'max_level':max(x['level'] for x in a),'starts':sum(x['mode']==1 and y['mode']!=1 for x,y in zip(a[1:],a)),'gameovers':sum(x['mode']==2 and y['mode']==1 for x,y in zip(a[1:],a))},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PACHINKO_E1E_GOPHER_${{ matrix.profile }}
+          path: evidence/
