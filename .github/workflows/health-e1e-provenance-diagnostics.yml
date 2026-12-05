@@ -1,0 +1,154 @@
+name: E1E publication failure qualification (diagnostics only)
+on:
+  push:
+    branches: [health/e1e-build-provenance-correction]
+    paths: ['.github/workflows/health-e1e-provenance-diagnostics.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native_ok:
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47524473314
+          name: E1E_UNVALIDATED_NATIVE_47524473314_1
+          path: ${{ runner.temp }}/actual-native
+      - name: Actual successful native intermediate from pinned prior run
+        id: gate
+        run: |
+          set -euo pipefail
+          printf '%s\n' '{"repository":"Odourman/SLUICE-PANIC","workflow":".github/workflows/health-e1e-provenance.yml","head_sha":"78aac987379078cecedf4a2fbf137515260541e4","run_id":"47524473314","run_attempt":"1"}' > "$RUNNER_TEMP/context.json"
+          python3 tools/e1e_ci_gate.py check-native "$RUNNER_TEMP/actual-native" --ci-context "$RUNNER_TEMP/context.json"
+          echo 'pass=yes' >> "$GITHUB_OUTPUT"
+          echo 'DIAGNOSTIC TEXT ONLY - OLD JOB-LOCAL CONDITION; NO ROM' > "$RUNNER_TEMP/old-local.txt"
+      - name: Reproduce OLD job-local publication semantics (text only)
+        if: ${{ success() && steps.gate.outputs.pass == 'yes' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_DIAGNOSTIC_OLD_JOB_LOCAL_TEXT_ONLY
+          path: ${{ runner.temp }}/old-local.txt
+  negative_ok_model:
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - id: gate
+        run: echo 'pass=yes' >> "$GITHUB_OUTPUT"
+  probe_ok_model:
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - id: gate
+        run: echo 'pass=yes' >> "$GITHUB_OUTPUT"
+  native_fail:
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Real wrong-tool failure in corrected build path
+        id: gate
+        run: |
+          set -euo pipefail
+          python3 tools/build_e1e_provenance.py build --dzip "$RUNNER_TEMP/unusedD.zip" --ezip "$RUNNER_TEMP/unusedE.zip" --dasm /bin/false --output "$RUNNER_TEMP/forbidden-native-output"
+          echo 'pass=yes' >> "$GITHUB_OUTPUT"
+  probe_fail:
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - id: gate
+        run: |
+          echo 'Deliberately failed mandatory reject-probe model (exit 17)'
+          exit 17
+  skipped_required:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    outputs:
+      gate: ${{ steps.gate.outputs.pass }}
+    steps:
+      - id: gate
+        run: echo 'pass=yes' >> "$GITHUB_OUTPUT"
+  final_after_native_failure:
+    needs: [native_fail, negative_ok_model, probe_ok_model]
+    if: ${{ success() && needs.native_fail.result == 'success' && needs.negative_ok_model.result == 'success' && needs.probe_ok_model.result == 'success' && needs.native_fail.outputs.gate == 'yes' && needs.negative_ok_model.outputs.gate == 'yes' && needs.probe_ok_model.outputs.gate == 'yes' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 99
+  final_after_probe_failure:
+    needs: [native_ok, negative_ok_model, probe_fail]
+    if: ${{ success() && needs.native_ok.result == 'success' && needs.negative_ok_model.result == 'success' && needs.probe_fail.result == 'success' && needs.native_ok.outputs.gate == 'yes' && needs.negative_ok_model.outputs.gate == 'yes' && needs.probe_fail.outputs.gate == 'yes' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 99
+  final_after_skip:
+    needs: [native_ok, negative_ok_model, skipped_required]
+    if: ${{ success() && needs.native_ok.result == 'success' && needs.negative_ok_model.result == 'success' && needs.skipped_required.result == 'success' && needs.native_ok.outputs.gate == 'yes' && needs.negative_ok_model.outputs.gate == 'yes' && needs.skipped_required.outputs.gate == 'yes' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 99
+  missing_artifact:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47524473314
+          name: E1E_DIAGNOSTIC_INTENTIONALLY_NONEXISTENT_ARTIFACT
+          path: ${{ runner.temp }}/missing
+  final_after_missing:
+    needs: [native_ok, negative_ok_model, missing_artifact]
+    if: ${{ success() && needs.native_ok.result == 'success' && needs.negative_ok_model.result == 'success' && needs.missing_artifact.result == 'success' && needs.native_ok.outputs.gate == 'yes' && needs.negative_ok_model.outputs.gate == 'yes' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 99
+  actual_intermediate_challenges:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47524473314
+          name: E1E_UNVALIDATED_NATIVE_47524473314_1
+          path: ${{ runner.temp }}/challenge/native
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47524473314
+          name: E1E_UNVALIDATED_REGRESSION_47524473314_1
+          path: ${{ runner.temp }}/challenge/negative
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47524473314
+          name: E1E_UNVALIDATED_REJECT_PROOF_47524473314_1
+          path: ${{ runner.temp }}/challenge/reject
+      - name: Actual final validator with actual prior CI artifact bytes
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/challenge"
+          mkdir "$work/results"
+          printf '%s\n' '{"repository":"Odourman/SLUICE-PANIC","workflow":".github/workflows/health-e1e-provenance.yml","head_sha":"78aac987379078cecedf4a2fbf137515260541e4","run_id":"47524473314","run_attempt":"1"}' > "$work/context.json"
+          python3 tools/test_e1e_ci_publication.py --native "$work/native" --negative "$work/negative" --reject "$work/reject" --context "$work/context.json" --report "$work/results/results.json" 2>&1 | tee "$work/results/results.log"
+      - name: Diagnostic result logs ONLY
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: E1E_DIAGNOSTIC_FINAL_VALIDATOR_RESULTS_ONLY
+          path: ${{ runner.temp }}/challenge/results/
+          if-no-files-found: warn
