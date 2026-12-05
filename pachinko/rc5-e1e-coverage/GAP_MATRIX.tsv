@@ -1,0 +1,11 @@
+Area	Prior coverage	New target
+ROM identity	Independent exact 513 byte diff	Local toolchain rebuild and pre/post hash
+Visual recognition	Fish/bonus combined; gate 222 mismatches	Separate shape classifier; held-out real captures and transforms
+Perception	No physical test	Brightness, contrast, grayscale, crop, CRT proxy, resolution diagnostic
+Animation	36 fixtures 44 assertions; not every frame	Per-frame actual masks/ticks; selected natural overlap
+Audio	PCM no clip; incomplete priority	Source-derived priority matrix and actual TIA writes plus D/E
+Fairness	135 model 6 actual counterfactual	New dense natural snapshots, include optional bonus conflict
+Lifecycle	259 starts, 178 resets; held select regression	Targeted boundary interruptions and idle
+Raster	1100 sampled complete primary intervals	Every full interval in selected natural replay windows
+Differential	18616 same-core, 48000 cross-core	New selected fully traced windows and forced audio/animation
+Hardware	NOT_RUN	Practical and detailed protocol only

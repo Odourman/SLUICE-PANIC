@@ -1,0 +1,2 @@
+# Coverage closure supplementary evidence
+Full Drive ZIP https://drive.google.com/file/d/1TJT_wyaUEsJ393rh4lKGihyxbDO0CKLz/view — 6,833,253 bytes SHA-256 `de74b72b42cd72efaeb46b8e757cff7341b91f623cf86f23a9a32811e585f9b6`; actual retrieved copy CRC and exact 440/440 payload hashes PASS. MAIN handoff https://drive.google.com/file/d/13TBHCSmwqP1zOKd0-IDvlKAG0VQ9nq9E/view; actual compiled evidence video https://drive.google.com/file/d/1l5E3qG2xzZ5UNRfajU81ufp-HWZ0dUkb/view. Human/Hardware protocols in ZIP and Drive. No product code change, promotion or release.

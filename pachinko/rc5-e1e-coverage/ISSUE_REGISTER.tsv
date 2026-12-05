@@ -1,0 +1,12 @@
+ID	Status	Evidence	Action
+PACH-E1E-001	OPEN_PHYSICAL	Prior Stella opposite directions normalize to DOWN ($DF); no electrical pin test	No ROM patch; optional actual safe device protocol
+PACH-E1E-002	OBSERVATION_PHYSICAL	Simulated 2px/side crop removes 38/1220 title prompt pixels; 8px removes116	Check actual display, no speculative art edit
+PACH-E1E-003	OBSERVATION_PHYSICAL	Blue fish native luma25.818, dim10.128, lowcontrast9.2014; native shape recognized	Human visual test only
+PACH-E1E-004	CLOSED_BOUNDED_TECHNICAL	Prior cap endurance; new natural level255 trace and forced cap terminal stable	Mastery not defect; no balance change
+PACH-E1E-005	IMPROVED_WITH_LIMITS	281/281 native central objects correct, new native_fast 1105/1105; CRT bonus failures, dim keeper threshold; HUD incomplete	Tooling limitation, not ROM defect
+SP-VER-011	CLOSED_BOUNDED_RETAIN	Prior A2R negative and E1E pass; new 1400 natural full intervals per ROM	No engineering
+PACH-RC2-001	CLOSED_BOUNDED_RETAIN	Prior fresh SELECT after held regression PASS	No engineering
+TOOL-AUDIO-REG	CLOSED_TOOLING	119 false failures AUDF0/1 register oracle; corrected 189/189 each	Keep original and negative corrupted-row test
+TOOL-PIXEL-GATE	CLOSED_TOOLING	8 initial false fish mask checks mixed red gate with sprite; corrected mask 8/8	Keep original summary
+TOOL-CROP-BAND	CLOSED_TOOLING	Wrong y188+ preliminary crop band; corrected y156..175	Use corrected data
+TOOL-HOST	RESOLVED_WITH_LIMITS	X11 ImageMagick fail alternative scrot; expert two timeouts fast prefix completed; AAC unsupported sample rate corrected	Retain logs; no product issue

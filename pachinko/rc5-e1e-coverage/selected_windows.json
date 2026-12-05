@@ -1,0 +1,132 @@
+{
+  "expert": {
+    "focus": 47705,
+    "start": 47605,
+    "end": 47885,
+    "level": 255,
+    "mode": 1,
+    "kind": [
+      2,
+      7,
+      0,
+      1
+    ],
+    "positions": [
+      109,
+      90,
+      112,
+      60
+    ],
+    "lives": 3,
+    "score_bcd": [
+      37,
+      20,
+      40
+    ],
+    "burden": 47
+  },
+  "risk_taker": {
+    "focus": 9672,
+    "start": 9572,
+    "end": 9852,
+    "level": 8,
+    "mode": 1,
+    "kind": [
+      1,
+      1,
+      0,
+      7
+    ],
+    "positions": [
+      110,
+      58,
+      112,
+      90
+    ],
+    "lives": 3,
+    "score_bcd": [
+      37,
+      9,
+      0
+    ],
+    "burden": 47
+  },
+  "panicker": {
+    "focus": 502,
+    "start": 402,
+    "end": 682,
+    "level": 8,
+    "mode": 2,
+    "kind": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "positions": [
+      112,
+      112,
+      112,
+      112
+    ],
+    "lives": 0,
+    "score_bcd": [
+      117,
+      8,
+      0
+    ],
+    "burden": 78
+  },
+  "saboteur": {
+    "focus": 1170,
+    "start": 1070,
+    "end": 1350,
+    "level": 1,
+    "mode": 2,
+    "kind": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "positions": [
+      112,
+      112,
+      112,
+      112
+    ],
+    "lives": 0,
+    "score_bcd": [
+      37,
+      1,
+      0
+    ],
+    "burden": 78
+  },
+  "experienced": {
+    "focus": 11866,
+    "start": 11766,
+    "end": 12046,
+    "level": 55,
+    "mode": 1,
+    "kind": [
+      7,
+      0,
+      4,
+      1
+    ],
+    "positions": [
+      90,
+      112,
+      112,
+      57
+    ],
+    "lives": 3,
+    "score_bcd": [
+      0,
+      137,
+      5
+    ],
+    "burden": 52
+  }
+}

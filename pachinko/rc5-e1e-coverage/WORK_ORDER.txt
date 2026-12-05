@@ -1,0 +1,545 @@
+# FISH SLUICE! – PACHINKO STRESS TEST II
+## FINAL COVERAGE CLOSURE, ADVERSARIAL EDGE CASES & PLAYER EXPERIENCE LAB
+
+### MAIN II – OFFICIAL AUTHORIZATION
+
+MAIN II accepterar din tidigare disposition:
+
+`PACHINKO_FINAL_STRESS_PASS_WITH_OBSERVATIONS`
+
+Den tidigare kampanjen med 1 014 000 aktiva gameplayframes är avslutad och accepterad.
+
+Du ska inte upprepa den.
+
+Ditt nya uppdrag är att genomföra en avslutande, riktad diagnostikkampanj med fokus på de områden som ännu inte har undersökts tillräckligt ingående.
+
+Försök hitta subtila problem som kan ha passerat tidigare automatiserade tester.
+
+Du får helt fria händer att improvisera utefter dina egna testtekniska rekommendationer inom uppdragets omfattning.
+
+Ingen produktförändring är auktoriserad.
+
+## 1. Projektauktoritet
+
+Repository:
+https://github.com/Odourman/SLUICE-PANIC
+
+Projektmapp:
+https://drive.google.com/drive/folders/1-lCLCjOm0g6ku5t2tvw2KrUIPt1S53Q4
+
+MAIN:s nya auktorisation:
+https://github.com/Odourman/SLUICE-PANIC/issues/10#issuecomment-7436724095
+
+Tidigare PACHINKO-slutrapport:
+https://github.com/Odourman/SLUICE-PANIC/tree/37ebade0e8296bd7086057cca578c3251ba02b95/pachinko/rc5-e1e
+
+Tidigare komplett evidenspaket:
+https://drive.google.com/file/d/1isy6vf4cpVGoD5dc4-8J17BIRcy36cXa/view
+
+ZIP SHA-256:
+`2340140689a6e08eb7665177e24a9beec1ede95670966d632e06215c03e06d06`
+
+Oberoende E1E-verifiering:
+https://drive.google.com/file/d/18K0YEbttlLgXkRBpykXzP2j6RUarNnK3/view
+
+Läs aktuella projektkällor och tidigare rådata innan nya tester påbörjas.
+
+Memory är inte auktoritativt för projektets tekniska status.
+
+## 2. Exakt testobjekt
+
+### Primär kandidat: E1E
+
+Byggcommit:
+`fa385d6e0305617c3cde27898a1934daf0b956a3`
+
+NTSC SHA-256:
+`8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b`
+
+### Skyddad referens: E1D
+
+Commit:
+`8d148ba71b1b0721105506314d11e62ed9c4ce01`
+
+NTSC SHA-256:
+`37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28`
+
+Båda ROM-filerna är 16 384 byte, standard F6.
+
+E1D är fortfarande fryst produktversion. E1E är tekniskt accepterad inför slutlig mänsklig provspelning och separat MAIN-beslut.
+
+Verifiera faktiska ROM-hashar före och efter testkampanjen.
+
+## 3. Gemensam Atari 2600-toolchain
+
+Använd projektens gemensamma ATARI2600 TOOLCHAIN:
+
+https://drive.google.com/drive/folders/1Kk5e-WePyS9Abz8On0nRBGpcWVuBvh4F
+
+Kontrollera aktuell godkänd version, manifest och bootstrap-instruktioner.
+
+Återställ automatiskt saknade verktyg.
+
+Genomför smoke tests innan kampanjen.
+
+Använd i första hand befintliga lokala verktyg. Använd GitHub Actions när det behövs.
+
+Kvalificera projektspecifik Stella- och Gopher2600-instrumentering separat från den gemensamma toolchainen.
+
+Kontrollera även FFmpeg, FFprobe, Python och samtliga nödvändiga beroenden.
+
+## 4. Test Gap Analysis
+
+Börja med att skapa en täckningsmatris över tidigare genomförda tester.
+
+Identifiera:
+
+- Fullständigt verifierade områden.
+- Avgränsat verifierade områden.
+- Stickprovsbaserade resultat.
+- Otillräckligt undersökta kombinationer.
+- Kvarstående observationer.
+- Begränsningar i testagenterna.
+- Begränsningar i emulatorerna.
+- Frågor som kräver fysisk hårdvara.
+
+Prioritera nya tester som faktiskt tillför information.
+
+Upprepa inte gamla testkampanjer enbart för att öka antalet testade bildrutor.
+
+## 5. Advanced Visual Recognition Lab
+
+Den tidigare pixel-only-agenten hade begränsad förmåga att skilja fiskar från bonusbläckfiskar.
+
+Försök förbättra bildagenten så att den identifierar:
+
+- Samtliga sex fiskfärger.
+- Fiskarnas animationsfaser.
+- Bomber och deras stubiner.
+- Bonusbläckfisken som separat föremål.
+- Öppna och stängda portar.
+- Vald kanal.
+- Lokala explosioner.
+- Terminal kollaps.
+- Titelskärm.
+- Game Over.
+- HUD, nivå, poäng och liv där det är möjligt.
+
+Agentens beslut får endast baseras på synlig spelgrafik och tidigare synlig historik.
+
+Intern RAM får endast användas som ett separat facit efter beslutet.
+
+Skapa en confusion matrix över agentens klassificeringar.
+
+Undersök särskilt vilka grafiska kombinationer som orsakar felklassificering.
+
+Skilj mellan testagentens begränsningar och faktiska problem med spelets visuella läsbarhet.
+
+## 6. Human-like Perception Stress
+
+Simulera mer realistiska begränsningar i spelarens visuella perception.
+
+Undersök varierande:
+
+- Reaktionstid.
+- Uppmärksamhet.
+- Beslutsintervall.
+- Tillfälliga missbedömningar.
+- Färgurskiljning.
+- Fördröjd objektdetektering.
+- Distraktioner.
+- Stress vid flera samtidiga föremål.
+
+Testa även bildbaserade diagnostiska simuleringar av:
+
+- Lägre kontrast.
+- Minskad ljusstyrka.
+- Färgseendebegränsningar.
+- CRT-liknande bildförhållanden.
+- Horisontell bildbeskärning.
+- Begränsad skärmupplösning.
+
+Simuleringarna får inte förändra ROM-filen.
+
+De ska tydligt märkas som diagnostiska bildtransformationer, inte faktiska hårdvarutester.
+
+Använd resultaten för att identifiera potentiella svårigheter för spelaren, inte som automatiska argument för grafiska ändringar.
+
+## 7. Extreme Animation Collision Lab
+
+Försök framkalla de mest komplexa naturligt nåbara kombinationerna av:
+
+- Fiskar.
+- Bomber.
+- Bonusbläckfiskar.
+- Portväxlingar.
+- Lokala träffeffekter.
+- Explosioner.
+- Livsförluster.
+- Nivåövergångar.
+- Slutkollaps.
+
+Undersök särskilt:
+
+- Flera föremål nära portarna.
+- Explosion samtidigt som ett annat föremål renderas.
+- Explosion samtidigt som spelarmarkören flyttas.
+- Bonus samtidigt med obligatoriska bedömningar.
+- Sista livets förlust under hög objektbelastning.
+- RESET eller SELECT under presentationsövergångar.
+
+Verifiera att ingen grafik försvinner, korrupt grafik uppstår eller animation låser sig.
+
+Använd faktiska emulatorbilder.
+
+Framtvingade RAM-fall får användas som kompletterande diagnostik men ska redovisas separat.
+
+## 8. Frame-by-frame Animation Audit
+
+Granska de slutliga animationerna bildruta för bildruta.
+
+Kontrollera:
+
+- Fiskkroppens stabilitet.
+- Stjärtfenans rörelser.
+- Bombens stubin.
+- Bonusbläckfiskens presentation.
+- Fiskens mindre röda träffeffekt.
+- Bombens stora gula explosion.
+- Samtliga fem explosionsstadier.
+- Bombens visuella passage in i slussen.
+- Slutkollapsens samtliga relevanta faser.
+
+Skapa kontaktkartor och korta GIF-filer från faktisk emulering.
+
+Använd tidigare oberoende verifiering som referens för korrekta animationslängder och positioner.
+
+Undersök skillnaden mellan logiska spelticks och faktiska videobildrutor.
+
+## 9. Audio Torture Lab
+
+Den tidigare kampanjen omfattade faktisk PCM-inspelning, men inte en uttömmande ljudprioritetsmatris.
+
+Genomför riktade tester av samtidiga ljudhändelser.
+
+Undersök kombinationer av:
+
+- Portväxling.
+- Fiskutfall.
+- Bombutfall.
+- Bonusinsamling.
+- Livsförlust.
+- Lokala explosioner.
+- Omgångsbonus.
+- Extraliv.
+- Nivåövergång.
+- Slutkollaps.
+- Game Over.
+- RESET och omstart.
+
+Kontrollera faktiska TIA-ljudregister och PCM-utgång.
+
+Försök identifiera:
+
+- Fastnade ljud.
+- Felaktig ljudprioritering.
+- Oväntad tystnad.
+- Kvarvarande ljud efter reset.
+- Oavsiktligt avbrutna ljudeffekter.
+- PCM-klippning.
+
+Skapa en ljudhändelsematris med observerat och förväntat resultat.
+
+Jämför E1D och E1E inom respektive emulator.
+
+Skillnader mellan emulatorernas egna ljudimplementationer ska redovisas separat.
+
+## 10. Critical Gameplay Decision Lab
+
+Undersök naturligt uppkomna situationer där spelaren har mycket liten tid att fatta rätt beslut.
+
+Prioritera tillstånd med:
+
+- Fyra aktiva föremål.
+- Flera föremål nära sina portar.
+- Stora avstånd mellan nödvändiga kanalbyten.
+- Snabba riktningsförändringar.
+- Konflikt mellan obligatoriska föremål och bonusinsamling.
+
+Använd vid behov en förbättrad deadline-solver.
+
+Verifiera modellens rekommendationer med verkliga controllerreplays.
+
+Om en situation förefaller omöjlig ska du undersöka om den skapats av spelets spawnlogik eller spelarens tidigare handlingar.
+
+Försök reproducera varje misstänkt rättviseproblem.
+
+Dokumentera exakt inputsekvens och ett kontrafaktiskt kontrollfall.
+
+Ingen generell förändring av svårighetskurvan är auktoriserad.
+
+## 11. Extreme Lifecycle & Interruption Lab
+
+Undersök de övergångar där många spel ofta uppvisar subtila fel.
+
+Testa bland annat:
+
+- RESET precis före bedömning.
+- RESET under lokal explosion.
+- RESET under terminal kollaps.
+- SELECT under och efter Game Over.
+- Hållen FIRE genom flera speltillstånd.
+- Upprepade modeväxlingar.
+- Avbrutna presentationssekvenser.
+- Längre inaktivitet på titelskärmen.
+- Längre inaktivitet på Game Over.
+- Återupptaget spel efter inaktivitet.
+- Sessionsrekord genom upprepade omstarter.
+
+Undersök om tidigare inputflaggor, animationer, ljudtillstånd eller temporära RAM-värden kan överleva en övergång på ett felaktigt sätt.
+
+Bevara historiska PACH-RC2-001 och SP-VER-011 i regressionsregistret.
+
+## 12. Targeted Full Raster Instrumentation
+
+Den tidigare miljonkampanjens rastermätning var stickprovsbaserad.
+
+Välj ett antal särskilt belastade naturliga gameplaysekvenser.
+
+Mät varje fullständigt rasterintervall i dessa utvalda sekvenser.
+
+Prioritera:
+
+- Högsta nivå.
+- Maximalt antal samtidiga objekt.
+- Upprepade träffeffekter.
+- Bonusutfall.
+- Nivåövergångar.
+- Slutkollaps.
+- Täta omstarter.
+
+Kontrollera 262 rasterlinjer och 19 912 CPU-cykler per normalt fullständigt NTSC-intervall.
+
+Redovisa partiella bootintervall separat.
+
+Kontrollera även tillgänglig stack-, RAM-, TIA- och RIOT-instrumentering.
+
+Verifiera att inga observerade åtkomster sker till de 513 borttagna ROM-bytena.
+
+Upprepa inte VERIFICATION II:s redan godkända fullständiga statiska analys.
+
+## 13. Final E1D/E1E Differential Challenge
+
+Använd de mest intressanta och tekniskt belastande nya E1E-sekvenserna som differentialtester mot E1D.
+
+Jämför:
+
+- Spelstatus.
+- RNG.
+- Allokerat RAM.
+- Objektpositioner.
+- Poäng.
+- Liv.
+- Animationer.
+- Bildhashar.
+- PCM-ljud.
+- Rasterintervall.
+- Bankväxlingar.
+
+Varje relevant oförklarad skillnad ska undersökas.
+
+Använd E1D som kontroll för att skilja tidigare produktbeteende från en eventuell E1E-regression.
+
+Ingen ny kodstädning är auktoriserad.
+
+## 14. Historical Observation Closure
+
+Återbesök samtliga tidigare observationer.
+
+### PACH-E1E-001
+
+Motsatta joystickriktningar.
+
+Skilj emulatortolkning från faktisk elektrisk input.
+
+### PACH-E1E-002
+
+FIRE START nära bildkanten.
+
+Undersök simulerad beskärning och identifiera vilken del av texten som riskerar att försvinna.
+
+### PACH-E1E-003
+
+Blå fisk mot blått vatten.
+
+Genomför fördjupad kontrast- och läsbarhetsanalys.
+
+### PACH-E1E-004
+
+Mycket skickliga agenter når nivå- och poängtaken.
+
+Undersök om detta ger upphov till faktiska tekniska fel eller exploateringar. Att spelet kan bemästras är inte i sig ett fel.
+
+### PACH-E1E-005
+
+Begränsad objektklassificering i tidigare bildagent.
+
+Försök förbättra testverktyget och dokumentera kvarstående begränsningar.
+
+Ingen observation får förklaras slutgiltigt löst utan tillräcklig evidens.
+
+## 15. Final Gameplay Evidence
+
+Leverera ett koncentrerat audiovisuellt evidenspaket från exakt E1E.
+
+Inkludera:
+
+- Representativt skickligt Classic-spel.
+- Representativt Expert-spel.
+- Reaktionsbegränsat spel.
+- Extrem inputstress.
+- Grafiskt komplexa spelsituationer.
+- Samtliga slutliga kollisionsanimationer.
+- Relevanta ljudhändelser.
+- Kollapser och omstarter.
+- Eventuella reproducerbara produktfel.
+
+Använd tidigare videor där de redan uppfyller kraven.
+
+Spela endast in nytt material där det tillför information.
+
+Leverera en sammanställd video med tydligt angivna scenarier och tidsindex samt separata originalinspelningar.
+
+Märk framtvingade diagnostiska sekvenser tydligt.
+
+Inga AI-genererade gameplaybilder, interpolerade spelbildrutor eller artificiella spelljud.
+
+## 16. Human & Hardware Acceptance Protocol
+
+Skapa ett praktiskt sluttestprotokoll för användaren.
+
+Protokollet ska kunna användas vid faktisk provspelning på emulator, RetroN 77 och eventuell originalhårdvara.
+
+Kontrollpunkter:
+
+- Uppstart.
+- Bildformat.
+- Overscan.
+- Textläsbarhet.
+- Färgkontrast.
+- Joystickrespons.
+- FIRE-respons.
+- Classic.
+- Expert.
+- Bonusbläckfisk.
+- Explosioner.
+- Ljud.
+- Game Over.
+- Sessionsrekord.
+- Reset och omstart.
+- Längre sammanhängande spel.
+- Upplevd svårighetsgrad.
+- Upplevd rättvisa.
+- Spelglädje.
+
+Skapa både ett kort praktiskt protokoll och ett mer detaljerat tekniskt protokoll.
+
+Ingen fysisk eller mänsklig testning får rapporteras som genomförd utan faktiska observationer.
+
+## 17. Negativa kontroller och metodkritik
+
+Kontrollera att nya testverktyg faktiskt upptäcker relevanta avvikelser.
+
+Återanvänd tidigare kvalificerade negativa kontroller där det är motiverat.
+
+Skapa nya diagnostiska kontrollfall när nya orakel behöver kvalificeras.
+
+Bevara ursprungliga FAIL-resultat.
+
+Om ett misstänkt produktfel i själva verket beror på testverktyget ska detta dokumenteras och korrigeras i testverktyget.
+
+Skriv inte om historiska resultat för att få en renare slutrapport.
+
+## 18. Slutleverans
+
+Leverera en kompletterande evidensleverans, inte en duplicering av det tidigare 47,85 MB stora paketet.
+
+Inkludera:
+
+- Test Gap Analysis.
+- Nya testresultat.
+- Objektklassificering och confusion matrix.
+- Grafisk läsbarhetsanalys.
+- Ljudprioritetsmatris.
+- Animationsanalys.
+- Riktad rasteranalys.
+- Rättviseanalys.
+- Lifecycle-resultat.
+- Differentialtester.
+- Faktiska videor och ljudfiler.
+- Nya testverktyg.
+- Rådata.
+- Reproduktionsinstruktioner.
+- Uppdaterat felregister.
+- Slutlig täckningsmatris.
+- Human & Hardware Acceptance Protocol.
+- SHA-256-manifest.
+- Slutlig handoff till MAIN II.
+
+Publicera på en separat diagnostikbranch och i Google Drive.
+
+Uppdatera issue #10.
+
+Återhämta och integritetskontrollera leveransen.
+
+## 19. Slutdisposition
+
+Välj den disposition som bäst motsvarar faktiskt genomförda tester.
+
+`PACHINKO_FINAL_COVERAGE_CLOSED`
+
+Inga nya betydande produktfel. Automatiserad diagnostik kan avslutas.
+
+`PACHINKO_FINAL_COVERAGE_CLOSED_WITH_LIMITATIONS`
+
+Avslutad inom dokumenterad omfattning, med kvarstående tydligt avgränsade observationer.
+
+`PACHINKO_FINAL_COVERAGE_DEFECT_CONFIRMED`
+
+Ett konkret reproducerbart produktfel har identifierats.
+
+`PACHINKO_FINAL_COVERAGE_INCONCLUSIVE`
+
+Tekniska hinder eller otillräcklig evidens förhindrar slutlig bedömning.
+
+## 20. Avslutande direktiv
+
+Du ska inte försöka motivera ytterligare utveckling om spelet fungerar korrekt.
+
+Ingen produktimplementation.
+
+Ingen optimering.
+
+Ingen kodstädning.
+
+Ingen grafisk redesign.
+
+Ingen ny funktionalitet.
+
+Ingen ändring av spelbalansen.
+
+Ingen ny RAM-allokering.
+
+Ingen PAL-kampanj.
+
+Ingen merge, taggning eller release.
+
+E1D och E1E ska förbli exakt oförändrade.
+
+Om inga konkreta reproducerbara produktfel identifieras ska PACHINKO övergå till:
+
+`CLOSED / ON_DEMAND_STANDBY`
+
+Därefter ska ingen ytterligare generell stresstestkampanj rekommenderas utan ny konkret evidens och separat MAIN-auktorisation.
+
+Utför uppdraget fullt ut och återrapportera till MAIN II.
