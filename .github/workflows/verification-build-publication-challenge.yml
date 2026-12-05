@@ -1,0 +1,35 @@
+name: Diagnostic CI publication dependency challenge
+on:
+  push:
+    branches: [verification/final-build-infrastructure-audit]
+    paths: ['.github/workflows/verification-build-publication-challenge.yml']
+permissions:
+  contents: read
+jobs:
+  native_model:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Simulate successful local identity gate (diagnostic text only)
+        id: gate
+        run: |
+          echo 'DIAGNOSTIC ONLY - NO ROM OR PRODUCT ARTIFACT' > diagnostic.txt
+          echo 'validated=yes' >> "$GITHUB_OUTPUT"
+      - name: Same job-local publication condition as HEALTH
+        if: ${{ success() && steps.gate.outputs.validated == 'yes' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DIAGNOSTIC_GATE_MODEL_NOT_VALIDATED_ROM
+          path: diagnostic.txt
+          if-no-files-found: error
+  reject_probe_model:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Deliberate mandatory sibling failure
+        run: |
+          echo 'Deliberate diagnostic failure, not a product test'
+          exit 17
+  final_gate_model:
+    needs: [native_model, reject_probe_model]
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo 'This job must be skipped because sibling failed'
