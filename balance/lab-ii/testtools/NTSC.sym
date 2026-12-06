@@ -1,0 +1,234 @@
+--- Symbol List (sorted by symbol)
+A2SpawnPosition          f2fb              (R )
+A2StoreColor             f2f9              (R )
+active                   0082              (R )
+addLo                    00a6              (R )
+addMid                   00a7              (R )
+AddScore                 f50f              (R )
+AUDC0                    0015              (R )
+AUDC1                    0016              (R )
+AUDF0                    0017              (R )
+AUDF1                    0018              (R )
+Audio1                   f10c              (R )
+AudioStop                f149              (R )
+audioTmp                 00d5              (R )
+AUDV0                    0019              (R )
+AUDV1                    001a              (R )
+B1BonusOpen              f3cd              (R )
+B1ExistingBonus          f2ca              (R )
+B1MandatoryClosed        f39f              (R )
+B1NormalSpawn            f2e1              (R )
+BankUsedEnd              f688                  
+BaseStep                 f34e              (R )
+BestDone                 f48a              (R )
+BestStore                f47e              (R )
+BONUS_T                  001e              (R )
+BonusTick                f161              (R )
+bonusTimer               00a2              (R )
+C1CollapseSlots          f422              (R )
+C1FireStart              f1dd              (R )
+C1MistakeAudio           f40b              (R )
+C1RegularAudio           f12c              (R )
+Clear                    f007              (R )
+ClearObjects             f076              (R )
+ClearObjLoop             f078              (R )
+Closing                  f1f8              (R )
+CollapseNoiseFreq        f585              (R )
+CollapseNoiseVol         f595              (R )
+COLOR_CARGO              001e              (R )
+COLOR_DEBRIS             0048              (R )
+COLUBK                   0009                  
+COLUP0                   0006                  
+COLUP1                   0007                  
+COLUPF                   0008                  
+CountOutcome             f4b5              (R )
+CTRLPF                   000a                  
+delay                    0093              (R )
+digit                    00a8                  
+dirty                    0087              (R )
+Down                     f24d              (R )
+E1BBoost                 f611              (R )
+E1BBoostIndexed          f5ce              (R )
+E1BClassicMoving         f5c6              (R )
+E1BClassicSpawn          f5b8              (R )
+E1BExpertSpawn           f298              (R )
+E1BFaster                f5dc              (R )
+E1BGap                   f600              (R )
+E1BGapIndexed            f5c0              (R )
+E1BMotionDone            f5d9              (R )
+E1BRClassicJump          f34b              (R )
+E1BREarly                f340              (R )
+E1BRHalf                 f32c                  
+E1BRLowDone              f5f3              (R )
+E1BRLowHalf              f5eb              (R )
+E1BRQuarter              f336              (R )
+E1BRSpeedReady           f5e8              (R )
+E1BSpawn                 f5ad              (R )
+E1BSpeedCompareDone      f508              (R )
+E1CFinalSetup            f654              (R )
+E1CFinalSound            f660              (R )
+E1CHitDone               f651              (R )
+E1CHitVisual             f63c              (R )
+E1CLocalFish             f635              (R )
+E1CLocalSetup            f621              (R )
+E1CLocalStore            f637              (R )
+E1CNonPlay               f668              (R )
+E1CNonPlayDone           f685              (R )
+E1LateGap                f5a9              (R )
+E1MidGap                 f2b2              (R )
+E1MidGaps                f5a5              (R )
+ENABL                    001f                  
+ERROR_T                  0014              (R )
+ErrorDisplay             f435              (R )
+errorKind                00c8              (R )
+EventCtrl                f571              (R )
+EventDone                f55b              (R )
+EventFreq                f567              (R )
+EventLen                 f57b              (R )
+EventSound               f541              (R )
+Existing                 f302              (R )
+F6Boot                   ffc0              (R )
+F6HUD                    ffc6                  
+F6Logic                  ffd0                  
+F6Presentation           ffe0                  
+F6Start                  ffda              (R )
+Faster                   f504              (R )
+fireHeld                 0099              (R )
+FireReleased             f211              (R )
+Flash                    f495              (R )
+flashColor               00a1              (R )
+FlashDone                f4ab              (R )
+FlashError               f4ac              (R )
+flashLane                009f              (R )
+FlashStore               f4a3              (R )
+FlashTick                f15b              (R )
+flashTimer               00a0              (R )
+GapReady                 f27e              (R )
+gateMid                  00ad                  
+gates                    0084              (R )
+GRP0                     001b                  
+GRP1                     001c                  
+h1                       00af                  
+h2                       00b4                  
+h3                       00b9                  
+h4                       00be                  
+HMCLR                    002b                  
+HMOVE                    002a                  
+HMP0                     0020                  
+HoldHit                  f30a                  
+hudLives                 00d1                  
+hudMode                  00d0                  
+hudScore                 00d2                  
+hudValid                 00cf              (R )
+InitialDelay             f560              (R )
+INPT4                    000c              (R )
+INPUT_T                  0004              (R )
+InputFreq                f564              (R )
+InputSound               f52f              (R )
+INTIM                    0284                  
+keeper                   0083              (R )
+kind                     008b              (R )
+lane                     00a8              (R )
+laneWater                00ae                  
+level                    0085              (R )
+lifeL                    00c3                  
+lifeR                    00c4                  
+lives                    0081              (R )
+LongBranch1              f1a3              (R )
+LongBranch10             f372              (R )
+LongBranch11             f386              (R )
+LongBranch12             f3a6              (R )
+LongBranch2              f1ca              (R )
+LongBranch3              f206              (R )
+LongBranch4              f235              (R )
+LongBranch5              f248              (R )
+LongBranch6              f259              (R )
+LongBranch7              f311              (R )
+LongBranch8              f35c              (R )
+LongBranch9              f369              (R )
+Masks                    f55c              (R )
+MaxLevel                 f4fb              (R )
+Mistake                  f3e9              (R )
+mode                     0080              (R )
+motionPhase              00c6              (R )
+MOVE_REPEAT              000a              (R )
+moveDelay                009b              (R )
+Movement                 f21f              (R )
+MoveNow                  f235              (R )
+MoveSound                f25b              (R )
+Moving                   f314              (R )
+Neutral                  f263              (R )
+NewGame                  f022              (R )
+NextObject               f460              (R )
+NoBonus                  f4ea              (R )
+NormalDelay              f45b              (R )
+NUSIZ0                   0004                  
+NUSIZ1                   0005                  
+ObjectLoop               f280              (R )
+objectPtr                00ca                  
+ObjectsDone              f468              (R )
+oldDir                   009a              (R )
+OST                      0023                  
+p0ptr                    00a9                  
+p1ptr                    00ab                  
+PF0                      000d                  
+PF1                      000e                  
+PF2                      000f                  
+phase                    0098              (R )
+pos                      008f              (R )
+pose                     009d              (R )
+POSE_T                   0008              (R )
+PoseTick                 f14f              (R )
+poseTimer                009e              (R )
+priority                 00a5              (R )
+ramEnd                   00db              (R )
+Random                   f48b              (R )
+RandomStore              f492              (R )
+ReadFire                 f1bf              (R )
+ReadMove                 f215              (R )
+Reset                    f000                  
+resetHeld                009c              (R )
+ResetInput               f195              (R )
+ResetNoFire              f1b6              (R )
+ResetReleased            f1bb              (R )
+RESP0                    0010                  
+RESP1                    0011                  
+Retire                   f446              (R )
+rng                      0097              (R )
+RoundDone                f50e              (R )
+roundN                   0086              (R )
+RunTick                  f276              (R )
+score                    0088              (R )
+ScoreDone                f52e              (R )
+selectHeld               00d7              (R )
+SelectInput              f167              (R )
+SelectReleased           f191              (R )
+sessionBest              00d8              (R )
+SetGap                   f2b5              (R )
+ShutGate                 f396              (R )
+snd0                     00a3              (R )
+snd1                     00a4              (R )
+Spawn                    f28d              (R )
+spawnGap                 00c9              (R )
+SpawnReady               f294              (R )
+speed                    00c5              (R )
+StandardStart            f06e              (R )
+stepSpeed                00c7              (R )
+StoreDelay               f45e              (R )
+Success                  f3bc              (R )
+SWCHA                    0280              (R )
+SWCHB                    0282              (R )
+themeWater               00ce                  
+Tick                     f269              (R )
+TIM64T                   0296                  
+Toggle                   f1e6              (R )
+ToggleSound              f1fa              (R )
+TV                       0000              (R )
+Update                   f100                  
+variant                  00d6              (R )
+VBLANK                   0001              (R )
+VBT                      002b                  
+VSYNC                    0000                  
+WATER                    0082                  
+WSYNC                    0002              (R )
+--- End of Symbol List.

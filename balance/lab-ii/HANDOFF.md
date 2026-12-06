@@ -1,0 +1,6 @@
+# MAIN II handoff — BALANCE LAB II
+Disposition: BALANCE_LAB_II_REFINED_CANDIDATE_RECOMMENDED (experimental only).
+Candidate LATE_RAMP NTSC F6 16384 bytes SHA256 933620520161c4d59b1ca014bd17be5b4463c095d1181bcb04dfd35c3c5ff94a.
+Authority: issue #10 comment 7455863629; archive base f575823e3362171c0bb38cc306d559d88dc6c81c.
+230 valid natural runs / 2,392,245 active frames; 61,200 forced parameter tests and 1,464 historical/mixed diagnostics pass; 10,448 natural and 2,922 diagnostic complete rasters pass. Four prior fairness windows solved by actual legal FIRE+move replays, 4,800 frames, no losses. Candidate exact early parity 143,959 callbacks; 8/8 typical sessions survive cap vs E1E 7/8 and FLOW_OPT 4/8; no human proof. Two separate candidate precision runs reach cap 255 without loss. Actual comparison video 144s.
+MAIN should read REPORT.md, HUMAN_TRIAL.md, REPRODUCTION.md and RISK_REGISTER.md, verify access to Drive and GitHub, restore approved toolchain independently, verify hashes and use the evidence rather than relying on Memory. Authorize human trial and separate independent verification only if desired. No product integration, E1F, release, merge, tag, or changes to frozen E1D, accepted E1E or adopted E1E build path. Exact package hash and publication identity are recorded externally in issue #10.

@@ -1,0 +1,13 @@
+--- FLOW_OPT/bank0.asm
++++ EXPERT_GAP/bank0.asm
+@@ -950,8 +950,8 @@
+     lda E1LateGap,y
+     jmp SetGap
+ BalanceExpertMid: .byte 9,12,10,14
+-BalanceExpertLate: .byte 8,11,10,12
+-BalanceExpertFinal: .byte 8,9,10,11
++BalanceExpertLate: .byte 9,12,10,14
++BalanceExpertFinal: .byte 9,12,10,14
+ 
+     ALIGN 256
+ FlowClassicGap:

@@ -1,0 +1,12 @@
+{'seed': 17041, 'variant': 'E1E', 'mode': 0, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 18}
+{'seed': 17041, 'variant': 'E1E', 'mode': 1, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 13}
+{'seed': 17041, 'variant': 'FLOW_OPT', 'mode': 0, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 12}
+{'seed': 17041, 'variant': 'FLOW_OPT', 'mode': 1, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 11}
+{'seed': 17041, 'variant': 'LATE_RAMP', 'mode': 0, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 19}
+{'seed': 17041, 'variant': 'LATE_RAMP', 'mode': 1, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 11}
+{'seed': 23011, 'variant': 'E1E', 'mode': 0, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 18}
+{'seed': 23011, 'variant': 'E1E', 'mode': 1, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 19}
+{'seed': 23011, 'variant': 'FLOW_OPT', 'mode': 0, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 16}
+{'seed': 23011, 'variant': 'FLOW_OPT', 'mode': 1, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 13}
+{'seed': 23011, 'variant': 'LATE_RAMP', 'mode': 0, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 19}
+{'seed': 23011, 'variant': 'LATE_RAMP', 'mode': 1, 'windows': 20, 'all8': 20, 'any8': 20, 'sensitivity18_12': 17}

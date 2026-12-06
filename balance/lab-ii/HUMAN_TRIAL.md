@@ -1,0 +1,7 @@
+# Short blind human A/B trial (not performed in BALANCE LAB II)
+Use exact SHA256-bound NTSC ROMs on the same setup, same display, same joystick and same difficulty. Do not compare screenshots from different TVs. Shuffle candidate labels or alternate order; allow practice so order effects are reduced. No access to RAM/automation during actual play.
+
+1. Classic: 3 first-session games per ROM after one unscored practice, or 5 min cap. Record first loss, Game Over or cap, level, score, confusion during transition from two to three/four lanes, ability to recover, perceived control pressure, unfair-feeling events. Ask 1–5 for clarity, enjoyment, frustration, replay desire.
+2. Expert: same number of games and cap; record whether combined FIRE+direction is understood, whether input feels responsive, pressure and reasons for failures. Advanced players may need longer sessions to reach new tiers. Separate later-level trial if feasible; label any forced diagnostic starting level distinctly from natural play.
+3. Repeat with at least several people across skills when possible, using their own natural play, not a coached precision schedule. Compare medians and individual experiences, not just best score. Include a human who is unfamiliar with rules. Do not call synthetic agents humans.
+4. Keep E1E available as control; do not adopt new code until user/MAIN accepts gameplay and independent verification of chosen exact ROM/build integration is authorized. Document negative feedback rather than force a new version.
