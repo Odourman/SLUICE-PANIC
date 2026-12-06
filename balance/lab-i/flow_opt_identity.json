@@ -1,0 +1,19 @@
+{
+  "name": "FLOW_OPT",
+  "sha256": "bebf9f03ae23a8970ec30a2f6fd62d951059ff91c7bca8bba294bae5bd1c171f",
+  "changed": 1232,
+  "changed_bank0": 1232,
+  "bank_used_end": "0xfb00",
+  "bank_free_before_stub": 1216,
+  "moved": {
+    "BankUsedEnd": [
+      63112,
+      64256
+    ],
+    "E1BRClassicJump": [
+      62283,
+      62253
+    ]
+  },
+  "expert_truth_table_cases": 65536
+}

@@ -1,0 +1,191 @@
+--- E1E/bank0.asm
++++ FLOW_OPT/bank0.asm
+@@ -444,8 +444,8 @@
+     lda level
+     cmp #13
+     bcc E1MidGap
+-    lda E1LateGap,y
+-    jmp SetGap
++    jmp BalanceExpertGap
++    ds 3,$EA
+ E1MidGap:
+     lda E1MidGaps,y
+ SetGap:
+@@ -507,32 +507,14 @@
+     sta stepSpeed
+     lda variant
+     beq E1BRClassicJump
+-    lda level
+-    cmp #9
+-    bcc E1BREarly
+-    cmp #13
+-    bcc E1BRQuarter
+-    lda motionPhase
+-    and #$20
+-    beq E1BRQuarter
+-E1BRHalf:
+-    lda motionPhase
+-    and #1
+-    bne BaseStep
+-    inc stepSpeed
+-    bne BaseStep
+-E1BRQuarter:
+-    lda motionPhase
+-    and #3
+-    bne BaseStep
++    ; Level mask selects one of the preserved FLOW phase patterns.
++    ldy level
++    lda FlowExpertLevelMask,y
++    ldy motionPhase
++    and FlowPhaseFlags,y
++    beq BaseStep
+     inc stepSpeed
+-    bne BaseStep
+-E1BREarly:
+-    cmp #4
+-    bcc BaseStep
+-    cmp #7
+-    bcs BaseStep
+-    jmp E1BRLowHalf
++    jmp BaseStep
+ E1BRClassicJump:
+     jmp E1BClassicMoving
+     IF (*-Moving)>58
+@@ -855,25 +837,19 @@
+     jmp E1BExpertSpawn
+ E1BClassicSpawn:
+     ldy level
+-    cpy #16
+-    bcc E1BGapIndexed
+-    ldy #16
+-E1BGapIndexed:
+-    lda E1BGap,y
++    lda FlowClassicGap,y
+     jmp SetGap
++    ds 6,$EA
+ E1BClassicMoving:
+     ldy level
+-    cpy #15
+-    bcc E1BBoostIndexed
+-    ldy #15
+-E1BBoostIndexed:
+     lda motionPhase
+     and #7
+-    cmp E1BBoost,y
+-    bcs E1BMotionDone
++    cmp FlowClassicBoost,y
++    bcs FlowClassicDone
+     inc stepSpeed
+-E1BMotionDone:
++FlowClassicDone:
+     jmp BaseStep
++    ds 6,$EA
+ E1BFaster:
+     lda level
+     cmp #11
+@@ -954,6 +930,105 @@
+ E1CNonPlayDone:
+     jmp Random
+ 
++; Experimental balance tables, page aligned.
++BalanceExpertGap:
++    cmp #24
++    bcc BEGOriginal
++    cmp #48
++    bcc BEGMid
++    cmp #80
++    bcc BEGLate
++    lda BalanceExpertFinal,y
++    jmp SetGap
++BEGLate:
++    lda BalanceExpertLate,y
++    jmp SetGap
++BEGMid:
++    lda BalanceExpertMid,y
++    jmp SetGap
++BEGOriginal:
++    lda E1LateGap,y
++    jmp SetGap
++BalanceExpertMid: .byte 9,12,10,14
++BalanceExpertLate: .byte 8,11,10,12
++BalanceExpertFinal: .byte 8,9,10,11
++
++    ALIGN 256
++FlowClassicGap:
++    .byte 24,24,24,24,24,24,22,22,20,20,18,18,16,16,14,14
++    .byte 12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
++    .byte 11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
++    .byte 11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++    .byte 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
++
++    ALIGN 256
++FlowClassicBoost:
++    .byte 0,0,0,0,0,1,2,3,4,5,6,0,1,2,2,3
++    .byte 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
++    .byte 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
++    .byte 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
++    .byte 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
++    .byte 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++    .byte 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
++
++    ALIGN 256
++FlowExpertLevelMask:
++    .byte 0,0,0,0,4,4,4,0,0,1,1,1,1,8,8,8
++    .byte 8,8,8,8,8,8,8,8,16,16,16,16,16,16,16,16
++    .byte 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
++    .byte 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
++    .byte 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++    .byte 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
++
++    ALIGN 256
++FlowPhaseFlags:
++    .byte 123,116,114,116,107,68,2,4,123,116,114,116,107,68,2,4
++    .byte 123,116,114,116,107,68,2,4,123,116,114,116,107,68,2,4
++    .byte 123,116,122,116,107,68,10,4,123,116,122,116,107,68,10,4
++    .byte 123,116,122,116,107,68,10,4,123,116,122,116,107,68,10,4
++    .byte 123,116,114,116,107,68,2,4,123,116,114,116,107,68,2,4
++    .byte 123,116,114,116,107,68,2,4,123,116,114,116,107,68,2,4
++    .byte 123,116,122,116,107,68,10,4,123,116,122,116,107,68,10,4
++    .byte 123,116,122,116,107,68,10,4,123,116,122,116,107,68,10,4
++    .byte 123,116,114,116,107,68,2,4,123,116,114,116,107,68,2,4
++    .byte 123,116,114,116,107,68,2,4,123,116,114,116,107,68,2,4
++    .byte 123,116,122,116,107,68,10,4,123,116,122,116,107,68,10,4
++    .byte 123,116,122,116,107,68,10,4,123,116,122,116,107,68,10,4
++    .byte 123,116,114,116,107,68,2,4,123,116,114,116,107,68,2,4
++    .byte 123,116,114,116,107,68,2,4,123,116,114,116,107,68,2,4
++    .byte 123,116,122,116,107,68,10,4,123,116,122,116,107,68,10,4
++    .byte 123,116,122,116,107,68,10,4,123,116,122,116,107,68,10,4
++
+ BankUsedEnd:
+ 
+     IF * > $FFC0
