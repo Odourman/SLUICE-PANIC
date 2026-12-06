@@ -1,0 +1,10 @@
+ID	Disposition	Action
+LR-OBS-001	OPEN_HUMAN	Slow late control burden, no difficulty increase
+LR-OBS-002	OPEN_LISTENING	PCM waveform difference; listen in A/B
+LR-OBS-003	BOUNDED	Offline omniscience/pulses not humans
+LR-OBS-004	BOUNDED	Few seeds and precision-prefix takeovers
+LR-TIME-001	BOUNDED	Conditional WCET; zero visible slack
+LR-EMU-001	BOUNDED	Gopher title/idle only
+SP-VER-011	CLOSED_BOUNDED	Negative FLOW reproduced
+LR-PHYS-001	NOT_RUN	Hardware/PAL/electrical/contrast
+LR-PROMOTION	PENDING_MAIN	No adoption before human selection

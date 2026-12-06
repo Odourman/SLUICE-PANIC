@@ -1,0 +1,13 @@
+Area	Disposition	Evidence
+Toolchain	PASS	Actual SMOKE_PASS
+Native	PASS	Exact E1E/FLOW/LATE,48 groups,1232/629 diff
+Curve	PASS_BOUNDED	131072 static,16080 actual
+SP-VER-011	CLOSED_BOUNDED	4 witnesses pass, actual original FLOW negative
+Mixed	PASS_BOUNDED	360 cases
+Raster/RAM/index	PASS_BOUNDED	12 windows,1428 complete,7 lookup sites,0 fault
+Visible	PASS_BOUNDED	275040 segments,438 exact76
+Early gameplay/pixels	PASS_BOUNDED	143959 prior raw +4000 new
+PCM	OBSERVATION	435 event times differ, register values identical
+Human fairness	OPEN_HUMAN	Slow agents fail, no superiority
+Gopher	PASS_BOUNDED	1800 idle/title, controller equivalence not tested
+Physical/PAL	NOT_RUN	Separate
