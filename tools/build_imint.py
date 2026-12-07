@@ -2,6 +2,8 @@
 """E1E_VISUAL_I_MINT fail-closed native build and consumer gate (trusted Linux host)."""
 import argparse, ctypes, hashlib, json, os, re, shutil, stat, subprocess, sys, tempfile, zipfile
 from pathlib import Path, PurePosixPath
+from unittest.mock import patch as intercept
+import platform
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from imint_generator import generate, require, SPEC_SHA
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,7 +17,7 @@ BANK={'base':['01f3f118b751313bbd79dc1bfcb9de0d5020f1337b6b8a8b1d4b5ca21de4e924'
 ASMSYM={'base':'d7e1f3908348b6d159ef6adbbd2c2aa555bbb1a6a76dd3778b392836e3a9ec0e','mint':'7ee96143d7a71d4b9ce0c4ec80f82e74b6e06964ac9863bb479e3cebdd176863'}
 LIST={'base':'126e6e1157d128d7691af371c1a66d96ad08d2df58ce25417cb51b22fbfac3bd','mint':'924155ee46b54a83279cead1ab31de22b97697a700b69b1ccd76dec3634c6f6c'}
 NAME={'base':'SLUICE_PANIC_NTSC.bin','mint':'E1E_VISUAL_I_MINT_NTSC.bin'}
-REPO='Odourman/SLUICE-PANIC'; WORKFLOW='.github/workflows/imint-native.yml'
+REPO='Odourman/SLUICE-PANIC'; WORKFLOW='.github/workflows/imint-semantic.yml'
 GENS=['tools/build_rc5_e1e.py','tools/build_rc5_e1d.py','tools/build_rc5_a1.py','tools/build_rc2.py','src/main.asm','graphics/V1/asm/graphics_data.inc']
 def sha(x):return hashlib.sha256(x).hexdigest()
 def digest(p):return sha(p.read_bytes())
@@ -65,7 +67,7 @@ def checkctx(c):
 def inventory(root):
     require(root.is_dir() and not root.is_symlink(),'invalid output root');ps=list(root.rglob('*'));require(all(not p.is_symlink() and (p.is_dir() or p.is_file()) for p in ps),'nonregular item');return {p.relative_to(root).as_posix():digest(p) for p in ps if p.is_file() and p!=root/'manifest.json'}
 def expected_files():
-    names={'source.zip','receipt.json','byte_changes.tsv','RECOMMENDED_SOURCE.diff'}
+    names={'source.zip','receipt.json','byte_changes.tsv','RECOMMENDED_SOURCE.diff','processes.json','tools.json','tool-evidence/python','tool-evidence/patch'}
     for n in ('a','b'):
         names|={f'{n}/generator.log',f'{n}/patch.log'}
         for v in ('base','mint'):
@@ -76,7 +78,7 @@ def expected_files():
     return names
 
 def receipt(root,gens,ctx):
-    checkctx(ctx);return dict(schema='fish-sluice.imint.native.v1',candidate='E1E_VISUAL_I_MINT',base_commit=BASE,base_tree=TREE,infrastructure=INFRA,approved_kit_sha256=KIT,dasm_sha256=DASM,rom=ROM,banks=BANK,asm_symbols=ASMSYM,listings=LIST,diff_counts=[0,34,4,0],source_zip_sha256=digest(root/'source.zip'),generator_inputs=gens,candidate_generator_sha256=digest(ROOT/'tools/imint_generator.py'),wrapper_sha256=digest(Path(__file__)),spec_sha256=SPEC_SHA,byte_changes_sha256=digest(ROOT/'graphics/imint-spec/byte_changes.tsv'),ci_context=ctx,status='NATIVE_VALIDATED',commands=['python -I tools/build_rc5_e1e.py <fresh base>','patch --batch --forward --fuzz=0 -p1','dasm bankN.asm -f3 -DTV=0 -o... -l... -s...'],logs={p.relative_to(root).as_posix():digest(p) for p in sorted(root.rglob('*.log'))})
+    checkctx(ctx);return dict(schema='fish-sluice.imint.native.v2',processes_sha256=digest(root/'processes.json'),tools_sha256=digest(root/'tools.json'),candidate='E1E_VISUAL_I_MINT',base_commit=BASE,base_tree=TREE,infrastructure=INFRA,approved_kit_sha256=KIT,dasm_sha256=DASM,rom=ROM,banks=BANK,asm_symbols=ASMSYM,listings=LIST,diff_counts=[0,34,4,0],source_zip_sha256=digest(root/'source.zip'),generator_inputs=gens,candidate_generator_sha256=digest(ROOT/'tools/imint_generator.py'),wrapper_sha256=digest(Path(__file__)),spec_sha256=SPEC_SHA,byte_changes_sha256=digest(ROOT/'graphics/imint-spec/byte_changes.tsv'),ci_context=ctx,status='NATIVE_VALIDATED',commands=['python -I tools/build_rc5_e1e.py <fresh base>','patch --batch --forward --fuzz=0 -p1','dasm bankN.asm -f3 -DTV=0 -o... -l... -s...'],logs={p.relative_to(root).as_posix():digest(p) for p in sorted(root.rglob('*.log'))})
 def verify(root,ctx):
     host();files=inventory(root);same(set(files),expected_files(),'unexpected/missing payload');same(strict(root/'manifest.json'),files,'manifest mismatch');same(digest(root/'RECOMMENDED_SOURCE.diff'),SPEC_SHA,'spec hash');same((root/'byte_changes.tsv').read_bytes(),(ROOT/'graphics/imint-spec/byte_changes.tsv').read_bytes(),'diff spec mismatch')
     with tempfile.TemporaryDirectory() as t:
@@ -84,32 +86,116 @@ def verify(root,ctx):
     same(strict(root/'receipt.json'),receipt(root,gens,ctx),'receipt/provenance mismatch')
     for n in ('a','b'):
         d=root/n;a=validate_version(d/'base','base');b=validate_version(d/'mint','mint');same(diff(a,b),(root/'byte_changes.tsv').read_text(),'exact 38-byte diff');require(all((d/'base'/f'NTSC_bank{i}.sym').read_bytes()==(d/'mint'/f'NTSC_bank{i}.sym').read_bytes() for i in range(4)),'symbol addresses changed');require(all((d/'base'/f'NTSC_bank{i}.bin').read_bytes()[-64:]==(d/'mint'/f'NTSC_bank{i}.bin').read_bytes()[-64:] for i in range(4)),'tail changed');require(all(p.stat().st_size>0 for p in d.rglob('*.log')),'empty log')
+    verify_processes(root,gens)
     return True
+
+# Complete, deterministic transcripts from the authenticated independent verification
+# archive and original successful CI artifact, NOT derived from the new receipt.
+# Full equality detects mixed/partial output as well as a contradictory final line.
+LOG_PIN={'generator':'49922cfd2de82377745791ce24b1e97145281425bf523e37fb9e53da278237fa',
+         'patch':'6f5cd7456bc984d6f96a873d68a544923f60fb3b945bdbdc6936ab04a992970c',
+         'assemble':'af426131f297dccd18e7c676306444eb9f89a62392886e5c4b2dd3b916759846'}
+
+def paths(d, names):
+    return {name:digest(d/name) for name in names}
+
+def base_names():
+    return [NAME['base']]+[f'bank{i}.asm' for i in range(4)]+[f'NTSC_bank{i}.{ext}' for i in range(4) for ext in ('bin','sym','lst')]
+
+def asm_names():return [f'bank{i}.asm' for i in range(4)]
+
+def native_names(i):return [f'NTSC_bank{i}.{ext}' for ext in ('bin','sym','lst')]
+
+def tool_snapshot(stage,w,env):
+    (stage/'tool-evidence').mkdir()
+    tools={}
+    for key,path in [('python',Path(sys.executable)),('patch',Path(shutil.which('patch',path=env['PATH']))),('dasm',w/'bin/dasm')]:
+        real=path.resolve();require(real.is_file() and os.access(real,os.X_OK),'tool missing')
+        if key!='dasm':shutil.copyfile(real,stage/'tool-evidence'/key)
+        tools[key]={'path':str(path),'resolved_path':str(real),'sha256':digest(real)}
+    same(tools['dasm']['sha256'],DASM,'DASM executable identity')
+    data={'workspace':str(w),'tools':tools,'python_version':sys.version,'platform':platform.machine()}
+    write(stage/'tools.json',data);return data
+
+def expected_operation(stage,tooldata,gens,n,operation,i=None):
+    w=Path(tooldata['workspace']);tools=tooldata['tools'];d=stage/n
+    if operation=='generator':
+        key='python';argv=[tools[key]['path'],'-I','tools/build_rc5_e1e.py',str(w/f'native-{n}')];cwd=str(w/f'source-{n}');inputs={'source.zip':digest(stage/'source.zip'),'tree':TREE,'generator_inputs':gens,'nested_dasm_sha256':DASM};outputs=paths(d/'base',base_names());log=f'{n}/generator.log'
+    elif operation=='patch':
+        key='patch';argv=['patch','--batch','--forward','--fuzz=0','-p1','-i',str(w/'stage/RECOMMENDED_SOURCE.diff')];cwd=str(w/'stage'/n/'mint');inputs={'asm':paths(d/'base',asm_names()),'spec':SPEC_SHA};outputs=paths(d/'mint',asm_names());log=f'{n}/patch.log'
+    else:
+        require(operation=='assemble' and type(i) is int and 0<=i<4,'unknown operation');key='dasm';m=w/'stage'/n/'mint';stem=m/f'NTSC_bank{i}';argv=[tools[key]['path'],str(m/f'bank{i}.asm'),'-f3','-DTV=0',f'-o{stem}.bin',f'-l{stem}.lst',f'-s{stem}.sym'];cwd=str(m);inputs=paths(d/'mint',[f'bank{i}.asm']);outputs=paths(d/'mint',native_names(i));log=f'{n}/mint/NTSC_bank{i}.log'
+    return dict(pair=n,operation=operation,bank=i,argv=argv,cwd=cwd,tool=tools[key],returncode=0,inputs=inputs,outputs=outputs,log=log,stdout_sha256=LOG_PIN[operation],stderr_sha256=sha(b''),log_sha256=LOG_PIN[operation])
+
+def recorded_process(records,stage,tooldata,gens,n,operation,i,cmd,cwd,env,actual_outputs,actual_inputs,runner=subprocess.run):
+    # Capture actual argv, cwd, exit status, stdout/stderr and file hashes at the
+    # subprocess boundary, before any receipt or manifest is generated.
+    args=list(map(str,cmd));key={'generator':'python','patch':'patch','assemble':'dasm'}[operation]
+    executable=Path(shutil.which(args[0],path=env['PATH']) or args[0]).resolve()
+    tool={'path':tooldata['tools'][key]['path'],'resolved_path':str(executable),'sha256':digest(executable)}
+    same(tool,tooldata['tools'][key],'actual tool identity')
+    result=runner(args,cwd=cwd,env=env,capture_output=True,text=True,timeout=180)
+    stdout=result.stdout.encode('utf-8');stderr=result.stderr.encode('utf-8')
+    log=f'{n}/'+({'generator':'generator.log','patch':'patch.log'}.get(operation,f'mint/NTSC_bank{i}.log'))
+    (stage/log).write_bytes(stdout+stderr)
+    same(result.returncode,0,'actual process exit');same(digest(executable),tool['sha256'],'tool changed during execution')
+    records.append(dict(pair=n,operation=operation,bank=i,argv=args,cwd=str(cwd),tool=tool,returncode=result.returncode,inputs=actual_inputs,outputs=actual_outputs(),log=log,stdout_sha256=sha(stdout),stderr_sha256=sha(stderr),log_sha256=sha(stdout+stderr)))
+    return result
+
+def verify_processes(stage,gens):
+    td=strict(stage/'tools.json');require(type(td) is dict and set(td)=={'workspace','tools','python_version','platform'},'tool evidence schema')
+    require(type(td['workspace']) is str and Path(td['workspace']).is_absolute() and Path(td['workspace']).name.startswith('.imint-') and '..' not in Path(td['workspace']).parts,'workspace identity')
+    same(td['platform'],'x86_64','platform');require(type(td['python_version']) is str and re.match(r'^3\.\d+\.\d+',td['python_version']),'Python version')
+    ts=td['tools'];require(type(ts) is dict and set(ts)=={'python','patch','dasm'},'tool inventory')
+    for k,t in ts.items():
+        require(type(t) is dict and set(t)=={'path','resolved_path','sha256'},'tool schema')
+        require(all(type(t[x]) is str and Path(t[x]).is_absolute() and '..' not in Path(t[x]).parts for x in ('path','resolved_path')),'tool path')
+        if k=='dasm':same(t,{'path':str(Path(td['workspace'])/'bin/dasm'),'resolved_path':str(Path(td['workspace'])/'bin/dasm'),'sha256':DASM},'DASM identity')
+        else:
+            f=stage/'tool-evidence'/k;require(f.read_bytes().startswith(b'\x7fELF'),'tool evidence ELF');same(t['sha256'],digest(f),'tool binary evidence mismatch')
+    expected=[]
+    for n in ('a','b'):
+        for op,i in [('generator',None),('patch',None)]+[('assemble',i) for i in range(4)]:
+            record=expected_operation(stage,td,gens,n,op,i);same(digest(stage/record['log']),LOG_PIN[op],f'{n} {op} complete semantic transcript');expected.append(record)
+    same(strict(stage/'processes.json'),expected,'ordered typed process identity/input/output/log evidence')
 
 def build(z,dasm,out,ctx):
     host();absent(out);checkctx(ctx);require(digest(dasm)==DASM,'wrong DASM');spec=ROOT/'graphics/imint-spec/RECOMMENDED_SOURCE.diff'
     with tempfile.TemporaryDirectory(prefix='.imint-',dir=out.parent) as tmp:
         w=Path(tmp);env=environment(w,dasm);stage=w/'stage';stage.mkdir();shutil.copyfile(z,stage/'source.zip');shutil.copyfile(spec,stage/'RECOMMENDED_SOURCE.diff');shutil.copyfile(ROOT/'graphics/imint-spec/byte_changes.tsv',stage/'byte_changes.tsv')
+        td=tool_snapshot(stage,w,env);records=[]
         for n in ('a','b'):
-            d=stage/n;d.mkdir();src=w/('source-'+n);gens=tree(stage/'source.zip',src,env);native=w/('native-'+n);run([sys.executable,'-I','tools/build_rc5_e1e.py',native],src,env,d/'generator.log');base=d/'base';base.mkdir()
+            d=stage/n;d.mkdir();src=w/('source-'+n);gens=tree(stage/'source.zip',src,env);native=w/('native-'+n);absent(native)
+            recorded_process(records,stage,td,gens,n,'generator',None,[sys.executable,'-I','tools/build_rc5_e1e.py',native],src,env,lambda:paths(native,base_names()),{'source.zip':digest(stage/'source.zip'),'tree':TREE,'generator_inputs':paths(src,GENS),'nested_dasm_sha256':digest(w/'bin/dasm')})
+            base=d/'base';base.mkdir()
+            for name in base_names():shutil.copyfile(native/name,base/name)
+            validate_version(base,'base');mint=d/'mint'
+            # Keep the approved generator unchanged; observe its actual patch subprocess.
+            real_run=subprocess.run
+            def capture(cmd,**kwargs):
+                same(set(kwargs),{'cwd','capture_output','text','check'},'patch call contract');same(kwargs['capture_output'],True,'patch capture');same(kwargs['text'],True,'patch text');same(kwargs['check'],True,'patch check')
+                return recorded_process(records,stage,td,gens,n,'patch',None,cmd,kwargs['cwd'],env,lambda:paths(mint,asm_names()),{'asm':paths(mint,asm_names()),'spec':digest(stage/'RECOMMENDED_SOURCE.diff')},runner=real_run)
+            with intercept('subprocess.run',side_effect=capture):generate(base,mint,stage/'RECOMMENDED_SOURCE.diff')
+            banks=[]
             for i in range(4):
-                for name in (f'bank{i}.asm',f'NTSC_bank{i}.bin',f'NTSC_bank{i}.sym',f'NTSC_bank{i}.lst'):shutil.copyfile(native/name,base/name)
-            shutil.copyfile(native/NAME['base'],base/NAME['base']);validate_version(base,'base');mint=d/'mint';(d/'patch.log').write_text(generate(base,mint,spec));banks=[]
-            for i in range(4):
-                stem=mint/f'NTSC_bank{i}';run([w/'bin/dasm',mint/f'bank{i}.asm','-f3','-DTV=0',f'-o{stem}.bin',f'-l{stem}.lst',f'-s{stem}.sym'],mint,env,stem.with_suffix('.log'));banks.append(stem.with_suffix('.bin').read_bytes())
+                stem=mint/f'NTSC_bank{i}'
+                for name in native_names(i):absent(mint/name)
+                recorded_process(records,stage,td,gens,n,'assemble',i,[w/'bin/dasm',mint/f'bank{i}.asm','-f3','-DTV=0',f'-o{stem}.bin',f'-l{stem}.lst',f'-s{stem}.sym'],mint,env,lambda:paths(mint,native_names(i)),paths(mint,[f'bank{i}.asm']));banks.append(stem.with_suffix('.bin').read_bytes())
             (mint/NAME['mint']).write_bytes(b''.join(banks));validate_version(mint,'mint')
+        write(stage/'processes.json',records)
         write(stage/'receipt.json',receipt(stage,gens,ctx));write(stage/'manifest.json',inventory(stage));verify(stage,ctx);absent(out)
         f=ctypes.CDLL(None,use_errno=True).renameat2;f.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint];f.restype=ctypes.c_int
         if f(-100,os.fsencode(stage),-100,os.fsencode(out),1):raise OSError(ctypes.get_errno(),'atomic publication rejected')
-def consumer(z,ctx,runmeta,artifact):
-    checkctx(ctx);require(ctx is not None,'missing trusted CI context');same(runmeta['id'],ctx['run_id'],'run');same(runmeta['run_attempt'],ctx['run_attempt'],'attempt');same(runmeta['head_sha'],ctx['head_sha'],'head');same(runmeta['repository']['full_name'],REPO,'repo');same(runmeta['path'].split('@')[0],WORKFLOW,'workflow');same(runmeta['status'],'completed','incomplete CI');same(runmeta['conclusion'],'success','failed CI');same(artifact['name'],f"IMINT_VALIDATED_{ctx['run_id']}_{ctx['run_attempt']}",'artifact name');same(artifact['workflow_run']['id'],ctx['run_id'],'artifact run');same(artifact['workflow_run']['head_sha'],ctx['head_sha'],'artifact head');same(artifact['expired'],False,'expired artifact');same(artifact['digest'],'sha256:'+digest(z),'artifact digest')
+def consumer(z,ctx,runmeta,artifact,expected):
+    require(type(expected) is dict and set(expected)=={'id','size_in_bytes'},'expected authenticated artifact identity');require(all(type(expected[k]) is int and expected[k]>0 for k in expected),'artifact identity types');same(artifact['id'],expected['id'],'artifact ID');same(artifact['size_in_bytes'],expected['size_in_bytes'],'artifact size metadata');same(z.stat().st_size,expected['size_in_bytes'],'artifact actual size')
+    checkctx(ctx);require(ctx is not None,'missing trusted CI context');same(runmeta['id'],ctx['run_id'],'run');same(runmeta['run_attempt'],ctx['run_attempt'],'attempt');same(runmeta['head_sha'],ctx['head_sha'],'head');same(runmeta['repository']['full_name'],REPO,'repo');same(runmeta['path'].split('@')[0],WORKFLOW,'workflow');same(runmeta['status'],'completed','incomplete CI');same(runmeta['conclusion'],'success','failed CI');same(artifact['name'],f"IMINT_SEMANTIC_VALIDATED_{ctx['run_id']}_{ctx['run_attempt']}",'artifact name');same(artifact['workflow_run']['id'],ctx['run_id'],'artifact run');same(artifact['workflow_run']['head_sha'],ctx['head_sha'],'artifact head');same(artifact['expired'],False,'expired artifact');same(artifact['digest'],'sha256:'+digest(z),'artifact digest')
     with tempfile.TemporaryDirectory() as t:
         d=Path(t)/'artifact';unpack(z,d);verify(d,ctx)
 def main():
-    p=argparse.ArgumentParser();s=p.add_subparsers(dest='cmd',required=True);b=s.add_parser('build');b.add_argument('source',type=Path);b.add_argument('dasm',type=Path);b.add_argument('out',type=Path);v=s.add_parser('verify');v.add_argument('out',type=Path);v.add_argument('--context',type=Path);c=s.add_parser('consumer');c.add_argument('archive',type=Path);c.add_argument('context',type=Path);c.add_argument('run',type=Path);c.add_argument('artifact',type=Path);a=p.parse_args();host()
+    p=argparse.ArgumentParser();s=p.add_subparsers(dest='cmd',required=True);b=s.add_parser('build');b.add_argument('source',type=Path);b.add_argument('dasm',type=Path);b.add_argument('out',type=Path);v=s.add_parser('verify');v.add_argument('out',type=Path);v.add_argument('--context',type=Path);c=s.add_parser('consumer');c.add_argument('archive',type=Path);c.add_argument('context',type=Path);c.add_argument('run',type=Path);c.add_argument('artifact',type=Path);c.add_argument('expected_artifact',type=Path);a=p.parse_args();host()
     if a.cmd=='build':build(a.source.resolve(),a.dasm.resolve(),a.out.absolute(),context())
     elif a.cmd=='verify':verify(a.out,strict(a.context) if a.context else context())
-    else:consumer(a.archive,strict(a.context),strict(a.run),strict(a.artifact))
+    else:consumer(a.archive,strict(a.context),strict(a.run),strict(a.artifact),strict(a.expected_artifact))
     print('IMINT_NATIVE_GATE_PASS')
 if __name__=='__main__':
     try:main()
