@@ -1,0 +1,13 @@
+Area	Disposition	Evidence
+Native/identity	PASS	Exact hashes;38 intended bytes only;32 groups
+Toolchain	PASS	Actual SMOKE_PASS
+Pixel	PASS_BOUNDED	272 images;300 text blocks;504 digits;24 combinations
+Negative pixel	PASS	16/304 pixels detected
+Gameplay	PASS_BOUNDED	8400 callbacks per ROM; only AE/CE
+Timing/audio	PASS_BOUNDED	990 complete sampled intervals;779 writes; WAV exact
+Gopher	PASS_BOUNDED	6000 actual archived rows;5999 full262;new cross-core RAM
+SP-VER-011	CLOSED_BOUNDED	4 actual witnesses each
+CI	PASS_BOUNDED	Actual wrong tool failure; no output
+IMINT-BUILD-001	FAIL	3 contradictory rehashed logs accepted; actual CLI repeats
+IMINT-BUILD-002	INFO	Metadata ID/size external check
+Human/physical/PAL	NOT_RUN	Separate

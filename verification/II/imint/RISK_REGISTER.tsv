@@ -1,0 +1,10 @@
+ID	Disposition	Action
+IMINT-BUILD-001	OPEN_BLOCK_ADOPTION	Narrow semantic evidence correction; preserve exact ROM
+IMINT-BUILD-002	INFO	Expected artifact ID and size external or consumer checks
+IMINT-READABILITY	OPEN_HUMAN	22/52 lower; red hit1.489; gray pair0.826
+IMINT-CROP	OPEN_PHYSICAL	8px model only
+IMINT-TIMING	BOUNDED	76/76 zero slack; conditional models
+IMINT-RAM	BOUNDED	13 intended startup clear; no sampled gameplay fault
+IMINT-PAL	NOT_RUN	Conditional colors retained; no runtime
+SP-VER-011	CLOSED_BOUNDED	Actual witnesses passed
+IMINT-PROMOTION	PENDING_MAIN	No adoption
