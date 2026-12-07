@@ -1,0 +1,52 @@
+name: I_MINT independent actual rejection diagnostic
+on:
+  push:
+    branches: [verification/imint-independent-final]
+    paths: ['.github/workflows/verification-imint-reject.yml']
+permissions:
+  contents: read
+jobs:
+  native_rejection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Actual unchanged candidate build with deliberately wrong tool
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/imint-diagnostic"
+          git archive --format=zip fa385d6e0305617c3cde27898a1934daf0b956a3 > "$RUNNER_TEMP/imint-diagnostic/source.zip"
+          # Exercise the actual candidate build path, as local context; no ROM output is authorized.
+          unset GITHUB_ACTIONS PYTHONOPTIMIZE PYTHONPATH
+          python3 -I tools/build_imint.py build "$RUNNER_TEMP/imint-diagnostic/source.zip" /bin/false "$RUNNER_TEMP/imint-diagnostic/validated" 2>&1 | tee "$RUNNER_TEMP/imint-diagnostic/rejection.log"
+      - name: Final validation must be skipped
+        id: gate
+        run: |
+          set -euo pipefail
+          unset GITHUB_ACTIONS
+          python3 -I tools/build_imint.py verify "$RUNNER_TEMP/imint-diagnostic/validated"
+          echo 'validated=yes' >> "$GITHUB_OUTPUT"
+      - name: Forbidden diagnostic publication
+        if: ${{ success() && steps.gate.outputs.validated == 'yes' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: FORBIDDEN_VERIFICATION_IMINT_VALIDATED_DIAGNOSTIC
+          path: ${{ runner.temp }}/imint-diagnostic/validated/
+          if-no-files-found: error
+      - name: Confirm no output after actual rejection
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          test ! -e "$RUNNER_TEMP/imint-diagnostic/validated"
+          grep -F 'REJECTED: wrong DASM' "$RUNNER_TEMP/imint-diagnostic/rejection.log"
+          echo 'DIAGNOSTIC: no validated output' >> "$RUNNER_TEMP/imint-diagnostic/rejection.log"
+      - name: Diagnostic rejection evidence only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: VERIFICATION_IMINT_REJECTION_ONLY
+          path: ${{ runner.temp }}/imint-diagnostic/rejection.log
+          if-no-files-found: error
