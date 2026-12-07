@@ -60,6 +60,10 @@ def run(root,tool,out):
           ('wrong_stdout',lambda r:r[2].update(stdout_sha256='0'*64)),('contradictory_stderr',lambda r:r[2].update(stderr_sha256='0'*64)),
           ('unknown_record_key',lambda r:r[2].update(extra=True)),('missing_field',lambda r:r[2].pop('outputs'))]:test(name,lambda d,f=fn:mutate_record(d,f))
         test('duplicate_json_key',lambda d:(d/'processes.json').write_text((d/'processes.json').read_text().replace('"bank": null','"bank": null, "bank": null',1)))
+        test('generator_report_output',lambda d:log_mutation(d,'a/generator.log',(d/'a/generator.log').read_bytes().replace(b.ROM['base'].encode(),b'0'*64)))
+        def forged_listing(d):
+            f=d/'a/mint/NTSC_bank0.lst';data=f.read_bytes();td=b.strict(d/'tools.json');f.write_bytes(data.replace(td['workspace'].encode(),b'/tmp/forged-workspace',1));mutate_record(d,lambda rows:rows[2]['outputs'].update({'NTSC_bank0.lst':b.digest(f)}))
+        test('listing_origin_rebound',forged_listing)
         test('wrong_tool_snapshot',lambda d:flip(d/'tool-evidence/patch'))
         # Preserve the previous distinct data/receipt/build controls, now through CLI.
         for name,path in [('wrong_base','a/base/SLUICE_PANIC_NTSC.bin'),('extra_byte','a/mint/E1E_VISUAL_I_MINT_NTSC.bin'),('bank_hash','b/mint/NTSC_bank2.bin')]:test(name,lambda d,p=path:flip(d/p))
