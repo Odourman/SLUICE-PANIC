@@ -1,0 +1,18 @@
+ID	Area	Classification	Residual / evidence	Severity	Disposition	Owner	Gate
+R01	Human difficulty	Design/verification gap	Causal slow loss; no humans	High	Keep E1E, no acceleration	MAIN/BALANCE LAB	Counterbalanced actual human trials
+R02	Object combinations	Potential design risk	Far tight pairs; not impossible proof	High	No guard until real complaint	BALANCE LAB	Causal reachability, actual loss
+R03	PCM	Observed residual	Global similar; local RMS high; no listening	Medium	Preserve E1E sound; blinded clips	MAIN/AUDIO	Preference and detection separately
+R04	Contrast	Observed limitation	Min 1.406→3.231 proxy; display unknown	High	Data-only candidate for separately approved test	GRAPHICS	All colors, physical and human
+R05	Title	Observed crop risk	x0→8 margin; 8px crop model	Medium	Data-only safe area probe	GRAPHICS/ROM DEV	Actual CRT/RetroN77
+R06	Opposed inputs	Existing handling / hardware gap	Raw both neutral, host normalizes	Low	No source change	VERIFICATION	Raw bit masks and actual controller
+R07	Progression	Design choice	Agent cap not human preference	Medium	Retain E1E	MAIN	Human repeat sessions
+R08	Visible kernel	Resource limit	76 max; new 74 modeled; earlier writes	High	Isolated candidate only	HEALTH/VERIFICATION	Pixel/state/PCM and beam deadlines
+R09	Extreme CPU	Bounded resource risk	Natural conditional vs forced; table PCM risk	High	Table reserve only	HEALTH/VERIFICATION	Actual natural extremes, audio gate
+R10	SP-VER-011	Historically addressed	CLOSED_BOUNDED; 20 forced cases pass	High if regression	Do not reopen without evidence	VERIFICATION	Keep negative and forced controls
+R11	RAM/ROM	Resource constraint	91/13/24; 8 stack observed; not extra allocation	Medium	No new allocation	HEALTH	Liveness, reset, dummy access
+R12	Coverage	Verification gap	32-case design not executed; triples omitted	Medium	Targeted coverage after authorization	PACHINKO	Reachable witnesses, animation/bonus
+R13	Gopher	Verification gap	E1E deep prior, LATE idle only	Medium	New gameplay test needed	VERIFICATION	Qualify observer and replay
+R14	Physical	Hardware gap	No actual device test	High	No hardware claim	MAIN/VERIFICATION	Real console and display/controller
+R15	PAL	Future improvement	Historic flags not approval	Medium	Advisory only	MAIN	Separate mandate and regional test
+R16	Research scope	Evidence limitation	Initial replay timeout; sample only; no universal proof	High if promoted	Never use research as release pass	MAIN	Independent targeted verification
+R17	Model assumptions	Evidence limitation	Prior/first harness gaps corrected; raw pair proxy not fairness	Medium	Keep negative results, report assumptions	RESEARCH	Independent source/model validation

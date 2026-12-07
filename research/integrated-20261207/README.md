@@ -1,0 +1,5 @@
+# FISH SLUICE! Integrated RESEARCH, 2026-12-07
+
+RESEARCH_INTEGRATED_SOLUTION_RECOMMENDED (bounded, conditional). E1E remains conservative product reference. No product implementation/approval, no PAL work. Read deliver/RESEARCH_REPORT.md, SOLUTION_MATRIX.tsv, RISK_REGISTER.tsv, REPRODUCE.md, HANDOFF_MAIN_II.md. The complete 337-entry verified evidence package, including native diagnostics, model results, visual and listening evidence, is archived in [Google Drive](https://drive.google.com/file/d/1Ygu0DiVHRBkQ1Ccqli1coqVbKEOC5ICK/view). Folder: https://drive.google.com/drive/folders/1RwYt-aHRNsg2_lZYVJfaUkTS9RmV7MgR
+
+ZIP bytes 5742057; SHA256 5cbb6d20bc7ee6cee76261c79fc1682b7309b7ab8015a1aadf87c3399d5e8ca5. SHA256SUMS.txt is manifest for the complete ZIP (not just GitHub text subset). No protected refs moved. MAIN authority #7493371153, technical baseline #7458434195. All diagnostics are research-only, not candidates. No independent product signoff. Actual human/physical testing and new deep LATE Gopher gameplay not performed.
