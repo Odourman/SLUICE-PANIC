@@ -1,0 +1,60 @@
+name: I_MINT targeted Gopher controller differential
+on:
+  push:
+    branches: [implementation/e1e-visual-i-mint-gopher]
+    paths: ['implementation/imint-gopher/**','.github/workflows/imint-gopher.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gopher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: IMINT_VALIDATED_47923395921_1
+          run-id: 47923395921
+          github-token: ${{ github.token }}
+          path: native
+      - uses: actions/download-artifact@v4
+        with:
+          name: E1E_GOPHER_DEEP
+          run-id: 46276370233
+          github-token: ${{ github.token }}
+          path: reference
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - name: Qualified v0.55.0 controller and audio replay
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev libgl1-mesa-dev libasound2-dev
+          mkdir evidence
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher2600
+          test "$(git -C /tmp/gopher2600 rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          git -C /tmp/gopher2600 rev-parse HEAD > evidence/gopher_commit.txt
+          go version > evidence/go_version.txt
+          cp implementation/imint-gopher/gopher.go /tmp/gopher2600/imint.go
+          (cd /tmp/gopher2600 && python "$GITHUB_WORKSPACE/implementation/imint-gopher/instrument.py")
+          git -C /tmp/gopher2600 diff > evidence/instrumentation.patch
+          (cd /tmp/gopher2600 && go run imint.go "$GITHUB_WORKSPACE/native/a/base/SLUICE_PANIC_NTSC.bin" 8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b "$GITHUB_WORKSPACE/evidence/base.audio.raw") > evidence/base.jsonl
+          (cd /tmp/gopher2600 && go run imint.go "$GITHUB_WORKSPACE/native/a/mint/E1E_VISUAL_I_MINT_NTSC.bin" c41086b4911f3ab9ad26437a8c810b027dc723ef9a0ef221ce770740c8bdab7f "$GITHUB_WORKSPACE/evidence/mint.audio.raw") > evidence/mint.jsonl
+          python implementation/imint-gopher/compare.py
+          (cd evidence && sha256sum * > /tmp/SHA256SUMS.txt && cp /tmp/SHA256SUMS.txt .)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: IMINT_GOPHER_CONTROLLER
+          path: evidence/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: IMINT_GOPHER_DIAGNOSTIC_FAILURE
+          path: evidence/
+          if-no-files-found: warn
