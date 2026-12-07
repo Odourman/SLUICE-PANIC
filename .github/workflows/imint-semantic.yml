@@ -56,6 +56,7 @@ jobs:
           python3 -I tools/build_imint.py verify "$RUNNER_TEMP/imint/validated" 2>&1 | tee "$RUNNER_TEMP/imint/final.log"
           test "$GITHUB_REF_NAME" = implementation/imint-semantic-build-correction
           test -s "$RUNNER_TEMP/imint/negative.json"
+          grep -Fx 'SEMANTIC_NEGATIVE_PASS 54' "$RUNNER_TEMP/imint/negative.log"
           echo 'validated=yes' >> "$GITHUB_OUTPUT"
       - name: Publish only validated native output
         if: success() && steps.gate.outputs.validated == 'yes'

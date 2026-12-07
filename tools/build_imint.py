@@ -142,6 +142,26 @@ def recorded_process(records,stage,tooldata,gens,n,operation,i,cmd,cwd,env,actua
     records.append(dict(pair=n,operation=operation,bank=i,argv=args,cwd=str(cwd),tool=tool,returncode=result.returncode,inputs=actual_inputs,outputs=actual_outputs(),log=log,stdout_sha256=sha(stdout),stderr_sha256=sha(stderr),log_sha256=sha(stdout+stderr)))
     return result
 
+def semantic_log(stage,record):
+    p=stage/record['log'];raw=p.read_bytes();op=record['operation']
+    # Match the exact grammar and independently established complete transcript.
+    # Do not infer success from a substring or the final line alone.
+    if op=='assemble':same(raw,b'\nComplete. (0)\n','DASM complete transcript')
+    elif op=='patch':same(raw,b'patching file bank1.asm\npatching file bank2.asm\n','exact two-file patch transcript')
+    else:
+        text=raw.decode('utf-8');prefix=''.join(f'{tv} {i} \nComplete. (0)\n\n' for tv in ('NTSC','PAL') for i in range(4))
+        require(text.startswith(prefix),'nested historical native completion sequence')
+        first,end=json.JSONDecoder().raw_decode(text,len(prefix))
+        bridge='\n'+('\nComplete. (0)\n'*4)
+        require(text[end:].startswith(bridge),'E1E native completion sequence')
+        second,last=json.JSONDecoder().raw_decode(text,end+len(bridge));same(text[last:],'\n','generator transcript end')
+        same(set(first),{'NTSC','PAL'},'historical build report formats');same(first['NTSC']['bytes'],16384,'historical NTSC size');same(first['NTSC']['sha256'],'37254135026e805cc74bf8e66bfb513312f929e23054eb8e00e55a7ba62c4a28','historical E1D identity')
+        same(second['baseline_sha256'],first['NTSC']['sha256'],'generator report baseline');d=stage/record['pair']/'base'
+        same(second['candidate_sha256'],digest(d/NAME['base']),'generator report ROM output');same(second['size'],(d/NAME['base']).stat().st_size,'generator report size')
+        same([b['bank'] for b in second['banks']],list(range(4)),'generator report bank order');same([b['sha256'] for b in second['banks']],[digest(d/f'NTSC_bank{i}.bin') for i in range(4)],'generator report actual bank outputs')
+        same([b['changed'] for b in second['banks']],[0,84,40,389],'historical E1D/E1E delta');same(second['total_changed'],513,'historical delta total')
+    same(sha(raw),LOG_PIN[op],f"{record['pair']} {op} complete semantic transcript")
+
 def verify_processes(stage,gens):
     td=strict(stage/'tools.json');require(type(td) is dict and set(td)=={'workspace','tools','python_version','platform'},'tool evidence schema')
     require(type(td['workspace']) is str and Path(td['workspace']).is_absolute() and Path(td['workspace']).name.startswith('.imint-') and '..' not in Path(td['workspace']).parts,'workspace identity')
@@ -156,8 +176,14 @@ def verify_processes(stage,gens):
     expected=[]
     for n in ('a','b'):
         for op,i in [('generator',None),('patch',None)]+[('assemble',i) for i in range(4)]:
-            record=expected_operation(stage,td,gens,n,op,i);same(digest(stage/record['log']),LOG_PIN[op],f'{n} {op} complete semantic transcript');expected.append(record)
+            record=expected_operation(stage,td,gens,n,op,i);semantic_log(stage,record);expected.append(record)
     same(strict(stage/'processes.json'),expected,'ordered typed process identity/input/output/log evidence')
+    for n in ('a','b'):
+        for v in ('base','mint'):
+            origin=Path(td['workspace'])/(f'native-{n}' if v=='base' else f'stage/{n}/mint')
+            for i in range(4):
+                header=(stage/n/v/f'NTSC_bank{i}.lst').read_bytes().splitlines()[0]
+                same(header,f'------- FILE {origin}/bank{i}.asm LEVEL 1 PASS {1 if i==3 else 2}'.encode(),'listing actual source location')
 
 def build(z,dasm,out,ctx):
     host();absent(out);checkctx(ctx);require(digest(dasm)==DASM,'wrong DASM');spec=ROOT/'graphics/imint-spec/RECOMMENDED_SOURCE.diff'
