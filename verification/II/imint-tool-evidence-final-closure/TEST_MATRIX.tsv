@@ -1,0 +1,10 @@
+Criterion	Disposition	Evidence
+1 Authority/source/profile references	PASS	Actual live contract;251/316 manifests; exact source trees; independent tool pins
+2 Role/profile/ELF/process boundaries	PASS	9 readelf checks; live probes;5 boundary probes; strict finite profiles
+3 Native and process evidence	PASS	4 fresh ROMs;12 inspected;204 file comparisons;36 process records
+4 Original and regression witnesses	PASS	Old3 accepts/new3 rejects CLI and consumer;24 local negatives;49 and54 CI rows reviewed;24 independent expected outcomes
+5 Actual CI	PASS	Actual authenticated consumer and negative fresh-build/final reject/no upload
+6 Bounded scope	PASS	Trusted host; finite profiles; prior runtime evidence retained
+IMINT-BUILD-001	CLOSED_VERIFIED_BOUNDED	No regression
+IMINT-BUILD-002	CLOSED_VERIFIED_BOUNDED	No regression
+IMINT-BUILD-003	CLOSED_VERIFIED_BOUNDED	All original actual witnesses rejected under v3; pre/post guards

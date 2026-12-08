@@ -1,0 +1,12 @@
+ID	Disposition	Action
+IMINT-BUILD-001	CLOSED_VERIFIED_BOUNDED	No regression
+IMINT-BUILD-002	CLOSED_VERIFIED_BOUNDED	Separate authenticated metadata
+IMINT-BUILD-003	CLOSED_VERIFIED_BOUNDED	Qualified finite tool profiles
+HOST-TRUST	ACCEPTED_SCOPE	No hostile host/kernel/loader/library attestation
+NESTED-PROCESSES	ACCEPTED_SCOPE	Outer-bound generator
+VERSION-PROBE	ACCEPTED_SCOPE	No full historical CI raw probe transcript
+FUTURE-PROFILE	MAINTENANCE	Explicitly qualify changed tools
+LEGACY-SCHEMA	HISTORICAL	Old paths not qualified
+LOG-FORMAT	MAINTENANCE	Requalification if changed
+RUNTIME	RETAINED	Exact ROM; human/physical/PAL separate
+ADOPTION	PENDING_MAIN	Separate decision
