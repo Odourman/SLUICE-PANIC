@@ -1,0 +1,9 @@
+ID	Severity	Disposition	Mitigation
+IMINT-BUILD-001	MEDIUM	CLOSED_VERIFIED_BOUNDED	Original log/report semantics
+IMINT-BUILD-002	INFO	CLOSED_VERIFIED_BOUNDED	Separate authenticated metadata
+IMINT-BUILD-003	MEDIUM	OPEN_BLOCK_ADOPTION	Structural ELF and command-role/path consistency
+SEMANTIC-HOST	INFO	RESIDUAL	Trusted environment; outer record nested coverage
+SEMANTIC-LOG-FORMAT	LOW	RESIDUAL	Requalify changed deterministic output
+CI-TRUST	INFO	RESIDUAL	Authentic metadata required
+LEGACY	INFO	HISTORICAL	Old paths not qualified
+RUNTIME	INFO	RETAINED	Prior exact ROM technical result; human/physical/PAL separate

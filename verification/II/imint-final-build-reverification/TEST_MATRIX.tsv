@@ -1,0 +1,9 @@
+Area	Disposition	Evidence
+Native	PASS	4 fresh ROMs;68 fresh comparisons;272 actual audited
+Toolchain	PASS	50/50;actual SMOKE_PASS
+IMINT-BUILD-001	CLOSED_VERIFIED_BOUNDED	3 old ACCEPT;3 corrected REJECT; complete log pins
+Actual process evidence	PASS_BOUNDED	36 records;6 valid ELF headers
+IMINT-BUILD-002	CLOSED_VERIFIED_BOUNDED	Authentic expected ID/size/digest;actual consumer PASS
+Negative CI	PASS	Successful actual build then actual final rejection; no validated artifact
+IMINT-BUILD-003	FAIL	3 coordinated malformed/wrong patch CLI accepts;2 overlapping modeled consumer accepts
+Runtime	RETAINED	Exact identity, no new campaign
