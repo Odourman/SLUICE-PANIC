@@ -13,6 +13,14 @@ MINT='c41086b4911f3ab9ad26437a8c810b027dc723ef9a0ef221ce770740c8bdab7f'
 LANE='9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde'
 PATCH='08a324497d32328195d87247399584ac161d9fa98a55c34e872a1045561ab57f'
 CHANGES=[(0x1431,0xa5,0xa6),(0x1433,0xc9,0xe0),(0x1438,0x9a,0x9c)]
+# Frozen complete normalized listings, independently rederived from the five
+# genuine HEALTH and independent native outputs (authority #7531593904).
+LISTING_PINS=(
+    'ad516ea05207fbb00136b361323a64f79a53657e983c231bb5e164e6346000e7',
+    'f91debef7f6c0bb5f7f09beffcf42f7f56b692e85d01f42b383afc72d0214f7e',
+    'e49475e1a1222fc2ea096239923b846ea05687c0edbba258a4c278b129bf0001',
+    '86db8399abf13c929db758ced41edff65f57dc92eea30e2f260b613637af30c6',
+)
 NAME='I_MINT_LANE_NTSC.bin'
 ASM=lambda i:f'bank{i}.asm'
 NATIVE=lambda i:[f'NTSC_bank{i}.{ext}' for ext in ('bin','lst','sym')]
@@ -35,6 +43,19 @@ def sym(p):
     import re
     return {k:int(h,16) for k,h in re.findall(r'^(\w+)\s+([0-9a-fA-F]{4})\b',p.read_text(),re.M)}
 
+def validate_listing(p,i,origin=None):
+    # The qualified single-source DASM listing has exactly one FILE header.
+    # Check its raw path before normalization against the reconstructed argv/cwd.
+    raw=p.read_bytes();header,sep,body=raw.partition(b'\n')
+    require(sep==b'\n' and header.startswith(b'------- FILE '),'listing header missing')
+    require(not any(line.startswith(b'------- FILE ') for line in body.split(b'\n')),'extra listing header')
+    if origin is not None:
+        same(header,f'------- FILE {origin}/bank{i}.asm LEVEL 1 PASS {1 if i==3 else 2}'.encode(),'listing actual source location')
+    # The inherited normalization changes only the source path; the full
+    # normalized transcript, including bank/pass, must equal a frozen pin.
+    same(sha(norm(p)),LISTING_PINS[i],f'bank {i} complete normalized listing')
+
+
 def validate_pair(m,d):
     ref=v3.validate_version(m,'mint');data=(d/NAME).read_bytes()
     same(len(data),16384,'candidate size');same(sha(data),LANE,'candidate SHA256')
@@ -48,6 +69,7 @@ def validate_pair(m,d):
         if i==1:
             same(bb.pop('LaneStartReady'),a['LaneStart']+2,'new label address')
         same(a,bb,'all existing symbol addresses')
+        validate_listing(d/f'NTSC_bank{i}.lst',i)
         if i!=1:same(norm(d/f'NTSC_bank{i}.lst'),norm(m/f'NTSC_bank{i}.lst'),'unchanged bank listing')
     return [sha(x) for x in banks]
 
@@ -61,6 +83,7 @@ def expected_records(stage,up,td):
                 argv=[tool['path'],'--batch','--forward','--fuzz=0','-p0','-i',str(w/'stage/source.diff')];inputs={ASM(j):digest(m/ASM(j)) for j in range(4)};inputs['source.diff']=PATCH
                 outputs={ASM(j):digest(d/ASM(j)) for j in range(4)};log=f'{n}/patch.log';raw=b'patching file bank1.asm\n'
             else:
+                validate_listing(d/f'NTSC_bank{i}.lst',i,origin)
                 stem=origin/f'NTSC_bank{i}';argv=[tool['path'],str(origin/ASM(i)),'-f3','-DTV=0',f'-o{stem}.bin',f'-l{stem}.lst',f'-s{stem}.sym'];inputs={ASM(i):digest(d/ASM(i))};outputs={p:digest(d/p) for p in NATIVE(i)};log=f'{n}/NTSC_bank{i}.log';raw=b'\nComplete. (0)\n'
             same((stage/log).read_bytes(),raw,'complete process transcript '+log)
             records.append(dict(pair=n,operation=op,bank=i,argv=argv,cwd=str(origin),tool=tool,controlled_path=td['controlled_path'],returncode=0,inputs=inputs,outputs=outputs,log=log,stdout_sha256=sha(raw),stderr_sha256=sha(b''),log_sha256=sha(raw)))
