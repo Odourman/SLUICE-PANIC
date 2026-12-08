@@ -1,0 +1,62 @@
+name: I_MINT_LANE bounded Gopher diagnostic
+on:
+  push:
+    branches: [health/imint-lane-probe]
+    paths: ['.github/workflows/imint-lane-gopher.yml','health/imint-lane/gopher.go','health/imint-lane/gopher_compare.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gopher:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: IMINT_SEMANTIC_VALIDATED_48088971218_1
+          run-id: 48088971218
+          github-token: ${{ github.token }}
+          path: native
+      - uses: actions/download-artifact@v4
+        with:
+          name: IMINT_GOPHER_CONTROLLER
+          run-id: 47923963167
+          github-token: ${{ github.token }}
+          path: reference
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+      - name: Hash-bound source-built candidate, qualified Gopher comparison
+        run: |
+          set -euxo pipefail
+          mkdir evidence
+          base64 -d health/imint-lane/native_lane.b64 > evidence/I_MINT_LANE_NTSC.bin
+          echo '9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde  evidence/I_MINT_LANE_NTSC.bin' | sha256sum -c
+          echo 'c41086b4911f3ab9ad26437a8c810b027dc723ef9a0ef221ce770740c8bdab7f  native/a/mint/E1E_VISUAL_I_MINT_NTSC.bin' | sha256sum -c
+          (cd reference && sha256sum -c SHA256SUMS.txt)
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-dev libgl1-mesa-dev libasound2-dev
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher2600
+          test "$(git -C /tmp/gopher2600 rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          git -C /tmp/gopher2600 rev-parse HEAD > evidence/gopher_commit.txt
+          go version > evidence/go_version.txt
+          cp health/imint-lane/gopher.go /tmp/gopher2600/lane.go
+          git show fe9c786f1b5ec22682d035f5288e81c588d5c229:implementation/imint-gopher/instrument.py > /tmp/instrument.py
+          (cd /tmp/gopher2600 && python /tmp/instrument.py)
+          git -C /tmp/gopher2600 diff > evidence/instrumentation.patch
+          (cd /tmp/gopher2600 && go build -o /tmp/lane-gopher lane.go)
+          sha256sum /tmp/lane-gopher > evidence/executable.sha256
+          /tmp/lane-gopher "$PWD/native/a/mint/E1E_VISUAL_I_MINT_NTSC.bin" c41086b4911f3ab9ad26437a8c810b027dc723ef9a0ef221ce770740c8bdab7f "$PWD/evidence/mint.audio.raw" > evidence/mint.jsonl
+          /tmp/lane-gopher "$PWD/evidence/I_MINT_LANE_NTSC.bin" 9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde "$PWD/evidence/lane.audio.raw" > evidence/lane.jsonl
+          python health/imint-lane/gopher_compare.py
+          (cd evidence && sha256sum * > /tmp/lane-sha256sums && cp /tmp/lane-sha256sums SHA256SUMS.txt)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: IMINT_LANE_GOPHER_DIAGNOSTIC_NOT_RELEASE
+          path: evidence/
+          if-no-files-found: warn
