@@ -1,0 +1,14 @@
+Area	Disposition	Evidence
+Source/native	PASS	Exact tree+10 blobs;102 fresh comparisons+4 independent listings;3/41 delta
+Toolchain	PASS	Actual SMOKE_PASS
+CPU	PASS_BOUNDED	76->74 global,76->73 lane
+TIA	PASS_WITH_LIMITATIONS	304043 new paired writes;10881 shifts;1612 identical resumes incl119 wraps
+Stella	PASS_BOUNDED	4800 fixed natural per core;368 forced;120 PNG pairs
+Timing mutant	PASS	120 images;360 segments above76
+Gopher archived	PASS_BOUNDED	6000 rows;52499 raw TIA
+Gopher default	PASS_BOUNDED	600 rows;227768 TIA;10233 shifts
+Gopher late profile	PASS_BOUNDED	600 repeated cases;591 baseline video changes;A/B exact
+Raster	CLOSED_BOUNDED	4 fresh historical and archived4+240;262;OS2041
+LANE-BUILD-001	FAIL	Two actual listing contradiction accepts
+Physical/human/PAL	NOT_RUN	Separate
+Product	PENDING_MAIN	No adoption

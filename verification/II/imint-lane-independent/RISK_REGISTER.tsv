@@ -1,0 +1,10 @@
+ID	Severity	Disposition	Action
+LANE-BUILD-001	MEDIUM	OPEN_BLOCK_CANDIDATE_ADOPTION	Narrow bank1 listing semantic binding
+LANE-CPU	INFO	BOUNDED	Valid state/table assumptions;no overscan credit
+LANE-TIA	MEDIUM	OPEN_PHYSICAL	Physical RDY/latch/chip/TV variation
+LANE-WSYNC	INFO	BOUNDED	Actual absolute resume parity incl119 wraps
+LANE-MEMORY	INFO	BOUNDED	SP F7;intentional boot clears
+SP-VER-011	INFO	CLOSED_BOUNDED	Historical/mixed pass
+IMINT-BUILD-001/002/003	INFO	CLOSED_VERIFIED_BOUNDED	v3 unchanged
+LANE-HUMAN-PAL	INFO	NOT_RUN	Separate
+LANE-RELEASE	INFO	NOT_AUTHORIZED	MAIN decides
