@@ -1,0 +1,24 @@
+--- bank1.asm
++++ bank1.asm
+@@ -507,6 +507,7 @@
+     sta lane
+ LaneStart:
+     ldx lane
++LaneStartReady:
+     lda #$21
+     sta CTRLPF
+     lda #$30
+@@ -737,10 +738,10 @@
+     sta WSYNC
+     sta WSYNC
+     inc lane
+-    lda lane
+-    cmp #4
++    ldx lane
++    cpx #4
+     beq Footer
+-    jmp LaneStart
++    jmp LaneStartReady
+ Footer:
+     lda #0
+     sta PF0
