@@ -1,0 +1,81 @@
+name: I_MINT bounded tool evidence closure
+on:
+  push:
+    branches: [implementation/imint-tool-closure, implementation/imint-tool-closure-reject]
+    paths: ['tools/build_imint.py','tools/test_imint_tools.py','.github/workflows/imint-tool-closure.yml','implementation/imint-tool-closure/reject-probe.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pinned source and exact shared-kit DASM
+        run: |
+          set -euo pipefail
+          BASE=fa385d6e0305617c3cde27898a1934daf0b956a3
+          OLD=182cb0cb045d8cf67ebc2c4c122e1d426e24e9f8
+          git merge-base --is-ancestor "$OLD" HEAD
+          test "$(git rev-parse "$BASE^{tree}")" = 5b3da97dffdba6ed0f574ac967e8c88b17ca27fe
+          git diff --exit-code "$OLD" HEAD -- src tools/build_rc5_e1e.py tools/build_rc5_e1d.py tools/build_rc5_a1.py tools/build_rc2.py tools/imint_generator.py graphics .github/workflows/imint-native.yml
+          mkdir "$RUNNER_TEMP/imint"
+          git archive --format=zip "$BASE" > "$RUNNER_TEMP/imint/source.zip"
+          curl -fsSL --retry 3 'https://archive.ubuntu.com/ubuntu/pool/universe/d/dasm/dasm_2.20.15~20201109+really2.20.14.1-2_amd64.deb' -o "$RUNNER_TEMP/imint/dasm.deb"
+          dpkg-deb -x "$RUNNER_TEMP/imint/dasm.deb" "$RUNNER_TEMP/imint/tool"
+          echo "cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291  $RUNNER_TEMP/imint/tool/usr/bin/dasm" | sha256sum -c
+      - name: Two fresh native pairs with actual process records
+        run: |
+          set -euo pipefail
+          unset PYTHONOPTIMIZE PYTHONPATH
+          /usr/bin/python3 -I tools/build_imint.py build "$RUNNER_TEMP/imint/source.zip" "$RUNNER_TEMP/imint/tool/usr/bin/dasm" "$RUNNER_TEMP/imint/validated"
+      - name: CLI negative controls
+        if: github.ref_name == 'implementation/imint-tool-closure'
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I tools/test_imint_semantic.py "$RUNNER_TEMP/imint/validated" "$RUNNER_TEMP/imint/tool/usr/bin/dasm" "$RUNNER_TEMP/imint/negative.json" | tee "$RUNNER_TEMP/imint/negative.log"
+          /usr/bin/python3 -I tools/test_imint_tools.py "$RUNNER_TEMP/imint/validated" "$RUNNER_TEMP/imint/tool-negative.json" | tee "$RUNNER_TEMP/imint/tool-negative.log"
+      - name: Inject contradictory evidence only on diagnostic branch
+        if: github.ref_name == 'implementation/imint-tool-closure-reject'
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I - "$RUNNER_TEMP/imint/validated" <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,'tools')
+          from test_imint_tools import change_tool
+          d=Path(sys.argv[1]);change_tool(d,updates={'path':'/bin/false','resolved_path':'/bin/false'},raw=Path('/bin/false').read_bytes())
+          print('INJECTED remanifested contradictory patch tool evidence')
+          PY
+      - name: Final semantic validation
+        id: gate
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I tools/build_imint.py verify "$RUNNER_TEMP/imint/validated" 2>&1 | tee "$RUNNER_TEMP/imint/final.log"
+          test "$GITHUB_REF_NAME" = implementation/imint-tool-closure
+          test -s "$RUNNER_TEMP/imint/negative.json"
+          grep -Fx 'SEMANTIC_NEGATIVE_PASS 54' "$RUNNER_TEMP/imint/negative.log"
+          grep -Fx 'TOOL_NEGATIVE_PASS 48' "$RUNNER_TEMP/imint/tool-negative.log"
+          echo 'validated=yes' >> "$GITHUB_OUTPUT"
+      - name: Publish only validated native output
+        if: success() && steps.gate.outputs.validated == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: IMINT_SEMANTIC_VALIDATED_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/imint/validated/
+          if-no-files-found: error
+      - name: Diagnostic text only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: IMINT_SEMANTIC_DIAGNOSTIC_${{ github.run_id }}_${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/imint/negative.json
+            ${{ runner.temp }}/imint/negative.log
+            ${{ runner.temp }}/imint/tool-negative.json
+            ${{ runner.temp }}/imint/tool-negative.log
+            ${{ runner.temp }}/imint/final.log
+          if-no-files-found: warn
