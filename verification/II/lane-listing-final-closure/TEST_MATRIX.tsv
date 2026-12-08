@@ -1,0 +1,6 @@
+Criterion	Disposition	Evidence
+1 Authority/identity	PASS	Three archives; six trees;23 additions;20 historical listings
+2 Listing semantics	PASS	4 full pins;88 process records;64 direct header binds
+3 CLI/publication	PASS	7 independent outcomes;32 reruns;2 actual test-only publication rejections
+4 Native identity	PASS	SMOKE_PASS;6 new ROMs;306 new file comparisons;236 historical
+5 Scope	PASS	Trusted local profile;exact ROM;prior runtime retained

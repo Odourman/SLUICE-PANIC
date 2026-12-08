@@ -1,0 +1,9 @@
+ID	Disposition	Boundary
+LANE-BUILD-001	CLOSED_VERIFIED_BOUNDED	Full listing pins and raw path gates;prior FAIL retained
+LISTING-FORMAT	BOUNDED	Future approved tool/source/format change needs separate qualification
+TRUSTED-HOST	ACCEPTED_BOUNDED	No OS/kernel/loader/library attestation
+LEGACY	HISTORICAL_ONLY	Old validator remains historical
+IMINT-BUILD-001/002/003	CLOSED_VERIFIED_BOUNDED	Adopted v3 unchanged
+SP-VER-011	CLOSED_BOUNDED	Prior evidence retained
+PHYSICAL/HUMAN/PAL	NOT_RUN	Separate acceptance
+ADOPTION	PENDING_MAIN	I_MINT remains accepted baseline
