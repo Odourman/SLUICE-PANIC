@@ -1,0 +1,817 @@
+{
+  "profiles": [
+    {
+      "variant": 0,
+      "delay_frames": 12,
+      "action_interval": 8,
+      "miss_probability": 0.05,
+      "seed": 49200,
+      "callbacks": 2400,
+      "counts": {
+        "active": 2360,
+        "presses": 58,
+        "starts": 1,
+        "decisions_audited": 293,
+        "keeper_correct": 293,
+        "gate_comparisons": 930,
+        "gate_correct": 928,
+        "missed": 6,
+        "bonus": 1
+      },
+      "max_level": 6,
+      "max_score": 5250,
+      "confusion": {
+        "empty->empty": 229,
+        "bomb->bomb": 282,
+        "fish->fish": 284,
+        "empty->unknown": 5,
+        "bonus->bonus": 12
+      },
+      "actual_observation_age_frames": 13
+    },
+    {
+      "variant": 0,
+      "delay_frames": 18,
+      "action_interval": 12,
+      "miss_probability": 0.05,
+      "seed": 49200,
+      "callbacks": 2400,
+      "counts": {
+        "active": 2360,
+        "presses": 56,
+        "starts": 1,
+        "decisions_audited": 195,
+        "keeper_correct": 195,
+        "gate_comparisons": 618,
+        "gate_correct": 617,
+        "missed": 6,
+        "bonus": 1
+      },
+      "max_level": 6,
+      "max_score": 5250,
+      "confusion": {
+        "empty->empty": 156,
+        "bomb->bomb": 185,
+        "fish->fish": 190,
+        "empty->unknown": 2,
+        "bonus->bonus": 8
+      },
+      "actual_observation_age_frames": 19
+    },
+    {
+      "variant": 0,
+      "delay_frames": 24,
+      "action_interval": 16,
+      "miss_probability": 0.05,
+      "seed": 49200,
+      "callbacks": 2400,
+      "counts": {
+        "active": 2360,
+        "presses": 57,
+        "starts": 1,
+        "decisions_audited": 145,
+        "keeper_correct": 145,
+        "gate_comparisons": 460,
+        "gate_correct": 459,
+        "missed": 6
+      },
+      "max_level": 6,
+      "max_score": 5000,
+      "confusion": {
+        "bomb->bomb": 143,
+        "empty->empty": 118,
+        "fish->fish": 142,
+        "empty->unknown": 1,
+        "bonus->bonus": 6
+      },
+      "actual_observation_age_frames": 25
+    },
+    {
+      "variant": 1,
+      "delay_frames": 12,
+      "action_interval": 8,
+      "miss_probability": 0.05,
+      "seed": 49201,
+      "callbacks": 2400,
+      "counts": {
+        "active": 2360,
+        "presses": 131,
+        "starts": 1,
+        "decisions_audited": 293,
+        "keeper_correct": 293,
+        "gate_comparisons": 1172,
+        "gate_correct": 1162,
+        "missed": 6,
+        "bonus": 2
+      },
+      "max_level": 19,
+      "max_score": 12975,
+      "confusion": {
+        "empty->empty": 357,
+        "bomb->bomb": 280,
+        "fish->fish": 350,
+        "empty->unknown": 9,
+        "bonus->bonus": 27,
+        "empty->bonus": 1
+      },
+      "actual_observation_age_frames": 13
+    },
+    {
+      "variant": 1,
+      "delay_frames": 18,
+      "action_interval": 12,
+      "miss_probability": 0.05,
+      "seed": 49201,
+      "callbacks": 2400,
+      "counts": {
+        "active": 2239,
+        "presses": 98,
+        "starts": 2,
+        "decisions_audited": 185,
+        "keeper_correct": 185,
+        "gate_comparisons": 740,
+        "gate_correct": 738,
+        "missed": 6,
+        "losses": 5,
+        "gameover": 1
+      },
+      "max_level": 12,
+      "max_score": 4825,
+      "confusion": {
+        "empty->empty": 280,
+        "bomb->bomb": 175,
+        "fish->fish": 170,
+        "bonus->bonus": 19,
+        "empty->unknown": 2
+      },
+      "actual_observation_age_frames": 19
+    },
+    {
+      "variant": 1,
+      "delay_frames": 24,
+      "action_interval": 16,
+      "miss_probability": 0.05,
+      "seed": 49201,
+      "callbacks": 2400,
+      "counts": {
+        "active": 2006,
+        "presses": 65,
+        "starts": 3,
+        "decisions_audited": 125,
+        "keeper_correct": 125,
+        "gate_comparisons": 500,
+        "gate_correct": 498,
+        "losses": 9,
+        "missed": 4,
+        "bonus": 1,
+        "gameover": 3
+      },
+      "max_level": 11,
+      "max_score": 3200,
+      "confusion": {
+        "bomb->bomb": 109,
+        "empty->empty": 223,
+        "fish->fish": 108,
+        "empty->unknown": 4,
+        "empty->fish": 1,
+        "empty->bomb": 2,
+        "bonus->bonus": 5
+      },
+      "actual_observation_age_frames": 25
+    }
+  ],
+  "counts": {
+    "active": 13685,
+    "presses": 465,
+    "starts": 9,
+    "decisions_audited": 1236,
+    "keeper_correct": 1236,
+    "gate_comparisons": 4420,
+    "gate_correct": 4402,
+    "missed": 34,
+    "bonus": 5,
+    "losses": 14,
+    "gameover": 4
+  },
+  "confusion": {
+    "empty->empty": 1363,
+    "bomb->bomb": 1174,
+    "fish->fish": 1244,
+    "empty->unknown": 23,
+    "bonus->bonus": 77,
+    "empty->bonus": 1,
+    "empty->fish": 1,
+    "empty->bomb": 2
+  },
+  "total_callbacks": 14400,
+  "scope": "new six synthetic native-image-only sessions; actual observation age configured delay+1; action interval exact; deterministic same seed per variant; no human inference",
+  "directed": {
+    "rules": [
+      {
+        "case": "fish_open",
+        "expected": [
+          100,
+          2,
+          7,
+          7
+        ],
+        "actual": [
+          100,
+          2,
+          7,
+          7
+        ],
+        "pass_": true
+      },
+      {
+        "case": "bomb_closed",
+        "expected": [
+          25,
+          2,
+          7,
+          7
+        ],
+        "actual": [
+          25,
+          2,
+          7,
+          7
+        ],
+        "pass_": true
+      },
+      {
+        "case": "bonus_open",
+        "expected": [
+          250,
+          2,
+          8,
+          7
+        ],
+        "actual": [
+          250,
+          2,
+          8,
+          7
+        ],
+        "pass_": true
+      },
+      {
+        "case": "bonus_closed",
+        "expected": [
+          0,
+          2,
+          8,
+          7
+        ],
+        "actual": [
+          0,
+          2,
+          8,
+          7
+        ],
+        "pass_": true
+      },
+      {
+        "case": "fish_closed",
+        "expected": [
+          0,
+          1,
+          7,
+          7
+        ],
+        "actual": [
+          0,
+          1,
+          7,
+          7
+        ],
+        "pass_": true
+      },
+      {
+        "case": "bomb_open",
+        "expected": [
+          0,
+          1,
+          7,
+          7
+        ],
+        "actual": [
+          0,
+          1,
+          7,
+          7
+        ],
+        "pass_": true
+      },
+      {
+        "case": "clean_round_extra_life",
+        "expected": [
+          600,
+          3,
+          8,
+          5
+        ],
+        "actual": [
+          600,
+          3,
+          8,
+          5
+        ],
+        "pass_": true
+      }
+    ],
+    "red": [
+      {
+        "level": 4,
+        "pixels": 56,
+        "water": [
+          73.0,
+          81.0,
+          209.0
+        ],
+        "red": [
+          210,
+          81,
+          80
+        ],
+        "mean_luma_difference": 19.812399999999997,
+        "rgb_distance": 188.1754500459611
+      },
+      {
+        "level": 8,
+        "pixels": 56,
+        "water": [
+          36.0,
+          76.0,
+          167.0
+        ],
+        "red": [
+          210,
+          81,
+          80
+        ],
+        "mean_luma_difference": 34.28699999999999,
+        "rgb_distance": 194.6021582614129
+      },
+      {
+        "level": 12,
+        "pixels": 56,
+        "water": [
+          36.0,
+          98.0,
+          141.0
+        ],
+        "red": [
+          210,
+          81,
+          80
+        ],
+        "mean_luma_difference": 20.429799999999986,
+        "rgb_distance": 185.16479146965278
+      },
+      {
+        "level": 16,
+        "pixels": 56,
+        "water": [
+          55.0,
+          61.0,
+          193.0
+        ],
+        "red": [
+          210,
+          81,
+          80
+        ],
+        "mean_luma_difference": 39.098399999999984,
+        "rgb_distance": 192.85746031719904
+      }
+    ]
+  },
+  "fairness": [
+    {
+      "profile": "1_18_12",
+      "loss": 996,
+      "frame": 992,
+      "attempts": [
+        {
+          "rewind": 1,
+          "events": {
+            "1": [
+              [
+                3,
+                false
+              ]
+            ]
+          },
+          "feasible": false
+        },
+        {
+          "rewind": 4,
+          "events": {
+            "4": [
+              [
+                3,
+                false
+              ]
+            ]
+          },
+          "feasible": true
+        }
+      ],
+      "prefix_match": 993,
+      "prefix_expected": 993,
+      "initial": 3,
+      "original_min": 2,
+      "alternative_min": 3,
+      "plan": [
+        32,
+        0,
+        32,
+        1
+      ],
+      "events": {
+        "4": [
+          [
+            3,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "1_18_12",
+      "loss": 1062,
+      "frame": 1061,
+      "attempts": [
+        {
+          "rewind": 1,
+          "events": {
+            "1": [
+              [
+                0,
+                true
+              ]
+            ]
+          },
+          "feasible": true
+        }
+      ],
+      "prefix_match": 1062,
+      "prefix_expected": 1062,
+      "initial": 2,
+      "original_min": 1,
+      "alternative_min": 2,
+      "plan": [
+        1
+      ],
+      "events": {
+        "1": [
+          [
+            0,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "1_24_16",
+      "loss": 407,
+      "frame": 406,
+      "attempts": [
+        {
+          "rewind": 1,
+          "events": {
+            "1": [
+              [
+                2,
+                false
+              ]
+            ],
+            "23": [
+              [
+                0,
+                true
+              ]
+            ]
+          },
+          "feasible": true
+        }
+      ],
+      "prefix_match": 407,
+      "prefix_expected": 407,
+      "initial": 3,
+      "original_min": 2,
+      "alternative_min": 3,
+      "plan": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": {
+        "1": [
+          [
+            2,
+            false
+          ]
+        ],
+        "23": [
+          [
+            0,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "profile": "1_24_16",
+      "loss": 606,
+      "frame": 602,
+      "attempts": [
+        {
+          "rewind": 1,
+          "events": {
+            "1": [
+              [
+                2,
+                true
+              ]
+            ],
+            "18": [
+              [
+                1,
+                false
+              ]
+            ]
+          },
+          "feasible": false
+        },
+        {
+          "rewind": 4,
+          "events": {
+            "4": [
+              [
+                2,
+                true
+              ]
+            ],
+            "21": [
+              [
+                1,
+                false
+              ]
+            ]
+          },
+          "feasible": true
+        }
+      ],
+      "prefix_match": 603,
+      "prefix_expected": 603,
+      "initial": 2,
+      "original_min": 1,
+      "alternative_min": 2,
+      "plan": [
+        16,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": {
+        "4": [
+          [
+            2,
+            true
+          ]
+        ],
+        "21": [
+          [
+            1,
+            false
+          ]
+        ]
+      }
+    }
+  ],
+  "video": {
+    "info": {
+      "name": "Stella",
+      "version": "6.7.1",
+      "core_sha256": "33010108ad251e51ccea94089bfa5d94753acc6453f92db8b5e9c8126cf15fdd",
+      "need_fullpath": false,
+      "fps": 60.0,
+      "sample_rate": 31440.0,
+      "geometry": [
+        320,
+        228
+      ],
+      "pixel_format": 1,
+      "rom_sha256": "9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde",
+      "reported_ram_bytes": 128
+    },
+    "checks": [
+      [
+        "Classic starts 3 lives, level1",
+        true
+      ],
+      [
+        "held FIRE toggles once",
+        true
+      ],
+      [
+        "FIRE uses old lane before DOWN",
+        true
+      ],
+      [
+        "UP moves keeper",
+        true
+      ],
+      [
+        "Classic natural game over",
+        true
+      ],
+      [
+        "FIRE held across collapse does not restart",
+        true
+      ],
+      [
+        "terminal timer begins at 96",
+        true
+      ],
+      [
+        "SELECT after Game Over switches mode",
+        true
+      ],
+      [
+        "Expert starts 3 lives level7 four lanes",
+        true
+      ],
+      [
+        "Expert Game Over",
+        true
+      ],
+      [
+        "fresh FIRE restarts, retained BEST",
+        true
+      ],
+      [
+        "RESET priority over SELECT/FIRE, BEST retained",
+        true
+      ]
+    ],
+    "counts": {
+      "callbacks": 5890,
+      "mode0": 150,
+      "mode1": 5401,
+      "active_0": 2506,
+      "starts": 3,
+      "fish_success": 69,
+      "bomb_closed": 71,
+      "losses": 7,
+      "bomb_open": 5,
+      "fish_closed": 2,
+      "mode2": 339,
+      "gameover": 2,
+      "complete_collapse": 2,
+      "active_1": 2895,
+      "bonus_spawn": 4,
+      "bonus_success": 3
+    },
+    "colors": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "maxlevels": [
+      5,
+      20
+    ],
+    "first": {
+      "title": 89,
+      "start_0": 90,
+      "classic_segment": 116,
+      "bomb_closed": 392,
+      "classic_fail_segment": 2166,
+      "life_loss": 2276,
+      "bomb_open": 2276,
+      "fish_closed": 2391,
+      "collapse": 2596,
+      "game_over": 2692,
+      "expert_title": 2807,
+      "start_1": 2808,
+      "expert_segment": 2809,
+      "bonus": 2911,
+      "bonus_success": 2973,
+      "expert_fail_segment": 5209
+    },
+    "pcm": {
+      "rate": 31440,
+      "channels": 2,
+      "values": 6171672,
+      "peak": 20851,
+      "clipping": 0,
+      "nonzero": 1235796
+    },
+    "video_sha256": "0e461cc8e490928007dddf5440cf97cb72f4aedb68a5fd2e48b341f22615f4aa",
+    "native_rgb_sha256": "b0b50b40d2c7c2814c9dabd24d77efe98a1a1cb4529bca68c3abd6fcd5e3a666",
+    "scope": "Actual ROM/controller-only, RAM-informed operator, deliberate wrong-bomb/death sequence. Original TIA PCM; MP4 AAC resampled 32kHz. No forced RAM in video."
+  },
+  "stella_qualification": {
+    "observer": {
+      "info": {
+        "name": "Stella",
+        "version": "6.7.1",
+        "core_sha256": "33010108ad251e51ccea94089bfa5d94753acc6453f92db8b5e9c8126cf15fdd",
+        "need_fullpath": false,
+        "fps": 60.0,
+        "sample_rate": 31440.0,
+        "geometry": [
+          320,
+          228
+        ],
+        "pixel_format": 1,
+        "rom_sha256": "9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde",
+        "reported_ram_bytes": 128
+      },
+      "callbacks": 360,
+      "intervals": [
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912,
+        19912
+      ],
+      "pcm": "7537a3137c70ff73f8632bc793bf44fb7b889888367adb02e4754f4e3bc72cf2"
+    },
+    "standard": {
+      "info": {
+        "name": "Stella",
+        "version": "6.7.1",
+        "core_sha256": "83feb84f804d854daffa5621e52ef5252214a3663bfc76af5214d2d8617e6dea",
+        "need_fullpath": false,
+        "fps": 60.0,
+        "sample_rate": 31440.0,
+        "geometry": [
+          320,
+          228
+        ],
+        "pixel_format": 1,
+        "rom_sha256": "9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde",
+        "reported_ram_bytes": 128
+      },
+      "callbacks": 360,
+      "intervals": [],
+      "pcm": "7537a3137c70ff73f8632bc793bf44fb7b889888367adb02e4754f4e3bc72cf2"
+    },
+    "exact_rows": true,
+    "exact_pcm": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "rom_sha256": "9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde",
+  "size": 16384,
+  "prior_E1E_sha256": "8435d13aa2ceef24733deab9974bba06ae34a84e977f93c8858f9b41e1a63d2b",
+  "fallback_IMINT_sha256": "c41086b4911f3ab9ad26437a8c810b027dc723ef9a0ef221ce770740c8bdab7f",
+  "verified_archive_candidate_equal": true,
+  "banks": [
+    "01f3f118b751313bbd79dc1bfcb9de0d5020f1337b6b8a8b1d4b5ca21de4e924",
+    "1fa126407ec71491c6dc41c1636351aa97101f0817da79f0d28abe139b869a53",
+    "14896dbdb3e8046c1ec981afff3e373d7ea2b96a495db35655ee055a34bcdba1",
+    "6af5badcc9beb5286a3a279c72dc62a830879cdb93ac77c112cc9b9464d88fd7"
+  ],
+  "diff_e1e": [
+    0,
+    37,
+    4,
+    0
+  ],
+  "diff_mint": [
+    {
+      "offset": 5169,
+      "old": 165,
+      "new": 166
+    },
+    {
+      "offset": 5171,
+      "old": 201,
+      "new": 224
+    },
+    {
+      "offset": 5176,
+      "old": 154,
+      "new": 156
+    }
+  ],
+  "pre_post_unchanged": true,
+  "source_commit": "7e5ed500cdc02707ce32974432b17a9e5efe2867"
+}

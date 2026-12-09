@@ -1,0 +1,464 @@
+[
+  {
+    "archive": "FISH_SLUICE_RC5_E1E_PACHINKO_FINAL.zip",
+    "sha256": "2340140689a6e08eb7665177e24a9beec1ede95670966d632e06215c03e06d06",
+    "manifest_valid": 933,
+    "manifest_total": 933,
+    "bad": [],
+    "crc": null
+  },
+  {
+    "archive": "FISH_SLUICE_RC5_E1E_FINAL_COVERAGE_CLOSURE.zip",
+    "sha256": "de74b72b42cd72efaeb46b8e757cff7341b91f623cf86f23a9a32811e585f9b6",
+    "manifest_valid": 440,
+    "manifest_total": 440,
+    "bad": [],
+    "crc": null
+  },
+  {
+    "archive": "FISH_SLUICE_IMINT_LANE_INDEPENDENT_VERIFICATION.zip",
+    "sha256": "26c1e3086b7f2c9bed08560151fd75eff42a8a7a3cb0b275c450e73f8644cee9",
+    "manifest_valid": 879,
+    "manifest_total": 879,
+    "bad": [],
+    "crc": null,
+    "nested_gopher": [
+      {
+        "name": "reference/LANE_GOPHER_LIVE.zip",
+        "sha256": "2f848561e70eb0e521cbd7f750399d0c8b4b35ec564565c68f2b8d98859f023d",
+        "manifest_valid": 12,
+        "total": 12,
+        "crc": null,
+        "audio_equal": true,
+        "summary": {
+          "result": "GOPHER_CONTROLLER_PASS_BOUNDED",
+          "rows": 6000,
+          "baseline_qualification": 6000,
+          "full_262_intervals": 5999,
+          "boot_partial": 39,
+          "timed_audio_hotspots_RAM_video_matches": 6000,
+          "audio_bytes": 6287112,
+          "raw_audio_sha256": "e9936825cc4b0fa9d5212c9d91e170deba1e3a1d96c98d7a4c78812befa0034e",
+          "fields_differing_callbacks": {
+            "audio_register_schedule": 2352,
+            "bus_count": 4839,
+            "bus_hash": 4839,
+            "instruction_count": 4839,
+            "instruction_hash": 4839,
+            "schedule_hash": 4839,
+            "timed_tia": 4839
+          },
+          "selected_tia_events": 52499,
+          "selected_tia_shifts": [
+            [
+              "0xf2a0",
+              "0xa",
+              -9,
+              222
+            ],
+            [
+              "0xf2a4",
+              "0xd",
+              -9,
+              222
+            ],
+            [
+              "0xf2a8",
+              "0x9",
+              -9,
+              222
+            ],
+            [
+              "0xf2b6",
+              "0x8",
+              -9,
+              222
+            ],
+            [
+              "0xf2ba",
+              "0x1b",
+              -9,
+              222
+            ],
+            [
+              "0xf2bc",
+              "0x1c",
+              -9,
+              222
+            ],
+            [
+              "0xf2be",
+              "0x1f",
+              -9,
+              222
+            ],
+            [
+              "0xf2c5",
+              "0x5",
+              -9,
+              222
+            ],
+            [
+              "0xf2c7",
+              "0x2",
+              -9,
+              222
+            ]
+          ],
+          "stack_min": 247,
+          "bus_accesses": [
+            39932193,
+            39888642
+          ]
+        }
+      },
+      {
+        "name": "reference/LANE_GOPHER_INDEPENDENT_BOUNDARY.zip",
+        "sha256": "07d7817bc827fc179fedfad2cf59f18fccf02752849bad8fa5bcb23ce1a4e0cc",
+        "manifest_valid": 12,
+        "total": 12,
+        "crc": null,
+        "audio_equal": true,
+        "summary": {
+          "result": "TARGETED_BOUNDARY_PASS",
+          "qualified_prefix_rows": 240,
+          "new_forced_callbacks": 360,
+          "new_forced_fixtures": 120,
+          "rows": 600,
+          "raster": {
+            "39": 1,
+            "262": 599
+          },
+          "audio_bytes": 627912,
+          "audio_sha256": "58b656a368f4aeaa59334aa5e043659d642441e52d152c56bdea6708f6c371c3",
+          "selected_tia": 227768,
+          "shifts": 10233,
+          "forced_shifts": 9720,
+          "wraps": 0,
+          "register_counts": {
+            "10": 1137,
+            "13": 1137,
+            "9": 1137,
+            "8": 1137,
+            "27": 1137,
+            "28": 1137,
+            "31": 1137,
+            "5": 1137,
+            "2": 1137
+          },
+          "clock_pairs": [
+            [
+              2,
+              136,
+              127,
+              57
+            ],
+            [
+              2,
+              151,
+              142,
+              738
+            ],
+            [
+              2,
+              157,
+              148,
+              342
+            ],
+            [
+              5,
+              127,
+              118,
+              57
+            ],
+            [
+              5,
+              142,
+              133,
+              738
+            ],
+            [
+              5,
+              148,
+              139,
+              342
+            ],
+            [
+              8,
+              61,
+              52,
+              57
+            ],
+            [
+              8,
+              76,
+              67,
+              738
+            ],
+            [
+              8,
+              82,
+              73,
+              342
+            ],
+            [
+              9,
+              28,
+              19,
+              1137
+            ],
+            [
+              10,
+              -2,
+              -11,
+              1137
+            ],
+            [
+              13,
+              13,
+              4,
+              1137
+            ],
+            [
+              27,
+              76,
+              67,
+              57
+            ],
+            [
+              27,
+              91,
+              82,
+              738
+            ],
+            [
+              27,
+              97,
+              88,
+              342
+            ],
+            [
+              28,
+              85,
+              76,
+              57
+            ],
+            [
+              28,
+              100,
+              91,
+              738
+            ],
+            [
+              28,
+              106,
+              97,
+              342
+            ],
+            [
+              31,
+              94,
+              85,
+              57
+            ],
+            [
+              31,
+              109,
+              100,
+              738
+            ],
+            [
+              31,
+              115,
+              106,
+              342
+            ]
+          ],
+          "changed_fields": {
+            "audio_register_schedule": 156,
+            "bus_count": 591,
+            "bus_hash": 591,
+            "instruction_count": 591,
+            "instruction_hash": 591,
+            "schedule_hash": 591,
+            "timed_tia": 591
+          }
+        }
+      },
+      {
+        "name": "reference/LANE_GOPHER_LATE_REVISION.zip",
+        "sha256": "14e994427cefd4589dcf76eb4ad028fb18c6fefde594549ca9aef6f838eddc4c",
+        "manifest_valid": 14,
+        "total": 14,
+        "crc": null,
+        "audio_equal": true,
+        "summary": {
+          "result": "TARGETED_BOUNDARY_PASS",
+          "prefix_RAM_raster_reference_rows": 240,
+          "revision_profile": "LatePFx + LateColor + LateVDELGRP0 + LateVDELGRP1",
+          "new_forced_callbacks": 360,
+          "new_forced_fixtures": 120,
+          "rows": 600,
+          "raster": {
+            "39": 1,
+            "262": 599
+          },
+          "audio_bytes": 627912,
+          "audio_sha256": "58b656a368f4aeaa59334aa5e043659d642441e52d152c56bdea6708f6c371c3",
+          "selected_tia": 227768,
+          "shifts": 10233,
+          "forced_shifts": 9720,
+          "wraps": 0,
+          "register_counts": {
+            "10": 1137,
+            "13": 1137,
+            "9": 1137,
+            "8": 1137,
+            "27": 1137,
+            "28": 1137,
+            "31": 1137,
+            "5": 1137,
+            "2": 1137
+          },
+          "clock_pairs": [
+            [
+              2,
+              136,
+              127,
+              57
+            ],
+            [
+              2,
+              151,
+              142,
+              738
+            ],
+            [
+              2,
+              157,
+              148,
+              342
+            ],
+            [
+              5,
+              127,
+              118,
+              57
+            ],
+            [
+              5,
+              142,
+              133,
+              738
+            ],
+            [
+              5,
+              148,
+              139,
+              342
+            ],
+            [
+              8,
+              61,
+              52,
+              57
+            ],
+            [
+              8,
+              76,
+              67,
+              738
+            ],
+            [
+              8,
+              82,
+              73,
+              342
+            ],
+            [
+              9,
+              28,
+              19,
+              1137
+            ],
+            [
+              10,
+              -2,
+              -11,
+              1137
+            ],
+            [
+              13,
+              13,
+              4,
+              1137
+            ],
+            [
+              27,
+              76,
+              67,
+              57
+            ],
+            [
+              27,
+              91,
+              82,
+              738
+            ],
+            [
+              27,
+              97,
+              88,
+              342
+            ],
+            [
+              28,
+              85,
+              76,
+              57
+            ],
+            [
+              28,
+              100,
+              91,
+              738
+            ],
+            [
+              28,
+              106,
+              97,
+              342
+            ],
+            [
+              31,
+              94,
+              85,
+              57
+            ],
+            [
+              31,
+              109,
+              100,
+              738
+            ],
+            [
+              31,
+              115,
+              106,
+              342
+            ]
+          ],
+          "changed_fields": {
+            "audio_register_schedule": 156,
+            "bus_count": 591,
+            "bus_hash": 591,
+            "instruction_count": 591,
+            "instruction_hash": 591,
+            "schedule_hash": 591,
+            "timed_tia": 591
+          }
+        }
+      }
+    ]
+  }
+]

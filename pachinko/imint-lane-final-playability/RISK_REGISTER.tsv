@@ -1,0 +1,10 @@
+ID	Severity	Disposition	Evidence / next action
+PACH-LANE-001	OBSERVATION	OPEN_HUMAN	Red fish hit low luminance difference19.8–39.1/255, visible native; actual user preference/CRT not tested. No speculative fix.
+PACH-LANE-002	OBSERVATION	OPEN_HUMAN	Expert synthetic slower profiles lose lives; four model alternatives avoid exact losses but may be too late for humans. Keep approved balance.
+PACH-LANE-003	TOOLING	LIMITATION	27 empty object errors, gate18 mismatches, no full HUD OCR/overlap. Test observer not product bug.
+PACH-LANE-004	TOOLING	PARTIAL_NEW_GOPHER	Headless command split, FIRE unexpected event data, script partial. Ordinary deterministic regression passed; reuse actual exact-ROM independently qualified deep evidence. No ROM defect inferred.
+PACH-LANE-005	NOT_RUN	OPEN_PHYSICAL	Physical TV overscan, color, silicon and electrical UP/DOWN not tested; title simulated ≤8 px crop clean. User guide provided.
+PACH-LANE-006	TOOLING	RESOLVED	Two bootstrap attempts timed out; third official helper SMOKE_PASS. First observer filename missing .so corrected. Actual core initial read warning but execution and parity succeed.
+PACH-LANE-007	METHOD	DISCLOSED	Deque uses age configured delay+1, 13/19/25 actual; no rerun needed; reported labels are settings. No human equivalence.
+IMINT-BUILD-001/002/003;LANE-BUILD-001	HISTORICAL	CLOSED_VERIFIED_BOUNDED	MAIN adoption #7542637158, no reopening.
+SP-VER-011;PACH-RC2-001	HISTORICAL	CLOSED_BOUNDED_RETAIN	Prior exact-delta technical/regression evidence, no generic rerun.

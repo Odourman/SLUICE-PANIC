@@ -1,0 +1,16 @@
+Område	Status	Ny evidens	Tidigare återanvänd evidens / begränsning
+Identitet och scope	PASS	Actual exact 16384B SHA pre/post; 41/3 delta	MAIN adoption; four closed build issues; no native rebuild
+Shared toolchain	PASS	Official unmodified X11 helper actual SMOKE_PASS; 50/50	Two tool timeouts preserved; no kit edits
+Stella observer	PASS_BOUNDED	360 per core exact RAM91/pixels/WAV; 15 contiguous 262 intervals	Prior exact runtime qualified, no all-path claim
+Gopher ordinary	PASS_BOUNDED	360 frame candidate regression 1/0	Static no-input, not new gameplay replay
+Gopher controller / deep	PARTIAL_NEW_REUSE	Headless panel selected/reset and observed keeper; input errors preserved	Actual archived exact-ROM 6000 + 600 + 600 normal/late TIA model; no fresh deep instrumentation
+Human-like sessions	PASS_BOUNDED	6 ×2400 callbacks,13685 active,14 losses; 5% miss model	Synthetic only, actual observation age13/19/25, no human inference
+Visual object identification	PASS_BOUNDED	2495/2495 active central observations; keeper1236/1236, gate4402/4420	27 empty classification mismatches, effects/occlusion/HUD OCR not exhaustive
+Final palette/crop	PASS_WITH_OBSERVATIONS	96 actual forced center fixtures, red4, title crop0..8 zero removed	Old E1E and I_MINT graphics delta; red low luminance and true TV open
+Fairness	PASS_BOUNDED	4 actual loss witnesses and 4 exact-prefix alternate replays avoid losses	Short perfect-knowledge solver, not human or universal fairness
+Controller and lifecycle	PASS_BOUNDED	12/12 actual natural checks, 2 complete collapses, best retained	Physical simultaneous opposed NOT_RUN
+Scoring/bonus/extra life	PASS_BOUNDED	7/7 targeted forced rules; natural events in video	Bank0 unchanged, prior detailed campaign; forced not natural reachability
+Score/level caps/raster	REUSE_BOUNDED	Short qualification raster only	E1E cap/endurance and independent LANE runtime parity; no new general cap run
+Audio/animation	PASS_BOUNDED	Actual 5890 native video with PCM and collisions, zero PCM clipping	Prior priority, animation and LANE same-core audio parity; no human listening or exhaustive fresh matrix
+Human/physical/PAL	NOT_RUN	Practical Swedish acceptance protocol	No user/device access; separate MAIN decision
+Media and reproduction	PASS_BOUNDED	Actual video, native images, input and RAM logs, ffprobe and decode, exact ROM	H264/AAC presentation; raw PCM retained
