@@ -1,0 +1,387 @@
+{
+  "absolute_access_candidates": [
+    {
+      "bank": "0",
+      "addr": "FFC0",
+      "op": "bit",
+      "arg": "$FFF6",
+      "mode": "abs",
+      "base": "0xfff6",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "0",
+      "addr": "FFC6",
+      "op": "bit",
+      "arg": "$FFF8",
+      "mode": "abs",
+      "base": "0xfff8",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "0",
+      "addr": "FFCC",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "0",
+      "addr": "FFD0",
+      "op": "bit",
+      "arg": "$FFF6",
+      "mode": "abs",
+      "base": "0xfff6",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "0",
+      "addr": "FFD6",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "0",
+      "addr": "FFDA",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "0",
+      "addr": "FFE0",
+      "op": "bit",
+      "arg": "$FFF9",
+      "mode": "abs",
+      "base": "0xfff9",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "0",
+      "addr": "FFE6",
+      "op": "bit",
+      "arg": "$FFF8",
+      "mode": "abs",
+      "base": "0xfff8",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "1",
+      "addr": "FFC0",
+      "op": "bit",
+      "arg": "$FFF6",
+      "mode": "abs",
+      "base": "0xfff6",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "1",
+      "addr": "FFC6",
+      "op": "bit",
+      "arg": "$FFF8",
+      "mode": "abs",
+      "base": "0xfff8",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "1",
+      "addr": "FFCC",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "1",
+      "addr": "FFD0",
+      "op": "bit",
+      "arg": "$FFF6",
+      "mode": "abs",
+      "base": "0xfff6",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "1",
+      "addr": "FFD6",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "1",
+      "addr": "FFDA",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "1",
+      "addr": "FFE0",
+      "op": "bit",
+      "arg": "$FFF9",
+      "mode": "abs",
+      "base": "0xfff9",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "1",
+      "addr": "FFE6",
+      "op": "bit",
+      "arg": "$FFF8",
+      "mode": "abs",
+      "base": "0xfff8",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "2",
+      "addr": "FFC0",
+      "op": "bit",
+      "arg": "$FFF6",
+      "mode": "abs",
+      "base": "0xfff6",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "2",
+      "addr": "FFC6",
+      "op": "bit",
+      "arg": "$FFF8",
+      "mode": "abs",
+      "base": "0xfff8",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "2",
+      "addr": "FFCC",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "2",
+      "addr": "FFD0",
+      "op": "bit",
+      "arg": "$FFF6",
+      "mode": "abs",
+      "base": "0xfff6",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "2",
+      "addr": "FFD6",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "2",
+      "addr": "FFDA",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "2",
+      "addr": "FFE0",
+      "op": "bit",
+      "arg": "$FFF9",
+      "mode": "abs",
+      "base": "0xfff9",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "2",
+      "addr": "FFE6",
+      "op": "bit",
+      "arg": "$FFF8",
+      "mode": "abs",
+      "base": "0xfff8",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "3",
+      "addr": "FFC0",
+      "op": "bit",
+      "arg": "$FFF6",
+      "mode": "abs",
+      "base": "0xfff6",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "3",
+      "addr": "FFC6",
+      "op": "bit",
+      "arg": "$FFF8",
+      "mode": "abs",
+      "base": "0xfff8",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "3",
+      "addr": "FFCC",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "3",
+      "addr": "FFD0",
+      "op": "bit",
+      "arg": "$FFF6",
+      "mode": "abs",
+      "base": "0xfff6",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "3",
+      "addr": "FFD6",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "3",
+      "addr": "FFDA",
+      "op": "bit",
+      "arg": "$FFF7",
+      "mode": "abs",
+      "base": "0xfff7",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "3",
+      "addr": "FFE0",
+      "op": "bit",
+      "arg": "$FFF9",
+      "mode": "abs",
+      "base": "0xfff9",
+      "possible_indexes": [
+        0
+      ]
+    },
+    {
+      "bank": "3",
+      "addr": "FFE6",
+      "op": "bit",
+      "arg": "$FFF8",
+      "mode": "abs",
+      "base": "0xfff8",
+      "possible_indexes": [
+        0
+      ]
+    }
+  ],
+  "indirect_accesses": [
+    {
+      "bank": "1",
+      "line": "682",
+      "addr": "F3C4",
+      "op": "lda",
+      "arg": "(p0ptr),y"
+    },
+    {
+      "bank": "1",
+      "line": "684",
+      "addr": "F3C8",
+      "op": "lda",
+      "arg": "(p1ptr),y"
+    },
+    {
+      "bank": "1",
+      "line": "693",
+      "addr": "F3D7",
+      "op": "lda",
+      "arg": "(p1ptr),y"
+    },
+    {
+      "bank": "1",
+      "line": "697",
+      "addr": "F3E0",
+      "op": "lda",
+      "arg": "(p0ptr),y"
+    }
+  ],
+  "limits": "eventual address only; indirect targets, indexed dummy bus reads and opcode fetch still need independent review"
+}
