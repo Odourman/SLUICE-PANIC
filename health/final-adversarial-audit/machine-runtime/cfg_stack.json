@@ -1,0 +1,42 @@
+{
+  "states": 2667,
+  "instructions_reached_overapprox": {
+    "0": 686,
+    "1": 876,
+    "2": 216,
+    "3": 1
+  },
+  "max_jsr_depth_overapprox": 4,
+  "stack_bytes": 8,
+  "sp_if_initial_ff": "0xf7",
+  "deepest_state": {
+    "current_bank": 0,
+    "current_pc": "0xf076",
+    "return_addresses": [
+      "0xf457",
+      "0xffd6",
+      "0xf1a8",
+      "0xf075"
+    ]
+  },
+  "bank_switch_edges": {
+    "0->0": 1,
+    "1->0": 2,
+    "2->0": 1,
+    "3->0": 1,
+    "0->1": 2,
+    "1->2": 1,
+    "2->1": 1
+  },
+  "errors": 0,
+  "sample_errors": [],
+  "assumptions": [
+    "6507 no IRQ/NMI",
+    "legal entry only through F6Boot",
+    "all branches nondeterministic",
+    "no data-dependent writes corrupt control flow or return addresses",
+    "explicit BIT hotspots only; other hotspot access separately audited",
+    "no loops changing the stack except modeled JSR/RTS"
+  ],
+  "not_proven": "reachability, RAM indexes, bus dummy reads, cycle timing and physical F6 behavior"
+}
