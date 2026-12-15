@@ -1,0 +1,56 @@
+name	addresses	purpose	cold_reset	newgame	lifetime_and_guard
+mode	80	title/gameplay/game-over state	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+lives	81	remaining lives 0..3	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+active	82	active lanes 2..4	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+keeper	83	selected lane; requires < active	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+gates	84	one bit per lane	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+level	85	level 1..255; saturates	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+roundN	86	remaining mandatory outcomes 1..8	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+dirty	87	bit0 round mistake; bit7 bonus issued	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+score	88-8A	three-byte packed BCD	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+kind	8B-8E	four object lifecycle states 0..8	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+pos	8F-92	four object coordinates	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+delay	93-96	four spawn delays or active animation/fish color	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+rng	97	8-bit PRNG state; nonzero when initialized	clear then A7	not directly cleared by NewGame	session lifetime; preserved by NewGame, initial zero except rng A7
+phase	98	NTSC 0..5 logical-tick phase	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+fireHeld	99	fire edge latch	clear via reset loop	not directly cleared by NewGame	edge latch; input path determines post-reset value
+oldDir	9A	last joystick direction	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+moveDelay	9B	direction repeat countdown	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+resetHeld	9C	reset edge latch	clear via reset loop	not directly cleared by NewGame	edge latch; input path determines post-reset value
+pose	9D	keeper sprite state 0..2	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+poseTimer	9E	keeper pose frame countdown	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+flashLane	9F	last hit/flash lane	clear via reset loop	not directly cleared by NewGame	stale allowed only while guard/consumer conditions prevent use; all-path proof remains open
+flashTimer	A0	hit/game-over animation countdown	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+flashColor	A1	flash color	clear via reset loop	not directly cleared by NewGame	stale allowed only while guard/consumer conditions prevent use; all-path proof remains open
+bonusTimer	A2	round-bonus indication timer	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+snd0	A3	channel 0 sound countdown	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+snd1	A4	channel 1 sound countdown	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+priority	A5	channel 1 priority 0..9	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+addLo	A6	BCD low-byte pending score increment	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+addMid	A7	BCD middle-byte pending score increment	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+lane	A8	visible-kernel lane counter; digit+0 alias	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+p0ptr	A9-AA	sprite pointer; digit+1..2 alias	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+p1ptr	AB-AC	sprite pointer; digit+3..4 alias	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+gateMid	AD	visible gate/text control; digit+5 alias	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+laneWater	AE	visible-lane color scratch	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+h1	AF-B3	five HUD glyph row bytes	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+h2	B4-B8	five HUD glyph row bytes	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+h3	B9-BD	five HUD glyph row bytes	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+h4	BE-C2	five HUD glyph row bytes	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+lifeL	C3	left life graphic	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+lifeR	C4	right life graphic	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+speed	C5	base object movement speed	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+motionPhase	C6	common logical tick phase	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+stepSpeed	C7	temporary per-object speed	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+errorKind	C8	last collision object type	clear via reset loop	not directly cleared by NewGame	stale allowed only while guard/consumer conditions prevent use; all-path proof remains open
+spawnGap	C9	global logical ticks before next spawn	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+objectPtr	CA-CD	four prepared object sprite low bytes	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+themeWater	CE	level theme background color	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+hudValid	CF	HUD cache validity flag	clear via reset loop	assigned in NewGame/ClearObjects	persists across updates; see indexed access and transition guards
+hudMode	D0	last cached mode	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+hudLives	D1	last cached lives	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+hudScore	D2-D4	last cached three-byte BCD score	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+audioTmp	D5	channel1 frequency temporary	clear via reset loop	not directly cleared by NewGame	frame scratch; producer-before-consumer conditional
+variant	D6	Classic or Expert; persists soft reset	clear via reset loop	not directly cleared by NewGame	session lifetime; preserved by NewGame, initial zero except rng A7
+selectHeld	D7	SELECT edge latch; persists soft reset	clear via reset loop	not directly cleared by NewGame	edge latch; input path determines post-reset value
+sessionBest	D8-DA	three-byte BCD best; persists soft reset	clear via reset loop	not directly cleared by NewGame	session lifetime; preserved by NewGame, initial zero except rng A7
