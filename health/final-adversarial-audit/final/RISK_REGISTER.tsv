@@ -1,0 +1,7 @@
+id	status	risk	mitigation
+R1	OPEN	Human fairness, controls, sound and fun not tested	Human acceptance on exact ROM
+R2	OPEN	Physical TIA/CRT/flashcart timing not verified	Optional physical hardware check
+R3	OPEN	All-path RAM and bus dummy reads not fully proved	Use exact-ROM qualification and directed follow-up when concrete need
+R4	BOUNDED	Spawn separation proof depends on valid state and max outcome bound	Independent verify proof and actual natural witnesses before product decision
+R5	OPEN	Gopher headless joystick FIRE interface failed	Use previously qualified controller evidence or separate instrument qualification
+R6	BOUNDED	First Gopher boot interval 39 scanlines	Prior same result; physical visible effect unknown
