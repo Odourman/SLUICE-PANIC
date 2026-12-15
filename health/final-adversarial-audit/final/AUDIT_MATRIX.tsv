@@ -1,0 +1,44 @@
+section	area	status	evidence	limits
+1	Project authority	PASS	GitHub MAIN #7750227895 and original orders read	Authority can change
+2	Exact baseline	PASS	SHA256 of candidate 9a4815... and source identity	Physical cart not checked
+3	Shared toolchain	PASS_WITH_LIMITATIONS	Xorg/TCP official helper actual SMOKE_PASS, kit manifest	Host adapter, not Xvfb
+4	Workspace and protection	PASS_WITH_LIMITATIONS	Audit-only branch; no product edit; MAIN prior comparison	No immutable host attestation
+5	Prior campaigns review	PASS_WITH_LIMITATIONS	S15 full 879/879 manifest plus prior reports and coverage matrix	Not all historical campaigns re-audited
+6	Actual generated code	PASS_WITH_LIMITATIONS	Four generated banks and listings; 1834 instruction rows vs ROM	Not every source byte has independent semantic review
+7	6502/6507 audit	PASS_WITH_LIMITATIONS	ROM/listing 1834; 189 branches; conditional CFG; directed BCD	No proof all flags and inputs
+8	Dead code and data	PASS_WITH_LIMITATIONS	Bank3 legacy reserve, table preserves bus constraints	No removal; dummy reads not fully enumerated
+9	F6 bankswitch	PASS_WITH_LIMITATIONS	Common tails equal; CFG and 32 encoded hotspot candidates; sampled past traces	Indirect/dummy bus all paths not proved
+10	RIOT RAM	PASS_WITH_LIMITATIONS	91-byte per-byte references and 55 ownership groups; reset/alias review	All-path initialization and index safety not proved
+11	Stack	PASS_WITH_LIMITATIONS	CFG <=8 bytes conditional, archived measured SP F7	No physical all-state proof
+12	Timing	PASS_WITH_LIMITATIONS	Archived 74/76 conditional; OS 1734 model, HUD1233; actual sampled traces	Not all-state; 4-arrival model 3181 may be unreachable
+13	Raster frames	PASS_WITH_LIMITATIONS	Gopher 601 full 262 plus first partial39; older targeted fixtures	Not every event, hardware or state
+14	TIA boundary	PASS_WITH_LIMITATIONS	S15 sampled Stella/Gopher and alternate modeled revision	No physical silicon equivalence
+15	Gameplay mechanics	PASS_WITH_LIMITATIONS	code review, actual Gopher directed cases, earlier verified sessions	Not every reachable combination or human rules
+16	Simultaneous events	PASS_WITH_LIMITATIONS	Gopher injected pairs; conditional spawn-separation proof and negative dirty vs clean	Proof relies on source invariants and upper outcome bound
+17	Object lifecycle	PASS_WITH_LIMITATIONS	spawn/motion/outcome paths, four-lane bounded references	Full state graph not independently exhausted
+18	RNG and spawn	PASS_WITH_LIMITATIONS	255 nonzero PRNG cycle; spawn bound and actual code conditions	Sampling bias/fairness not proved
+19	Controller	PASS_WITH_LIMITATIONS	Gopher RESET, Stella FIRE, static SELECT/joystick	Gopher STICK FIRE helper error, physical switches not run
+20	Boot reset restart	PASS_WITH_LIMITATIONS	Gopher natural 2000-frame title/gameover/reset with BEST retained	No arbitrary electrical timing
+21	Score and levels	PASS_WITH_LIMITATIONS	24048 py65 cases; true clean bonus Gopher and dirty negative; level254/255	Injected tests not natural reachability proof
+22	Graphics	PASS_WITH_LIMITATIONS	Stella title/game screenshots; archived 120 fixtures	Human readability and physical overscan pending
+23	Audio	PASS_WITH_LIMITATIONS	3 Gopher channel register events+stop; archived exact-ROM WAV nonzero	No fresh listening or hardware audio
+24	Human playability	NOT_RUN	No human test performed	Human acceptance pending
+25	Adversarial testing	PASS_WITH_LIMITATIONS	BCD mutant detected, listing mutation detected, injected edge fixtures	Oracle coverage bounded
+26	Endurance	PASS_WITH_LIMITATIONS	Archived campaigns and 2000 frame natural idle reused/new	Not exhaustive; no long-term guarantee
+27	Stella and Gopher	PASS_WITH_LIMITATIONS	Local Xorg SMOKE_PASS and exact candidate probes; earlier qualified archives	Gopher STICK FIRE failure and no hardware equivalence
+28	Reproducibility	PASS_WITH_LIMITATIONS	MAIN full double generator builds + validator; independent manifest verification	Prior MAIN execution, bounded profiles
+29	Delivery audit	PASS_WITH_LIMITATIONS	ROM hash and prior build/artefacts checked	Final product packaging not authorized
+30	Physical hardware risk	NOT_RUN	No physical console/CRT test	Compatibility remains unverified
+31	Cleanup principles	PASS	No source/ROM cleanup by default	Preserve bus/address historical evidence
+32	Authorized cleanup	PASS	Audit-only artifacts; no product bytes changed	Further product cleanup separately approved
+33	Avoid gratuitous cleanup	PASS	No speculative source deletion	None proposed
+34	Classify findings	PASS_WITH_LIMITATIONS	Findings/risk register in final report	Unknowns remain unclassified as defects
+35	Corrections	NOT_APPLICABLE	No reproduced material product defect	Review if concrete reachable issue found
+36	Additional adversarial work	PASS_WITH_LIMITATIONS	Independently checked test-oracle sensitivity and spawn gap	No exhaustive search
+37	Self review	PASS_WITH_LIMITATIONS	BCD decoder oracle corrected; unreachable injected tests isolated	Independent verification is separate
+38	Required deliverables	PASS_WITH_LIMITATIONS	Consolidated report, tables, scripts and exact ROM; linked legacy evidence	Some material combined; scope limitations explicit
+39	Publication	PASS_WITH_LIMITATIONS	Branch/Drive package and readback plus issue handoff	No release or promotion
+40	Final technical disposition	PASS	FINAL_HEALTH_AUDIT_INCONCLUSIVE under material gaps	MAIN decides next step
+41	MAIN questions	PASS_WITH_LIMITATIONS	Addressed in final handoff	Some answers necessarily unknown
+42	Scope prohibitions	PASS	No product edit, PAL, E1F, integration, merge or release	No expanded mandate
+43	Objective	PASS_WITH_LIMITATIONS	Deep bounded analysis with negative controls and archived evidence	No universal proof or human/physical acceptance
