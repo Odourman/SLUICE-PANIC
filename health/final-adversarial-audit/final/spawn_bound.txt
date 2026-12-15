@@ -1,0 +1,3 @@
+classic step_range 1 3 per_level_step_delta {0: 64672, 1: 352}
+expert step_range 2 3 per_level_step_delta {0: 63392, 1: 96}
+window_ticks 104 max_outcomes_loose 17 max_level_changes 3 gap_lower 5 max_step 3
