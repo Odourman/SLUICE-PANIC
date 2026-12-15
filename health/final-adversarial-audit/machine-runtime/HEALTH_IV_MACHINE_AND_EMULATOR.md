@@ -1,0 +1,31 @@
+# HEALTH IV: maskinkod, stack och emulatorprov
+
+Status: HEALTH IV INCOMPLETE. Ny delrevision, ej oberoende VERIFICATION-signoff. Exakt I_MINT_LANE NTSC standard F6, ROM SHA256 9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde. Product code/ROM har inte ändrats.
+
+## Miljö och faktisk smoke
+Den officiella kit-ZIP:en hämtades tidigare, SHA256 b33c322b4671e0b8343373d859f60b34105e1941a2d64c29c8a41dd44e36794b. Den oförändrade officiella X11-hjälparen och kit-bootstrapen kördes här på nytt med samtliga kitmanifestposter godkända och faktisk `SMOKE_PASS`, se x11/smoke-xorg.log. Testet innehåller två DASM-byggen, Gopher regression 1800 frames samt Stella/FIRE och återställd bild.
+
+Värden saknar Xvfb/xvfb-run och tillåter inte AF_UNIX sockets (EPERM). Xorg med existerande dummy-driver och lösenordsskyddad TCP-display fungerade. Ett eget värdskript x11/xvfb-run anpassar hjälparens gränssnitt till Xorg, inte Xvfb; inga godkända kitfiler ändrades. Både 640x480 och 1024x768 kvalificerades och autentisering via xauth användes. Resultatet är smoke på denna Xorg/TCP-konfiguration, inte på faktisk Xvfb. Återkörningsförutsättningar: Linux x86_64 med Xorg/dummy-driver, python3, xauth, xdpyinfo, ImageMagick 7 med X11 samt approved kit och helper. Ställ PATH till x11/ och kör `bash atari2600-x11-bootstrap.sh /absolute/path/to/kit /fresh/output/path`. Skriptet är lokalt diagnostiskt och får inte påstås vara det officiella xvfb-run.
+
+## Listning, maskinkod och hopp
+check_listing.py kontrollerade 1 834 listade instruktioner mot faktiska bytes och avkodad mnemonic: bank 0 699, bank 1 889, bank 2 230, bank 3 16. Samtliga 189 tvåbytes relativa hopp matchar det namngivna målets symboladress; 11 passerar sidgräns när hoppet tas. Full tabell instructions.tsv och listing_summary.json. Observera att detta endast omfattar aktiva instruktionsrader i de arkiverade NTSC-listningarna; datasemantik, byte som läses via bussen, reachability och cykelmarginaler bevisas inte. Negativ kontroll: ett tillfälligt kopierat bank-0-byte vid $F270 ändrades 05 -> 04. Testet rapporterade 1 faktiskt ROM/listing-fel vid $F26F och exit 1, se mutation_check.json. Den officiella ROM:en är oförändrad.
+
+## Kontrollflöde, stack och hotspots
+cfg_stack.py bygger instruktionstillstånd från faktisk listing/ROM och utforskar både tagna och otagna grenar utan att anta flaggvärden. F6-BIT-växlingar modelleras explicit; alla fyra resetbanker startar $FFC0. 2 667 tillstånd och högst fyra aktiva JSR-nivåer, dvs åtta stackbyte, SP lägst $F7 från $FF. Det ger 16 av de 24 reserverade bytena kvar i detta konservativa modellutfall. Inga omodellerade returer, tomma returer eller indirekta hopp hittades. Exempel på djupaste tillstånd finns i cfg_stack.json. Detta är en statisk villkorad övre gräns, inte uppmätt fullspelsminimum: giltig ingång via reset, ingen korruption av returadresser, inga ytterligare hotspotaccesser eller felaktiga index förutsätts. 6507 har inga externa IRQ/NMI. Detta bevisar inte alla adresserings- eller dummy-readfall.
+
+hotspot_scan.py undersöker kodade absoluta och absoluta indexerade minnesoperander med samtliga 256 index för direkt slutadress. Endast åtta avsiktliga BIT-adresser per bank återfanns i denna metod; fyra indirekta sprite-läsningar kvarstår separat. För dessa sätts båda pointer-högbyte till >Blank = $F9 och Y räknas 0..9. Under giltiga kind=0..8 och data i presentationskodens tabeller ligger spritepekarnas låga byte högst $E6 och effektiv adress högst $F9EF, alltså utanför $FFF6-$FFF9; keeper pekar till $F900/$F90A/$F914/$F91E med samma Y-omfång. Denna slutsats är villkorad på giltiga objekt/pekarvärden och att presentation körts före kernel. Den omfattar inte samtliga möjliga dummy reads vid andra instruktioner.
+
+## Nya riktade Gopher-prov
+Gopher2600 från det smoke-testade paketet körde kandidatens faktiska F6-ROM, SHA kontrollerad före körning. Headless-debuggerns RAM POKE/PEEK användes; RAM-canary $DB=$5A kontrollerades efter varje fall. En neutral titel -> RESET -> spel visade mode 0 -> 1 och 3 liv; det separata STICK FIRE-kommandot returnerade ett Gopher-fel, så joystickresultat från detta gränssnitt påstås inte. Råloggar inklusive felaktiga tidigare försök bevaras. En negativ kontroll demonstrerar att en avsiktligt fel poängförväntan för omvänd slotordning förkastas. Instrumenteringen är kvalificerad för de explicita POKE/PEEK-kontrollerna här, inte för all-state, timing, kontrollern eller fullständig reset-/F6-verifikation.
+
+Fem injicerade tillstånd verifierades med exakta RAM-förväntningar:
+- Fisk sedan fel bomb: +100, ett liv förlorat, roundN 8 -> 6. Omvänd ordning: +0, ett liv förlorat, roundN 8 -> 7. Detta bekräftar tidigare CPU-modell i just dessa tillstånd.
+- Sista liv + roundN=1, nivå 254/255: Game Over, nivå 255, lives 0, BEST 999950, ljudprioritet 9.
+- Nivå 4, roundN=1 och 999950 poäng med fisk före fel bomb: score och BEST saturerar till 999999, nivå blir 5 och efter felet lives 2.
+I alla fem rapporterade Gopher den aktuella frame som 262 scanlines. Det är ett stickprov per tillstånd, inte en transitionshistogram eller all-state timing. Alla setups är manuellt injicerade; naturlig nåbarhet och avsiktlig speldesign för samtidiga ankomster återstår. Rådata gopher_results.jsonl, gopher_*.script och gopher_*.log. POKE på $DB är en diagnostisk canary i oallokerat RAM.
+
+## Stella
+Den godkända Stella 6.7.1 kördes på samma Xorg/TCP-backend med exakt ROM. Titelbild och bild efter SPACE/FIRE sparades. Visuell granskning visar titel/CLASSIC/BEST/FIRE START respektive spelplan med fisk/bomb efter start. Skriptets bytejämförelse är endast en sensitivitet för bildändring; den bevisar inte i sig korrekt händelse eller timing. Inga ljud eller fysisk spelbarhet bedöms. Se stella/title.png, stella/after-fire.png, stella_candidate.log och stella_smoke_candidate.sh.
+
+## Kvar
+Full ägarskapsmatris och kontroll av read-before-write och effektiva index, systematisk RNG/spawn-nåbarhet, sällsynta ramar, WSYNC/RIOT-cykelmarginaler, ljud och hela 43-punktsgranskningen återstår. Ingen slutsats att fel saknas eller att HEALTH kan stängas. Ingen ny release, promotion eller produktändring rekommenderas genom denna delrapport. Tidigare MAIN:s native dubbelbyggen och smoke återanvänds separat med korrekt proveniens.
