@@ -1,0 +1,1 @@
+{"title_mode": 0, "first_sample_gameover_at_most_frames": 900, "gameover_samples": 12, "samples": 20, "sample_interval_frames": 100, "mode_after_reset": 1, "lives_after_reset": 3, "level_after_reset": 1, "best_before": [37, 1, 0], "best_after": [37, 1, 0], "frame_samples_262": 21, "reset_and_idle_only": true}
