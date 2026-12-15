@@ -1,0 +1,3 @@
+{"scenario": "fish_saturates", "score_before": 999950, "score_after": "999999", "lives_after": "03", "bonus_timer_NOT_OBSERVED": true, "level": "05", "round": "08", "priority": "05", "injected": true, "status": "PASS"}
+{"scenario": "bonus_saturates", "score_before": 999450, "score_after": "999999", "lives_after": "03", "bonus_timer_NOT_OBSERVED": true, "level": "05", "round": "08", "priority": "05", "injected": true, "status": "PASS"}
+{"scenario": "dirty_control", "score_before": 999450, "score_after": "999550", "lives_after": "02", "bonus_timer_NOT_OBSERVED": true, "level": "05", "round": "08", "priority": "03", "injected": true, "status": "PASS"}
