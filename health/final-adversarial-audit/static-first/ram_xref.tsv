@@ -1,0 +1,460 @@
+bank	line	op	operand	symbol	access	address_note	nearest_label
+0	134	sta	rng	rng	write	$97	Clear
+0	137	sta	mode	mode	write	$80	Clear
+0	144	sta	keeper	keeper	write	$83	NewGame
+0	145	sta	gates	gates	write	$84	NewGame
+0	146	sta	dirty	dirty	write	$87	NewGame
+0	147	sta	spawnGap	spawnGap	write	$C9	NewGame
+0	148	sta	hudValid	hudValid	write	$CF	NewGame
+0	149	sta	score	score	write	$88	NewGame
+0	150	sta	score+1	score	write	$89	NewGame
+0	151	sta	score+2	score	write	$8A	NewGame
+0	152	sta	pose	pose	write	$9D	NewGame
+0	153	sta	poseTimer	poseTimer	write	$9E	NewGame
+0	154	sta	flashTimer	flashTimer	write	$A0	NewGame
+0	155	sta	bonusTimer	bonusTimer	write	$A2	NewGame
+0	156	sta	snd0	snd0	write	$A3	NewGame
+0	157	sta	snd1	snd1	write	$A4	NewGame
+0	158	sta	priority	priority	write	$A5	NewGame
+0	161	sta	phase	phase	write	$98	NewGame
+0	162	sta	motionPhase	motionPhase	write	$C6	NewGame
+0	163	sta	oldDir	oldDir	write	$9A	NewGame
+0	164	sta	moveDelay	moveDelay	write	$9B	NewGame
+0	166	sta	lives	lives	write	$81	NewGame
+0	168	sta	active	active	write	$82	NewGame
+0	170	sta	mode	mode	write	$80	NewGame
+0	171	sta	level	level	write	$85	NewGame
+0	172	sta	speed	speed	write	$C5	NewGame
+0	173	lda	variant	variant	read	$D6	NewGame
+0	176	sta	active	active	write	$82	NewGame
+0	178	sta	level	level	write	$85	NewGame
+0	180	sta	speed	speed	write	$C5	NewGame
+0	183	sta	roundN	roundN	write	$86	StandardStart
+0	190	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	ClearObjLoop
+0	192	sta	pos,x	pos	write	$8F indexed: effective address not bounded here	ClearObjLoop
+0	194	sta	delay,x	delay	write	$93 indexed: effective address not bounded here	ClearObjLoop
+0	204	lda	snd0	snd0	read	$A3	Update
+0	206	dec	snd0	snd0	read/write	$A3	Update
+0	211	lda	snd1	snd1	read	$A4	Audio1
+0	213	dec	snd1	snd1	read/write	$A4	Audio1
+0	215	lda	priority	priority	read	$A5	Audio1
+0	218	lda	snd1	snd1	read	$A4	Audio1
+0	227	lda	snd1	snd1	read	$A4	C1RegularAudio
+0	229	sta	audioTmp	audioTmp	write	$D5	C1RegularAudio
+0	230	ldy	priority	priority	read	$A5	C1RegularAudio
+0	233	sbc	audioTmp	audioTmp	read	$D5	C1RegularAudio
+0	235	lda	snd1	snd1	read	$A4	C1RegularAudio
+0	244	sta	priority	priority	write	$A5	AudioStop
+0	246	lda	poseTimer	poseTimer	read	$9E	PoseTick
+0	248	dec	poseTimer	poseTimer	read/write	$9E	PoseTick
+0	251	sta	pose	pose	write	$9D	PoseTick
+0	253	lda	flashTimer	flashTimer	read	$A0	FlashTick
+0	255	dec	flashTimer	flashTimer	read/write	$A0	FlashTick
+0	257	lda	bonusTimer	bonusTimer	read	$A2	BonusTick
+0	259	dec	bonusTimer	bonusTimer	read/write	$A2	BonusTick
+0	264	lda	selectHeld	selectHeld	read	$D7	SelectInput
+0	266	inc	selectHeld	selectHeld	read/write	$D7	SelectInput
+0	267	lda	mode	mode	read	$80	SelectInput
+0	273	lda	variant	variant	read	$D6	SelectInput
+0	275	sta	variant	variant	write	$D6	SelectInput
+0	278	sta	mode	mode	write	$80	SelectInput
+0	282	sta	selectHeld	selectHeld	write	$D7	SelectReleased
+0	287	lda	resetHeld	resetHeld	read	$9C	ResetInput
+0	291	inc	resetHeld	resetHeld	read/write	$9C	LongBranch1
+0	298	sta	fireHeld	fireHeld	write	$99	LongBranch1
+0	302	sta	fireHeld	fireHeld	write	$99	ResetNoFire
+0	306	sta	resetHeld	resetHeld	write	$9C	ResetReleased
+0	310	lda	fireHeld	fireHeld	read	$99	ReadFire
+0	314	inc	fireHeld	fireHeld	read/write	$99	LongBranch2
+0	315	lda	mode	mode	read	$80	LongBranch2
+0	320	lda	flashTimer	flashTimer	read	$A0	LongBranch2
+0	329	ldx	keeper	keeper	read	$83	Toggle
+0	330	lda	gates	gates	read	$84	Toggle
+0	332	sta	gates	gates	write	$84	Toggle
+0	341	lda	pose	pose	read	$9D	ToggleSound
+0	347	sta	pose	pose	write	$9D	LongBranch3
+0	349	sta	poseTimer	poseTimer	write	$9E	LongBranch3
+0	353	sta	fireHeld	fireHeld	write	$99	FireReleased
+0	355	lda	mode	mode	read	$80	ReadMove
+0	366	cmp	oldDir	oldDir	read	$9A	Movement
+0	368	dec	moveDelay	moveDelay	read/write	$9B	Movement
+0	373	sta	oldDir	oldDir	write	$9A	MoveNow
+0	375	sta	moveDelay	moveDelay	write	$9B	MoveNow
+0	376	lda	oldDir	oldDir	read	$9A	MoveNow
+0	379	lda	keeper	keeper	read	$83	MoveNow
+0	383	dec	keeper	keeper	read/write	$83	LongBranch5
+0	386	lda	keeper	keeper	read	$83	Down
+0	389	cmp	active	active	read	$82	Down
+0	393	sta	keeper	keeper	write	$83	LongBranch6
+0	400	sta	oldDir	oldDir	write	$9A	Neutral
+0	401	sta	moveDelay	moveDelay	write	$9B	Neutral
+0	404	inc	phase	phase	read/write	$98	Tick
+0	405	lda	phase	phase	read	$98	Tick
+0	409	sta	phase	phase	write	$98	Tick
+0	413	inc	motionPhase	motionPhase	read/write	$C6	RunTick
+0	414	lda	spawnGap	spawnGap	read	$C9	RunTick
+0	416	dec	spawnGap	spawnGap	read/write	$C9	RunTick
+0	420	lda	kind,x	kind	read	$8B indexed: effective address not bounded here	ObjectLoop
+0	422	lda	delay,x	delay	read	$93 indexed: effective address not bounded here	ObjectLoop
+0	424	dec	delay,x	delay	read/write	$93 indexed: effective address not bounded here	ObjectLoop
+0	427	lda	spawnGap	spawnGap	read	$C9	Spawn
+0	436	lda	motionPhase	motionPhase	read	$C6	E1BExpertSpawn
+0	444	lda	level	level	read	$85	E1BExpertSpawn
+0	452	sta	spawnGap	spawnGap	write	$C9	SetGap
+0	456	lda	level	level	read	$85	SetGap
+0	459	lda	dirty	dirty	read	$87	SetGap
+0	463	lda	kind,y	kind	read	$8B indexed: effective address not bounded here	B1ExistingBonus
+0	468	lda	dirty	dirty	read	$87	B1ExistingBonus
+0	470	sta	dirty	dirty	write	$87	B1ExistingBonus
+0	472	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	B1ExistingBonus
+0	475	lda	rng	rng	read	$97	B1NormalSpawn
+0	479	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	B1NormalSpawn
+0	482	lda	rng	rng	read	$97	B1NormalSpawn
+0	489	sta	delay,x	delay	write	$93 indexed: effective address not bounded here	A2StoreColor
+0	492	sta	pos,x	pos	write	$8F indexed: effective address not bounded here	A2SpawnPosition
+0	500	dec	delay,x	delay	read/write	$93 indexed: effective address not bounded here	HoldHit
+0	506	lda	speed	speed	read	$C5	Moving
+0	507	sta	stepSpeed	stepSpeed	write	$C7	Moving
+0	508	lda	variant	variant	read	$D6	Moving
+0	510	lda	level	level	read	$85	Moving
+0	515	lda	motionPhase	motionPhase	read	$C6	Moving
+0	519	lda	motionPhase	motionPhase	read	$C6	E1BRHalf
+0	522	inc	stepSpeed	stepSpeed	read/write	$C7	E1BRHalf
+0	525	lda	motionPhase	motionPhase	read	$C6	E1BRQuarter
+0	528	inc	stepSpeed	stepSpeed	read/write	$C7	E1BRQuarter
+0	543	lda	pos,x	pos	read	$8F indexed: effective address not bounded here	BaseStep
+0	545	adc	stepSpeed	stepSpeed	read	$C7	BaseStep
+0	546	sta	pos,x	pos	write	$8F indexed: effective address not bounded here	BaseStep
+0	551	lda	kind,x	kind	read	$8B indexed: effective address not bounded here	LongBranch8
+0	558	lda	pos,x	pos	read	$8F indexed: effective address not bounded here	LongBranch9
+0	563	lda	gates	gates	read	$84	LongBranch10
+0	566	lda	kind,x	kind	read	$8B indexed: effective address not bounded here	LongBranch10
+0	574	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	LongBranch11
+0	576	sta	addLo	addLo	write	$A6	LongBranch11
+0	578	sta	addMid	addMid	write	$A7	LongBranch11
+0	582	lda	kind,x	kind	read	$8B indexed: effective address not bounded here	ShutGate
+0	592	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	LongBranch12
+0	594	sta	pos,x	pos	write	$8F indexed: effective address not bounded here	LongBranch12
+0	596	sta	delay,x	delay	write	$93 indexed: effective address not bounded here	LongBranch12
+0	598	sta	addLo	addLo	write	$A6	LongBranch12
+0	600	sta	addMid	addMid	write	$A7	LongBranch12
+0	611	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	B1BonusOpen
+0	613	sta	addLo	addLo	write	$A6	B1BonusOpen
+0	615	sta	addMid	addMid	write	$A7	B1BonusOpen
+0	623	lda	kind,x	kind	read	$8B indexed: effective address not bounded here	Mistake
+0	624	sta	errorKind	errorKind	write	$C8	Mistake
+0	625	lda	dirty	dirty	read	$87	Mistake
+0	627	sta	dirty	dirty	write	$87	Mistake
+0	631	sta	pose	pose	write	$9D	Mistake
+0	633	sta	poseTimer	poseTimer	write	$9E	Mistake
+0	634	dec	lives	lives	read/write	$81	Mistake
+0	636	lda	errorKind	errorKind	read	$C8	Mistake
+0	644	lda	lives	lives	read	$81	C1MistakeAudio
+0	647	sta	mode	mode	write	$80	C1MistakeAudio
+0	653	sta	flashTimer	flashTimer	write	$A0	C1MistakeAudio
+0	657	sta	pos,x	pos	write	$8F indexed: effective address not bounded here	C1CollapseSlots
+0	659	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	C1CollapseSlots
+0	669	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	Retire
+0	672	ldy	level	level	read	$85	Retire
+0	683	sta	delay,x	delay	write	$93 indexed: effective address not bounded here	StoreDelay
+0	686	cpx	active	active	read	$82	NextObject
+0	690	lda	score+2	score	read	$8A	ObjectsDone
+0	691	cmp	sessionBest+2	sessionBest	read	$DA	ObjectsDone
+0	694	lda	score+1	score	read	$89	ObjectsDone
+0	695	cmp	sessionBest+1	sessionBest	read	$D9	ObjectsDone
+0	698	lda	score	score	read	$88	ObjectsDone
+0	699	cmp	sessionBest	sessionBest	read	$D8	ObjectsDone
+0	702	lda	score	score	read	$88	BestStore
+0	703	sta	sessionBest	sessionBest	write	$D8	BestStore
+0	704	lda	score+1	score	read	$89	BestStore
+0	705	sta	sessionBest+1	sessionBest	write	$D9	BestStore
+0	706	lda	score+2	score	read	$8A	BestStore
+0	707	sta	sessionBest+2	sessionBest	write	$DA	BestStore
+0	711	lda	rng	rng	read	$97	Random
+0	716	sta	rng	rng	write	$97	RandomStore
+0	721	ldy	flashTimer	flashTimer	read	$A0	Flash
+0	723	ldy	flashColor	flashColor	read	$A1	Flash
+0	727	sta	flashColor	flashColor	write	$A1	FlashStore
+0	728	stx	flashLane	flashLane	write	$9F	FlashStore
+0	730	sta	flashTimer	flashTimer	write	$A0	FlashStore
+0	734	sta	flashColor	flashColor	write	$A1	FlashError
+0	735	stx	flashLane	flashLane	write	$9F	FlashError
+0	737	sta	flashTimer	flashTimer	write	$A0	FlashError
+0	740	dec	roundN	roundN	read/write	$86	CountOutcome
+0	743	sta	roundN	roundN	write	$86	CountOutcome
+0	744	lda	dirty	dirty	read	$87	CountOutcome
+0	748	sta	addLo	addLo	write	$A6	CountOutcome
+0	750	sta	addMid	addMid	write	$A7	CountOutcome
+0	753	sta	bonusTimer	bonusTimer	write	$A2	CountOutcome
+0	756	lda	level	level	read	$85	CountOutcome
+0	759	lda	lives	lives	read	$81	CountOutcome
+0	762	inc	lives	lives	read/write	$81	CountOutcome
+0	769	sta	dirty	dirty	write	$87	NoBonus
+0	770	lda	level	level	read	$85	NoBonus
+0	773	inc	level	level	read/write	$85	NoBonus
+0	775	lda	active	active	read	$82	MaxLevel
+0	778	inc	active	active	read/write	$82	MaxLevel
+0	786	sta	speed	speed	write	$C5	E1BSpeedCompareDone
+0	792	lda	score	score	read	$88	AddScore
+0	793	adc	addLo	addLo	read	$A6	AddScore
+0	794	sta	score	score	write	$88	AddScore
+0	795	lda	score+1	score	read	$89	AddScore
+0	796	adc	addMid	addMid	read	$A7	AddScore
+0	797	sta	score+1	score	write	$89	AddScore
+0	798	lda	score+2	score	read	$8A	AddScore
+0	800	sta	score+2	score	write	$8A	AddScore
+0	804	sta	score	score	write	$88	AddScore
+0	805	sta	score+1	score	write	$89	AddScore
+0	806	sta	score+2	score	write	$8A	AddScore
+0	817	sta	snd0	snd0	write	$A3	InputSound
+0	821	cmp	priority	priority	read	$A5	EventSound
+0	823	sta	priority	priority	write	$A5	EventSound
+0	831	sta	snd1	snd1	write	$A4	EventSound
+0	851	lda	variant	variant	read	$D6	E1BSpawn
+0	854	ldy	level	level	read	$85	E1BSpawn
+0	857	ldy	level	level	read	$85	E1BClassicSpawn
+0	865	ldy	level	level	read	$85	E1BClassicMoving
+0	870	lda	motionPhase	motionPhase	read	$C6	E1BBoostIndexed
+0	874	inc	stepSpeed	stepSpeed	read/write	$C7	E1BBoostIndexed
+0	878	lda	level	level	read	$85	E1BFaster
+0	881	ldy	variant	variant	read	$D6	E1BFaster
+0	887	lda	motionPhase	motionPhase	read	$C6	E1BRLowHalf
+0	890	inc	stepSpeed	stepSpeed	read/write	$C7	E1BRLowHalf
+0	898	ldx	flashLane	flashLane	read	$9F	E1CLocalSetup
+0	900	sta	pos,x	pos	write	$8F indexed: effective address not bounded here	E1CLocalSetup
+0	902	sta	delay,x	delay	write	$93 indexed: effective address not bounded here	E1CLocalSetup
+0	903	lda	errorKind	errorKind	read	$C8	E1CLocalSetup
+0	911	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	E1CLocalStore
+0	914	lda	kind,x	kind	read	$8B indexed: effective address not bounded here	E1CHitVisual
+0	917	lda	pos,x	pos	read	$8F indexed: effective address not bounded here	E1CHitVisual
+0	920	sta	pos,x	pos	write	$8F indexed: effective address not bounded here	E1CHitVisual
+0	924	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	E1CHitVisual
+0	928	lda	errorKind	errorKind	read	$C8	E1CFinalSetup
+0	931	ldx	flashLane	flashLane	read	$9F	E1CFinalSetup
+0	933	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	E1CFinalSetup
+0	939	lda	mode	mode	read	$80	E1CNonPlay
+0	942	ldx	flashLane	flashLane	read	$9F	E1CNonPlay
+0	943	lda	kind,x	kind	read	$8B indexed: effective address not bounded here	E1CNonPlay
+0	946	lda	pos,x	pos	read	$8F indexed: effective address not bounded here	E1CNonPlay
+0	949	sta	pos,x	pos	write	$8F indexed: effective address not bounded here	E1CNonPlay
+0	953	sta	kind,x	kind	write	$8B indexed: effective address not bounded here	E1CNonPlay
+1	148	lda	mode	mode	read	$80	WaitVB
+1	152	lda	flashTimer	flashTimer	read	$A0	WaitVB
+1	170	ldx	bonusTimer	bonusTimer	read	$A2	DNormalGate
+1	174	ldx	mode	mode	read	$80	HudNoBonus
+1	186	lda	h1+0	h1	read	$AF	HudColor
+1	188	lda	h2+0	h2	read	$B4	HudColor
+1	195	lda	h3+0	h3	read	$B9	HudColor
+1	199	lda	h4+0	h4	read	$BE	HudColor
+1	208	lda	h1+0	h1	read	$AF	HudColor
+1	210	lda	h2+0	h2	read	$B4	HudColor
+1	217	lda	h3+0	h3	read	$B9	HudColor
+1	221	lda	h4+0	h4	read	$BE	HudColor
+1	230	lda	h1+1	h1	read	$B0	HudColor
+1	232	lda	h2+1	h2	read	$B5	HudColor
+1	239	lda	h3+1	h3	read	$BA	HudColor
+1	243	lda	h4+1	h4	read	$BF	HudColor
+1	252	lda	h1+1	h1	read	$B0	HudColor
+1	254	lda	h2+1	h2	read	$B5	HudColor
+1	261	lda	h3+1	h3	read	$BA	HudColor
+1	265	lda	h4+1	h4	read	$BF	HudColor
+1	274	lda	h1+2	h1	read	$B1	HudColor
+1	276	lda	h2+2	h2	read	$B6	HudColor
+1	283	lda	h3+2	h3	read	$BB	HudColor
+1	287	lda	h4+2	h4	read	$C0	HudColor
+1	296	lda	h1+2	h1	read	$B1	HudColor
+1	298	lda	h2+2	h2	read	$B6	HudColor
+1	305	lda	h3+2	h3	read	$BB	HudColor
+1	309	lda	h4+2	h4	read	$C0	HudColor
+1	318	lda	h1+3	h1	read	$B2	HudColor
+1	320	lda	h2+3	h2	read	$B7	HudColor
+1	327	lda	h3+3	h3	read	$BC	HudColor
+1	331	lda	h4+3	h4	read	$C1	HudColor
+1	340	lda	h1+3	h1	read	$B2	HudColor
+1	342	lda	h2+3	h2	read	$B7	HudColor
+1	349	lda	h3+3	h3	read	$BC	HudColor
+1	353	lda	h4+3	h4	read	$C1	HudColor
+1	362	lda	h1+4	h1	read	$B3	HudColor
+1	364	lda	h2+4	h2	read	$B8	HudColor
+1	371	lda	h3+4	h3	read	$BD	HudColor
+1	375	lda	h4+4	h4	read	$C2	HudColor
+1	384	lda	h1+4	h1	read	$B3	HudColor
+1	386	lda	h2+4	h2	read	$B8	HudColor
+1	393	lda	h3+4	h3	read	$BD	HudColor
+1	397	lda	h4+4	h4	read	$C2	HudColor
+1	415	lda	lifeL	lifeL	read	$C3	HudColor
+1	422	lda	lifeR	lifeR	read	$C4	HudColor
+1	437	lda	lifeL	lifeL	read	$C3	HudColor
+1	444	lda	lifeR	lifeR	read	$C4	HudColor
+1	459	lda	lifeL	lifeL	read	$C3	HudColor
+1	466	lda	lifeR	lifeR	read	$C4	HudColor
+1	481	lda	lifeL	lifeL	read	$C3	HudColor
+1	488	lda	lifeR	lifeR	read	$C4	HudColor
+1	507	sta	lane	lane	write	$A8	HudColor
+1	509	ldx	lane	lane	read	$A8	LaneStart
+1	518	ldy	flashTimer	flashTimer	read	$A0	LaneStartReady
+1	520	cpx	flashLane	flashLane	read	$9F	LaneStartReady
+1	522	lda	flashColor	flashColor	read	$A1	LaneStartReady
+1	529	ldy	objectPtr,x	objectPtr	read	$CA indexed: effective address not bounded here	RailSet
+1	534	ldx	lane	lane	read	$A8	RailSet
+1	536	cpx	keeper	keeper	read	$83	RailSet
+1	538	ldy	mode	mode	read	$80	RailSet
+1	541	ldy	pose	pose	read	$9D	RailSet
+1	544	sta	p0ptr	p0ptr	write	$A9	KeeperPtr
+1	546	sta	p0ptr+1	p0ptr	write	$AA	KeeperPtr
+1	547	sta	p1ptr+1	p1ptr	write	$AC	KeeperPtr
+1	548	lda	objectPtr,x	objectPtr	read	$CA indexed: effective address not bounded here	KeeperPtr
+1	549	sta	p1ptr	p1ptr	write	$AB	KeeperPtr
+1	550	ldy	objectPtr,x	objectPtr	read	$CA indexed: effective address not bounded here	KeeperPtr
+1	551	lda	pos,x	pos	read	$8F indexed: effective address not bounded here	KeeperPtr
+1	585	ldx	lane	lane	read	$A8	LanePos
+1	587	cpx	active	active	read	$82	LanePos
+1	589	lda	themeWater	themeWater	read	$CE	LanePos
+1	591	sta	laneWater	laneWater	write	$AE	WaterSet
+1	592	ldy	kind,x	kind	read	$8B indexed: effective address not bounded here	WaterSet
+1	596	ldy	gates	gates	read	$84	WaterSet
+1	605	sta	gateMid	gateMid	write	$AD	GateSet
+1	611	ldy	kind,x	kind	read	$8B indexed: effective address not bounded here	GateSet
+1	621	lda	delay,x	delay	read	$93 indexed: effective address not bounded here	A2FishColor
+1	628	lda	mode	mode	read	$80	A2ColorReady
+1	633	sbc	flashLane	flashLane	read	$9F	A2ColorReady
+1	637	cmp	flashTimer	flashTimer	read	$A0	A2ColorReady
+1	640	sta	gateMid	gateMid	write	$AD	A2ColorReady
+1	645	lda	gateMid	gateMid	read	$AD	C1GateDone
+1	647	lda	laneWater	laneWater	read	$AE	C1GateDone
+1	653	lda	laneWater	laneWater	read	$AE	C1FragTop
+1	667	lda	laneWater	laneWater	read	$AE	C1CapTop
+1	669	lda	gateMid	gateMid	read	$AD	C1CapTop
+1	671	ldx	lane	lane	read	$A8	C1CapTop
+1	672	lda	kind,x	kind	read	$8B indexed: effective address not bounded here	C1CapTop
+1	682	lda	(p0ptr),y	p0ptr	read	$A9 indexed: effective address not bounded here indirect pointer	ObjectRows
+1	684	lda	(p1ptr),y	p1ptr	read	$AB indexed: effective address not bounded here indirect pointer	ObjectRows
+1	693	lda	(p1ptr),y	p1ptr	read	$AB indexed: effective address not bounded here indirect pointer	A2BombRows
+1	697	lda	(p0ptr),y	p0ptr	read	$A9 indexed: effective address not bounded here indirect pointer	A2BombRows
+1	710	lda	gateMid	gateMid	read	$AD	A2RowsDone
+1	712	lda	laneWater	laneWater	read	$AE	A2RowsDone
+1	718	lda	laneWater	laneWater	read	$AE	C1FragBottom
+1	740	inc	lane	lane	read/write	$A8	C1CapBottom
+1	741	ldx	lane	lane	read	$A8	C1CapBottom
+1	844	lda	mode	mode	read	$80	DAltEntry
+1	850	sta	gateMid	gateMid	write	$AD	DTitle
+1	856	sta	gateMid	gateMid	write	$AD	DTitle
+1	860	lda	variant	variant	read	$D6	DTitle
+1	864	sta	gateMid	gateMid	write	$AD	DTitle
+1	870	sta	gateMid	gateMid	write	$AD	DExpert
+1	877	sta	gateMid	gateMid	write	$AD	DModeDone
+1	882	sta	gateMid	gateMid	write	$AD	DModeDone
+1	890	sta	gateMid	gateMid	write	$AD	DGameOver
+1	896	sta	gateMid	gateMid	write	$AD	DGameOver
+1	903	sta	gateMid	gateMid	write	$AD	DGameOver
+1	909	sta	gateMid	gateMid	write	$AD	DGameOver
+1	942	cpy	gateMid	gateMid	read	$AD	DTLine
+1	959	lda	h1,y	h1	read	$AF indexed: effective address not bounded here	DDLine
+1	961	lda	h2,y	h2	read	$B4 indexed: effective address not bounded here	DDLine
+1	968	lda	h3,y	h3	read	$B9 indexed: effective address not bounded here	DDLine
+1	970	lda	h4,y	h4	read	$BE indexed: effective address not bounded here	DDLine
+1	1001	sta	hudValid	hudValid	write	$CF	DPrepBest
+1	1002	lda	sessionBest+2	sessionBest	read	$DA	DPrepBest
+1	1009	sta	digit+0	digit	write	$A8	DPrepBest
+1	1010	lda	sessionBest+2	sessionBest	read	$DA	DPrepBest
+1	1014	sta	digit+1	digit	write	$A9	DPrepBest
+1	1016	lda	sessionBest+1	sessionBest	read	$D9	DPrepBest
+1	1023	sta	digit+2	digit	write	$AA	DPrepBest
+1	1024	lda	sessionBest+1	sessionBest	read	$D9	DPrepBest
+1	1028	sta	digit+3	digit	write	$AB	DPrepBest
+1	1030	lda	sessionBest+0	sessionBest	read	$D8	DPrepBest
+1	1037	sta	digit+4	digit	write	$AC	DPrepBest
+1	1038	lda	sessionBest+0	sessionBest	read	$D8	DPrepBest
+1	1042	sta	digit+5	digit	write	$AD	DPrepBest
+1	1046	ldx	digit	digit	read	$A8	DPrepRow
+1	1048	sta	h1,y	h1	write	$AF indexed: effective address not bounded here	DPrepRow
+1	1049	ldx	digit+1	digit	read	$A9	DPrepRow
+1	1051	ldx	digit+2	digit	read	$AA	DPrepRow
+1	1053	sta	h2,y	h2	write	$B4 indexed: effective address not bounded here	DPrepRow
+1	1055	ldx	digit+3	digit	read	$AB	DPrepRow
+1	1057	sta	h3,y	h3	write	$B9 indexed: effective address not bounded here	DPrepRow
+1	1058	ldx	digit+4	digit	read	$AC	DPrepRow
+1	1060	ldx	digit+5	digit	read	$AD	DPrepRow
+1	1062	sta	h4,y	h4	write	$BE indexed: effective address not bounded here	DPrepRow
+1	1063	inc	digit	digit	read/write	$A8	DPrepRow
+1	1064	inc	digit+1	digit	read/write	$A9	DPrepRow
+1	1065	inc	digit+2	digit	read/write	$AA	DPrepRow
+1	1066	inc	digit+3	digit	read/write	$AB	DPrepRow
+1	1067	inc	digit+4	digit	read/write	$AC	DPrepRow
+1	1068	inc	digit+5	digit	read/write	$AD	DPrepRow
+1	1215	ldy	objectPtr,x	objectPtr	read	$CA indexed: effective address not bounded here	E1DColor
+2	123	lda	mode	mode	read	$80	PrepareHUD
+2	125	lda	hudValid	hudValid	read	$CF	PrepareHUD
+2	127	lda	mode	mode	read	$80	PrepareHUD
+2	128	cmp	hudMode	hudMode	read	$D0	PrepareHUD
+2	130	lda	lives	lives	read	$81	PrepareHUD
+2	131	cmp	hudLives	hudLives	read	$D1	PrepareHUD
+2	133	lda	score	score	read	$88	PrepareHUD
+2	134	cmp	hudScore	hudScore	read	$D2	PrepareHUD
+2	136	lda	score+1	score	read	$89	PrepareHUD
+2	137	cmp	hudScore+1	hudScore	read	$D3	PrepareHUD
+2	139	lda	score+2	score	read	$8A	PrepareHUD
+2	140	cmp	hudScore+2	hudScore	read	$D4	PrepareHUD
+2	145	sta	hudValid	hudValid	write	$CF	HUDRefresh
+2	146	lda	mode	mode	read	$80	HUDRefresh
+2	147	sta	hudMode	hudMode	write	$D0	HUDRefresh
+2	148	lda	lives	lives	read	$81	HUDRefresh
+2	149	sta	hudLives	hudLives	write	$D1	HUDRefresh
+2	150	lda	score	score	read	$88	HUDRefresh
+2	151	sta	hudScore	hudScore	write	$D2	HUDRefresh
+2	152	lda	score+1	score	read	$89	HUDRefresh
+2	153	sta	hudScore+1	hudScore	write	$D3	HUDRefresh
+2	154	lda	score+2	score	read	$8A	HUDRefresh
+2	155	sta	hudScore+2	hudScore	write	$D4	HUDRefresh
+2	156	lda	mode	mode	read	$80	HUDRefresh
+2	158	lda	sessionBest	sessionBest	read	$D8	HUDRefresh
+2	159	sta	hudScore	hudScore	write	$D2	HUDRefresh
+2	160	lda	sessionBest+1	sessionBest	read	$D9	HUDRefresh
+2	161	sta	hudScore+1	hudScore	write	$D3	HUDRefresh
+2	162	lda	sessionBest+2	sessionBest	read	$DA	HUDRefresh
+2	163	sta	hudScore+2	hudScore	write	$D4	HUDRefresh
+2	165	lda	hudScore+2	hudScore	read	$D4	UseHUDScore
+2	172	sta	digit+0	digit	write	$A8	UseHUDScore
+2	173	lda	hudScore+2	hudScore	read	$D4	UseHUDScore
+2	177	sta	digit+1	digit	write	$A9	UseHUDScore
+2	178	lda	hudScore+1	hudScore	read	$D3	UseHUDScore
+2	185	sta	digit+2	digit	write	$AA	UseHUDScore
+2	186	lda	hudScore+1	hudScore	read	$D3	UseHUDScore
+2	190	sta	digit+3	digit	write	$AB	UseHUDScore
+2	191	lda	hudScore+0	hudScore	read	$D2	UseHUDScore
+2	198	sta	digit+4	digit	write	$AC	UseHUDScore
+2	199	lda	hudScore+0	hudScore	read	$D2	UseHUDScore
+2	203	sta	digit+5	digit	write	$AD	UseHUDScore
+2	206	ldx	digit	digit	read	$A8	PrepRow
+2	208	sta	h1,y	h1	write	$AF indexed: effective address not bounded here	PrepRow
+2	209	ldx	digit+1	digit	read	$A9	PrepRow
+2	211	ldx	digit+2	digit	read	$AA	PrepRow
+2	213	sta	h2,y	h2	write	$B4 indexed: effective address not bounded here	PrepRow
+2	214	ldx	digit+3	digit	read	$AB	PrepRow
+2	216	sta	h3,y	h3	write	$B9 indexed: effective address not bounded here	PrepRow
+2	217	ldx	digit+4	digit	read	$AC	PrepRow
+2	219	ldx	digit+5	digit	read	$AD	PrepRow
+2	221	sta	h4,y	h4	write	$BE indexed: effective address not bounded here	PrepRow
+2	222	inc	digit	digit	read/write	$A8	PrepRow
+2	223	inc	digit+1	digit	read/write	$A9	PrepRow
+2	224	inc	digit+2	digit	read/write	$AA	PrepRow
+2	225	inc	digit+3	digit	read/write	$AB	PrepRow
+2	226	inc	digit+4	digit	read/write	$AC	PrepRow
+2	227	inc	digit+5	digit	read/write	$AD	PrepRow
+2	231	ldx	lives	lives	read	$81	PrepRow
+2	233	sta	lifeL	lifeL	write	$C3	PrepRow
+2	235	sta	lifeR	lifeR	write	$C4	PrepRow
+2	249	lda	level	level	read	$85	Present
+2	255	sta	themeWater	themeWater	write	$CE	Present
+2	258	ldy	kind,x	kind	read	$8B indexed: effective address not bounded here	ArtLoop
+2	282	lda	motionPhase	motionPhase	read	$C6	Anim
+2	288	lda	motionPhase	motionPhase	read	$C6	A2FishAnim
+2	299	lda	motionPhase	motionPhase	read	$C6	B1OctAnim
+2	313	lda	mode	mode	read	$80	C1BlastAnim
+2	318	sbc	flashLane	flashLane	read	$9F	C1BlastAnim
+2	324	ldy	errorKind	errorKind	read	$C8	C1BlastAnim
+2	331	sbc	flashTimer	flashTimer	read	$A0	E1CCollapseNormal
+2	342	ldy	delay,x	delay	read	$93 indexed: effective address not bounded here	C1LocalBlast
+2	347	lda	errorKind	errorKind	read	$C8	C1LocalValid
+2	356	sta	objectPtr,x	objectPtr	write	$CA indexed: effective address not bounded here	ArtStore
+2	382	ldy	delay,x	delay	read	$93 indexed: effective address not bounded here	E1DBlockedBomb
