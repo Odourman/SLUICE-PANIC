@@ -1,0 +1,1 @@
+{"examined_abs_indexed": 76, "conservative_dummy_hotspot_candidates": [], "conditional": "all X/Y 0..255, all rows not reachability; indirect indexed pointer F900..F9EF separately; no cycle-level model"}
