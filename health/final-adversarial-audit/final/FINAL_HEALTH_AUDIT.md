@@ -1,0 +1,48 @@
+# FISH SLUICE! — HEALTH IV slutlig revisionsrapport
+
+Disposition: **FINAL_HEALTH_AUDIT_INCONCLUSIVE**. Revisionen har producerat omfattande avgränsad evidens, men alla materiella delar av den ursprungliga fullständiga granskningen har inte bevisats eller testats tillräckligt: särskilt samtliga RAM-livslängder/read-before-write, alla indirekta bussförlopp och timing i alla relevanta tillstånd. Denna rapport avslutar rapporteringsarbetet med uttryckliga öppna punkter, inte en oberoende VERIFICATION eller ett beslut om produktacceptans. Inga nya bekräftade materiella produktfel inom denna kampanjs verifierade omfattning; det är inte ett bevis att fel saknas.
+
+## Auktoritet och exakt identitet
+MAIN III order https://github.com/Odourman/SLUICE-PANIC/issues/10#issuecomment-7750227895 och ursprunglig order #7715219914. I_MINT_LANE, NTSC F6 16384 byte, SHA256 `9a4815342d21be87f52f5e22ddad27494d219722eb744105c168de73a47c9dde`. Adopterad byggcommit `7e5ed500cdc02707ce32974432b17a9e5efe2867`, upstream `dbc967f484f83f2a05f2a5d2c974bac3db788eab`. Denna HEALTH-branch innehåller endast granskningsevidens; ingen produktkod, validator eller ROM har avsiktligt ändrats. MAIN ansvarar för slutligt projektbeslut, mänsklig acceptans och separat fysisk testning.
+
+## Evidens, faktisk omfattning och proveniens
+MAIN:s redan utförda fulla dubbla native-byggen och SMOKE_PASS återanvänds från återställningsarkiv SHA256 `72e3963247be26844b63d265fdc7ad74bef21d22c9cdbf0f5fbb013f1ddcaddc`. HEALTH:s egen officiella bootstrap gav SMOKE_PASS med hostadapter för Xorg dummy/TCP; adapter är inte Xvfb och ingår inte i godkända toolchainen. MAIN:s oberoende runtimearkiv SHA256 `26c1e3086b7f2c9bed08560151fd75eff42a8a7a3cb0b275c450e73f8644cee9` har i denna etapp återhämtats, CRC-kontrollerats och 879/879 manifestposter jämförts. Det innehåller tidigare exakt-ROM Stella/Gopher-testning, inte nya HEALTH-körningar. Dåtidens listingfynd LANE-BUILD-001 rättades och stängdes senare i separat closure; den gamla rapportens FAIL är inte aktuell ROM-rejection. Denna etapp fick faktisk PCM-data ur dess Stella WAV: 39,983 s, stereo 31440 Hz, RMS 3880 och peak 20851 (16-bitars PCM); detta bevisar ej mänsklig ljudkvalitet.
+
+Tidigare HEALTH-IV: 1834 listade instruktioner kontrollerade mot ROM, 189 branchmål, 11 page crossings; negativ listingmutation upptäcktes. Konservativ F6-CFG 2667 tillstånd, max fyra nästlade JSR, åtta stackbyte och SP $F7 från $FF under angivna antaganden; inte faktisk total state space. Oberoende äldre verifiering rapporterade dessutom uppmätt $F7 i sina körningar. Det är villkorat av korrekt kontrollflöde och ingen stackkorruption. Nya tester: Gopher:s faktiska F6-ROM, både injicerade och naturliga fall, tidigare nio HUD-tillstånd och fem sekventiella cache-/modefall, samt ett naturligt 2000-frame RESET/game-over/RESET-förlopp med BEST bevarat. Stella visade titel och gameplay efter FIRE. Gopher-stegens stickprov är inte universell hårdvarubevisning.
+
+## Nya prioriterade resultat
+**Ren bonus, extraliv och mättning:** Tre Gopher-fall med injicerat RAM. Vid level 4, roundN 1, liv 2 och en korrekt fisk: start 999950 ger 999999 före eller genom senare bonus; start 999450 ger 999550 efter fisk och därefter 999999 genom ren-runda +500, liv 3 och level 5. Smutsig kontroll med start 999450 ger 999550, liv 2 och level 5. BEST följer poängen. Rådata clean_bonus.jsonl och gopher_*.log. Fallen är injicerade, inte belagda som naturliga sekvenser.
+
+**Naturlig samtidighet:** source-baserad konservativ överslagsinvariant i spawn_bound.py: normal spawn sätter pos=8 och globalt spawnGap minst åtta logiktick; objekt rör sig i gemensam motionPhase med steg 1..3. I Classic (nivå 1..255) och Expert (7..255) har intilliggande nivåövergångar för varje av 256 phase-värden stegdifferens 0 eller +1. Äldre objekt når 112 inom högst 104 logiktick, förutsatt giltigt tillstånd och att ingen felkollision/reset rensar objekten (i så fall överlever paret inte). En lös maxgräns är fyra befintliga objekt plus ceil(104/8)=13 nya spawn och därmed högst tre nivåövergångar, eftersom varje nivå kräver åtta obligatoriska utfall efter eventuell första. Separationen är då minst 8-3=5 pixlar, mer än maximal ett-tick-rörelse 3. Under dessa uttryckliga invariants kan två oavgjorda rörliga objekt inte nå porttröskeln på samma tick. Detta är en villkorad matematisk härledning av källkodens giltiga tillstånd, inte en formell maskinkodsmodell eller fysisk bevisning; reset, felkollision och RAM-korruption får inte behandlas som fortlevande par. De tidigare injicerade samtidighetsfallen kvarstår som diagnostiska men visar inte en naturligt nåbar defekt. Spawnprng kan inte bedömas som rättvis enbart av cykellängd 255.
+
+**RAM och buss:** ram_ownership.tsv beskriver 55 deklarationer, initiering, session-/scratchägarskap och guard; ram_byte_matrix.tsv listar konditionella direkta instruktionsläsningar/skrivningar för samtliga 91 allokerade byte. Antagna index: objekt 0..3, HUD-rad 0..4, resetclear 0..255 och TIA-positioneringsindex 0/1/4. Tabellen inkluderar alias digit över $A8-$AD och pointer-byte men inte alla indirekta mål eller implicit stack. Kallstart nollställer RAM och sätter PRNG till $A7. NewGame bevarar avsiktligt variant, BEST och PRNG. Stale flashLane/flashColor/errorKind kräver guard; all-path read-before-write är fortfarande öppen. Analys av 76 absoluta indexerade instruktioners konservativa dummy-adresser med alla X/Y 0..255 gav inga F6-hotspotkandidater. Fyra indirekta sprite-läsningar har villkorligt $F900-$F9EF för giltig presentation och Y=0..9. Maskincykelmodell för alla tänkbara bussaccesser, korrupta pekare och fysisk hårdvara saknas.
+
+**Timing:** återanvänd kvalificerad S15, inte ny körning: synlig kernel statiskt villkorad max 74/76 cykler, äldre lokal lane 73, actual sampled maximum 74. Äldre analyser rapporterar normalfall Update 1734 cykler, HUD 1233 och tidigare villkorad OS 1843/2113 samt VB 1858/2625; dessa är modell-/rapportvärden och inte en ny oberoende mätning av varje sällsynt händelse. Den konstgjorda fyra-ankomsters modellen 3181 är inte automatiskt ett naturligt worst case. WSYNC-väntetid räknas inte som frigjord overscan. Den första Gopher-mätningen vid uppstart gav 39 linjer, följande 601 mätta 262; den korta initiala perioden beskrivs öppet och är inte fastställd som defekt. Full fysisk raster/timing är inte fastställd.
+
+**Ljud:** Gopher-fall med injicerad fisk, fel bomb och game-over uppvisade channel1 priority 1,8,9 respektive ljudtimers 8,20,96; efter 110 frames var timer/priority 0 och volym 0. TIA-registerstatus är inte ett lyssningstest. Den separata arkiverade exact-ROM-WAV:n ovan innehåller PCM. Fysisk output och användarens ljudbedömning saknas.
+
+## Fynd och risker
+- H4-01 INFORMATION / OPEN HUMAN: röd träffeffekt tidigare rapporterad som låg luminanskontrast; mänsklig bedömning krävs.
+- H4-02 DIAGNOSTIC / BOUNDED: injicerade samtidiga ankomster ger slotordningsberoende resultat. Villkorad separation ovan gör dessa fall naturligt onåbara under angivna invariants; klassificera inte som verifierat produktfel.
+- H4-03 LIMITATION: Gopher debugger STICK FIRE returnerade fel; Stella FIRE fungerade. Stöd inte controllerfullständighet på den felande debuggerfunktionen.
+- H4-04 LIMITATION: första Gopher-uppstartsmätning 39 linjer före 262-linjers förlopp; tidigare oberoende kampanj rapporterade även 39. Inget fysiskt fel bevisat.
+- Kvarstående risker: giltighetsantaganden för RAM/CFG, fysisk TIA/CRT/RetroN77 och mänsklig balans/ljud. Inga fynd motiverar på egen hand produktändring; vidare teknisk verifikation bör vara riktad till en konkret lucka eller faktiskt spelproblem.
+
+## Städning och releaseberedskap
+Ingen produktstädning utförd eller föreslagen: historiska byte kan vara data, dummy reads eller adress-/timingutfyllnad. Nya analysfiler och tillfälliga kopior är separerade. Ingen grafisk redesign, balansändring, E1F, PAL, integration, merge, tagg eller release. Det här är inte ett beslut att återöppna stängda byggfynd eller SP-VER-011. Den frysta kandidaten bör tills vidare behållas, men rekommendationen är inte fullständig bevisad hälsogaranti.
+
+## Svar till MAIN
+1. Tekniskt sund inom den faktiska begränsade evidensen: ja, med kvarstående materiella analysluckor.
+2. Nytt materiellt produktfel: inget reproducerat; full frånvaro av fel ej bevisad.
+3. Kritiska minnes/raster/timingrisker: inga bekräftade inom körd omfattning; full all-path-risk ej utesluten.
+4. Ovanliga tillstånd: injicerade samtidiga ankomster är ordningsberoende men villkorat uteslutna naturligt enligt härledningen.
+5. Reproducerbar byggväg: MAIN:s två kvalificerade native-byggen PASS, profilbundet.
+6. Tidigare resultat: giltiga inom sina ursprungliga scope; ny revision upphäver dem inte.
+7. Städning: ingen belagd produktstädning föreslås.
+8. Risken med ytterligare ogrundade ändringar kan överstiga nyttan; specifik verifierad defekt måste bedömas separat.
+9. Behåll exakt ROM tills MAIN beslutar annat.
+10. Teknisk testkandidat kan presenteras för användarens acceptans enligt tidigare MAIN-beslut, med kvarstående begränsningar; detta är inte slutlig produktacceptans.
+11. Begränsningar: RAM/all-path/timing/physical/controller/human enligt matrix och riskregister.
+12. Permanent HEALTH-avslut: inte verifierat av denna INCONCLUSIVE-leverans; MAIN avgör fortsatt omfattning.
+
+Se AUDIT_MATRIX.tsv, ram_ownership.tsv, ram_byte_matrix.tsv, spawn_bound.py/txt, dummy_scan.py/json, clean_bonus.py/jsonl, audio_state.py/jsonl, tidigare rapport och råloggar. 43 rader redovisar vad som faktiskt gjorts och vad som inte körts; PASS_WITH_LIMITATIONS är aldrig ett påstående om fullständigt bevis.
