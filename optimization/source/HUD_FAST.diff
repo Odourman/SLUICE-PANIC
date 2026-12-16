@@ -1,0 +1,121 @@
+--- a/bank2.asm
++++ b/bank2.asm
+@@ -201,33 +201,9 @@
+     tax
+     lda Times5,x
+     sta digit+5
+-    ldy #0
+-PrepRow:
+-    ldx digit
+-    lda GlyphL1,x
+-    sta h1,y
+-    ldx digit+1
+-    lda GlyphL2,x
+-    ldx digit+2
+-    ora GlyphL3,x
+-    sta h2,y
+-    ldx digit+3
+-    lda GlyphR0,x
+-    sta h3,y
+-    ldx digit+4
+-    lda GlyphR1,x
+-    ldx digit+5
+-    ora GlyphL1,x
+-    sta h4,y
+-    inc digit
+-    inc digit+1
+-    inc digit+2
+-    inc digit+3
+-    inc digit+4
+-    inc digit+5
+-    iny
+-    cpy #5
+-    bne PrepRow
++    jmp HUDRowsFast
++    ds $F0D0-*,$FF
++HUDLives:
+     ldx lives
+     lda LivesL,x
+     sta lifeL
+@@ -388,6 +364,81 @@
+     jmp ArtStore
+ E1DBlockedPtr: .byte 0,$E6,$E6,$DC,$D2,$C8,$BE,$BE
+ 
++HUDRowsFast:
++    ldx digit+0
++    lda GlyphL1+0,x
++    sta h1+0
++    lda GlyphL1+1,x
++    sta h1+1
++    lda GlyphL1+2,x
++    sta h1+2
++    lda GlyphL1+3,x
++    sta h1+3
++    lda GlyphL1+4,x
++    sta h1+4
++    lda AdvanceDigit,x
++    sta digit+0
++    ldx digit+1
++    ldy digit+2
++    lda GlyphL2+0,x
++    ora GlyphL3+0,y
++    sta h2+0
++    lda GlyphL2+1,x
++    ora GlyphL3+1,y
++    sta h2+1
++    lda GlyphL2+2,x
++    ora GlyphL3+2,y
++    sta h2+2
++    lda GlyphL2+3,x
++    ora GlyphL3+3,y
++    sta h2+3
++    lda GlyphL2+4,x
++    ora GlyphL3+4,y
++    sta h2+4
++    lda AdvanceDigit,x
++    sta digit+1
++    lda AdvanceDigit,y
++    sta digit+2
++    ldx digit+3
++    lda GlyphR0+0,x
++    sta h3+0
++    lda GlyphR0+1,x
++    sta h3+1
++    lda GlyphR0+2,x
++    sta h3+2
++    lda GlyphR0+3,x
++    sta h3+3
++    lda GlyphR0+4,x
++    sta h3+4
++    lda AdvanceDigit,x
++    sta digit+3
++    ldx digit+4
++    ldy digit+5
++    lda GlyphR1+0,x
++    ora GlyphL1+0,y
++    sta h4+0
++    lda GlyphR1+1,x
++    ora GlyphL1+1,y
++    sta h4+1
++    lda GlyphR1+2,x
++    ora GlyphL1+2,y
++    sta h4+2
++    lda GlyphR1+3,x
++    ora GlyphL1+3,y
++    sta h4+3
++    lda GlyphR1+4,x
++    ora GlyphL1+4,y
++    sta h4+4
++    lda AdvanceDigit,x
++    sta digit+4
++    lda AdvanceDigit,y
++    sta digit+5
++    ldy #5
++    sec
++    jmp HUDLives
++AdvanceDigit:
++    .byte 5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50
++
+ BankUsedEnd:
+ 
+     IF * > $FFC0
