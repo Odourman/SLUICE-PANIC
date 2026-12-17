@@ -1,0 +1,88 @@
+--- a/bank0.asm
++++ b/bank0.asm
+@@ -100,7 +100,8 @@
+ lifeR   ds 1
+ speed   ds 1
+ motionPhase ds 1
+-stepSpeed ds 1
++stepSpeed = addLo
++freeStepSpeed ds 1 ; $C7: unowned hole; cold reset still clears it
+ errorKind ds 1
+ spawnGap ds 1
+ objectPtr ds 4
+@@ -109,7 +110,8 @@
+ hudMode ds 1
+ hudLives ds 1
+ hudScore ds 3
+-audioTmp ds 1
++audioTmp = addLo
++freeAudioTmp ds 1 ; $D5: unowned hole; cold reset still clears it
+ variant ds 1
+ selectHeld ds 1
+ sessionBest ds 3
+--- a/bank1.asm
++++ b/bank1.asm
+@@ -100,7 +100,8 @@
+ lifeR   ds 1
+ speed   ds 1
+ motionPhase ds 1
+-stepSpeed ds 1
++stepSpeed = addLo
++freeStepSpeed ds 1 ; $C7: unowned hole; cold reset still clears it
+ errorKind ds 1
+ spawnGap ds 1
+ objectPtr ds 4
+@@ -109,7 +110,8 @@
+ hudMode ds 1
+ hudLives ds 1
+ hudScore ds 3
+-audioTmp ds 1
++audioTmp = addLo
++freeAudioTmp ds 1 ; $D5: unowned hole; cold reset still clears it
+ variant ds 1
+ selectHeld ds 1
+ sessionBest ds 3
+--- a/bank2.asm
++++ b/bank2.asm
+@@ -100,7 +100,8 @@
+ lifeR   ds 1
+ speed   ds 1
+ motionPhase ds 1
+-stepSpeed ds 1
++stepSpeed = addLo
++freeStepSpeed ds 1 ; $C7: unowned hole; cold reset still clears it
+ errorKind ds 1
+ spawnGap ds 1
+ objectPtr ds 4
+@@ -109,7 +110,8 @@
+ hudMode ds 1
+ hudLives ds 1
+ hudScore ds 3
+-audioTmp ds 1
++audioTmp = addLo
++freeAudioTmp ds 1 ; $D5: unowned hole; cold reset still clears it
+ variant ds 1
+ selectHeld ds 1
+ sessionBest ds 3
+--- a/bank3.asm
++++ b/bank3.asm
+@@ -100,7 +100,8 @@
+ lifeR   ds 1
+ speed   ds 1
+ motionPhase ds 1
+-stepSpeed ds 1
++stepSpeed = addLo
++freeStepSpeed ds 1 ; $C7: unowned hole; cold reset still clears it
+ errorKind ds 1
+ spawnGap ds 1
+ objectPtr ds 4
+@@ -109,7 +110,8 @@
+ hudMode ds 1
+ hudLives ds 1
+ hudScore ds 3
+-audioTmp ds 1
++audioTmp = addLo
++freeAudioTmp ds 1 ; $D5: unowned hole; cold reset still clears it
+ variant ds 1
+ selectHeld ds 1
+ sessionBest ds 3
