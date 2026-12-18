@@ -1,0 +1,70 @@
+Qualified X11 backend: /usr/bin/magick-im7.q16
+Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/script/license.php
+Features: Cipher DPC Modules OpenMP(4.5) 
+Delegates (built-in): bzlib djvu fftw fontconfig freetype heic jbig jng jp2 jpeg lcms lqr ltdl lzma openexr pangocairo png raw tiff webp wmf x xml zlib zstd
+Compiler: gcc (14.2)
+./VERSIONS.txt: OK
+./bin/dasm: OK
+./bin/gopher2600: OK
+./bin/stella: OK
+./bin/xdotool: OK
+./bootstrap.sh: OK
+./evidence/dasm.elf: OK
+./evidence/dasm.file: OK
+./evidence/dasm.ldd: OK
+./evidence/dasm.version: OK
+./evidence/gopher-source-commit.txt: OK
+./evidence/gopher.version: OK
+./evidence/gopher2600.elf: OK
+./evidence/gopher2600.file: OK
+./evidence/gopher2600.ldd: OK
+./evidence/runner-packages.tsv: OK
+./evidence/runner.txt: OK
+./evidence/smoke.log: OK
+./evidence/smoke/before.ppm: OK
+./evidence/smoke/dasm.ldd: OK
+./evidence/smoke/dasm1.log: OK
+./evidence/smoke/dasm2.log: OK
+./evidence/smoke/first.bin: OK
+./evidence/smoke/first.lst: OK
+./evidence/smoke/first.sym: OK
+./evidence/smoke/gopher-add.log: OK
+./evidence/smoke/gopher-run.log: OK
+./evidence/smoke/gopher2600.ldd: OK
+./evidence/smoke/pressed.ppm: OK
+./evidence/smoke/released.ppm: OK
+./evidence/smoke/second.bin: OK
+./evidence/smoke/smoke-rom.sha256: OK
+./evidence/smoke/stella.ldd: OK
+./evidence/smoke/stella.log: OK
+./evidence/smoke/xdotool.ldd: OK
+./evidence/stella-deb.txt: OK
+./evidence/stella.elf: OK
+./evidence/stella.file: OK
+./evidence/stella.ldd: OK
+./evidence/stella.version: OK
+./evidence/upstream-stella.sha256: OK
+./evidence/xdotool.elf: OK
+./evidence/xdotool.file: OK
+./evidence/xdotool.ldd: OK
+./lib/libxdo.so.3: OK
+./licenses/dasm.txt: OK
+./licenses/stella.txt: OK
+./licenses/xdotool.txt: OK
+./smoke.asm: OK
+./smoke.sh: OK
+/workspace/scratch/88fcbe8064c7/fish-bqi/host/kit/kit/bin/dasm: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=37d08c3438fe210e875b2cd2e189b019e0149be1, for GNU/Linux 3.2.0, stripped
+/workspace/scratch/88fcbe8064c7/fish-bqi/host/kit/kit/bin/stella: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=d6fd7fdd3ecc6c5f9ed7c5ee5a28d9ecafc22ccc, for GNU/Linux 3.2.0, stripped
+/workspace/scratch/88fcbe8064c7/fish-bqi/host/kit/kit/bin/gopher2600: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=69c59fc79fdab904eeb215005b98eccb320f2de3, for GNU/Linux 3.2.0, stripped
+/workspace/scratch/88fcbe8064c7/fish-bqi/host/kit/kit/bin/xdotool: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=e4a23968c2328f90028b0fdf7cd2760f7d4329fd, for GNU/Linux 3.2.0, stripped
+
+Complete. (0)
+
+Complete. (0)
+adding: [video] first [AUTO] frames=1800adding: [video] first [AUTO] frames=1800 [159/1800 (8.8%)]adding: [video] first [AUTO] frames=1800 [312/1800 (17.3%)]adding: [video] first [AUTO] frames=1800 [499/1800 (27.7%)]adding: [video] first [AUTO] frames=1800 [689/1800 (38.3%)]adding: [video] first [AUTO] frames=1800 [883/1800 (49.1%)]adding: [video] first [AUTO] frames=1800 [1065/1800 (59.2%)]adding: [video] first [AUTO] frames=1800 [1249/1800 (69.4%)]adding: [video] first [AUTO] frames=1800 [1437/1800 (79.8%)]adding: [video] first [AUTO] frames=1800 [1634/1800 (90.8%)][2Kadded: [video] first [AUTO] frames=1800
+[2Krunning: 000 [video] first [AUTO] frames=1800[2Krunning: 000 [video] first [AUTO] frames=1800 [189/1800 (10.5%)][2Krunning: 000 [video] first [AUTO] frames=1800 [374/1800 (20.8%)][2Krunning: 000 [video] first [AUTO] frames=1800 [566/1800 (31.4%)][2Krunning: 000 [video] first [AUTO] frames=1800 [756/1800 (42.0%)][2Krunning: 000 [video] first [AUTO] frames=1800 [949/1800 (52.7%)][2Krunning: 000 [video] first [AUTO] frames=1800 [1137/1800 (63.2%)][2Krunning: 000 [video] first [AUTO] frames=1800 [1333/1800 (74.1%)][2Krunning: 000 [video] first [AUTO] frames=1800 [1520/1800 (84.4%)][2Krunning: 000 [video] first [AUTO] frames=1800 [1715/1800 (95.3%)][2Ksucceed: 000 [video] first [AUTO] frames=1800
+regression tests: 1 success, 0 fail (elapsed 9s)
+dominant RGB: {(0, 0, 0), (194, 61, 60), (55, 61, 193)} {(61, 151, 60), (0, 0, 0), (55, 61, 193)} {(0, 0, 0), (194, 61, 60), (55, 61, 193)}
+SMOKE_PASS

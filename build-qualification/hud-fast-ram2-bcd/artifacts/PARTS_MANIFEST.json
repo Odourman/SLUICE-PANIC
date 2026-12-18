@@ -1,0 +1,74 @@
+{
+  "archive": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip",
+  "sha256": "dd23b3e762c9e3e91989b473433bf598c6fcd83d7e2bd01b157f58deae426088",
+  "bytes": 6115958,
+  "manifest_entries": 149,
+  "parts": [
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part00",
+      "bytes": 600000,
+      "sha256": "8367ec70f6c0ea7798be5cc8e2a22044ba03a51fb2f54fa23bbdb9fef2a9b8f7",
+      "blob": "bfb3582204083ee68653b137ef53d3885f05e576"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part01",
+      "bytes": 600000,
+      "sha256": "652cbc678914a8a03a44a1dbb11d18786032a9f8dad786cb449ab0375da39a27",
+      "blob": "a78b8a6e49d679db5ee074ecb064fb4261b39f3b"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part02",
+      "bytes": 600000,
+      "sha256": "6b9219a656bd2c8fb86feaaf0f4e9330b4d1afe2b905ae024a567300bcd6a17a",
+      "blob": "25159672859ccfb42e586674b0cef6e6345ae40e"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part03",
+      "bytes": 600000,
+      "sha256": "8a91ec7b22a3b580e8590ea762ace60220aedf99f56bb2ac231cecf62334ce0f",
+      "blob": "74dece7a61df3520990a88a88f71d1b287402c37"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part04",
+      "bytes": 600000,
+      "sha256": "57eed4d5da53191ab1f7641c073363872994e053748d080826b2741da0e75505",
+      "blob": "cc360a1aeb9b805f70379b118809ff87d8991a9e"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part05",
+      "bytes": 600000,
+      "sha256": "75a945530e3a0a245342752d396aec3fbdef6b597fe28f13688704e5a3820f84",
+      "blob": "4d52e409de2f8d15a9c7213c244d6d90924b03df"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part06",
+      "bytes": 600000,
+      "sha256": "56cdb7a120bb9a9f73453f2bd7ac04ccc1201dce4eeec01a88a5baf1115e5d6a",
+      "blob": "ea0713dc1ad7a6b47163d23221f5b47761467752"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part07",
+      "bytes": 600000,
+      "sha256": "f6b7390163528b5afbd6e9e63f004caa0e73ebbdd87211bdc00231d905f2fb54",
+      "blob": "6b5353cafb10507f37ae152669048dab52dd9b46"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part08",
+      "bytes": 600000,
+      "sha256": "35db3ba7b30740bcab9a636ff9c99de447b21f536635d2d9d86a0da801ef40f9",
+      "blob": "4c9fc44720498a7f6d7d819d4e10ca957290dc4a"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part09",
+      "bytes": 600000,
+      "sha256": "586ea982ce3a5b2450b051a07a8906d9cf3b95ebfa17e9220c8178d051a51cfd",
+      "blob": "90d6ae8364aa551ff46b5d2b7491cebe1cd3e446"
+    },
+    {
+      "name": "FISH_SLUICE_BUILD_QUALIFICATION_I_COMPLETE.zip.part10",
+      "bytes": 115958,
+      "sha256": "01218b89ba735583141e283f0d831b94d5d80e4908bef42b88c43e0e15dbf536",
+      "blob": "893fd85ad1e8878cb419c06efacc98334af17b84"
+    }
+  ]
+}

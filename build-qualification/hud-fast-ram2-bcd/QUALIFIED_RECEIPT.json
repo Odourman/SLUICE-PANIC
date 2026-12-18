@@ -1,0 +1,77 @@
+{
+  "adopted": "7e5ed500cdc02707ce32974432b17a9e5efe2867",
+  "authority": 7780675656,
+  "bank_sha256": [
+    "3434e1c77ff95c88288a0b6545e858452691ea75d8c48e31953aa1807d98f4c3",
+    "1fa126407ec71491c6dc41c1636351aa97101f0817da79f0d28abe139b869a53",
+    "63dbe46c731af43cd701cd37edfc76d0d0e3a3553919ea51eaae97ad0add63e4",
+    "6af5badcc9beb5286a3a279c72dc62a830879cdb93ac77c112cc9b9464d88fd7"
+  ],
+  "bytes": 16384,
+  "experiment": "4c2868dba1e73cd576584b1e96d0bad0837a49f9",
+  "format": "NTSC F6",
+  "lane_manifest": "05a5216ca524cfeb70c256465e5cf6b9f38cbfb28c3811581b4cad522a5efc6e",
+  "lane_receipt": "3acb4ca764b6ea6e0ca06374c071d77a22a2b84f3140124d05ae23506bf964ea",
+  "normalized_listing_sha256": [
+    "e7dfee2b45e25f4ed62fc253a0af77c79df3ae539bd2bad573f59fd79d102d38",
+    "a5303738f9e6dec17a7612af130f128907b6252dc6102f974ecb6190f66a150c",
+    "438ce098416b551d49b5e777efd857e7fa804b9679ab1161fee9dc7de7d526ca",
+    "50d82127ba1b3932b1fec9e99faeee573026bc5f8b15d09699de2dbd3eb69663"
+  ],
+  "patch_blobs": {
+    "BCD_FAST.diff": "1ef5bc739e581c3a241155d5f7a43a1deaaf31c6",
+    "HUD_FAST.diff": "7656de0288006933004158708b3544508b137d41",
+    "RAM2.diff": "e420a6d543a9390459412b28797737f5b274fd46"
+  },
+  "processes_sha256": "01a22b0ab57288599054184b30c7422b5544aa3ccfe4d30074eb70e578a3205d",
+  "profile": "local-3135",
+  "rom_sha256": "3e2975caca2072e95bf54273e43fc25ccfc3def402e64e6a417090bd7d83ce0c",
+  "schema": "fish-sluice.hud-fast-ram2-bcd.native.v1",
+  "tools_sha256": "a0685d0a1e2c9b9d530de12dc907a8ad1e941ed74cb1de1836ece21eefc3695b",
+  "transforms": {
+    "a": [
+      {
+        "bank0.asm": "ba79aeebbbafaf192e605cb7e5cdb4083230d61aa6bbede2b8be1be4b6677f61",
+        "bank1.asm": "16adb1f13a73fc1469039e474191ee04c33aea1c36bdd4bb45eeca2a6c062b4f",
+        "bank2.asm": "94aecfd7ef2be92fc38616c58d4e2444d0575e1011d7ba55fd084120c225841c",
+        "bank3.asm": "92143abb111105041a3afbfa765bb00588bf2a1af68d1e4d6b7ea0818b65f8a0"
+      },
+      {
+        "bank0.asm": "b2b3d94c697fd82b5bc480c630d380cef556cf3eab8bb2a99bab7b3fdb7374e5",
+        "bank1.asm": "7d88c2da0eeb9c144e35b1c85fc96ba24ef10e705093d177fe189e4a361bb011",
+        "bank2.asm": "22aae3ad0111ea377d697da927d6568410eb0b10e1db81e01e8b523fa95ccc97",
+        "bank3.asm": "c6df4fbb82034817efd0438895f4d0c34d4af313b547b45f936a187ec37eecdf"
+      },
+      {
+        "bank0.asm": "b2b3d94c697fd82b5bc480c630d380cef556cf3eab8bb2a99bab7b3fdb7374e5",
+        "bank1.asm": "7d88c2da0eeb9c144e35b1c85fc96ba24ef10e705093d177fe189e4a361bb011",
+        "bank2.asm": "0c5ab06ae05d58a10cf8bb4c54831bf3f3dad530e8dd1cb5d9fe3e089ed587d3",
+        "bank3.asm": "c6df4fbb82034817efd0438895f4d0c34d4af313b547b45f936a187ec37eecdf"
+      }
+    ],
+    "b": [
+      {
+        "bank0.asm": "ba79aeebbbafaf192e605cb7e5cdb4083230d61aa6bbede2b8be1be4b6677f61",
+        "bank1.asm": "16adb1f13a73fc1469039e474191ee04c33aea1c36bdd4bb45eeca2a6c062b4f",
+        "bank2.asm": "94aecfd7ef2be92fc38616c58d4e2444d0575e1011d7ba55fd084120c225841c",
+        "bank3.asm": "92143abb111105041a3afbfa765bb00588bf2a1af68d1e4d6b7ea0818b65f8a0"
+      },
+      {
+        "bank0.asm": "b2b3d94c697fd82b5bc480c630d380cef556cf3eab8bb2a99bab7b3fdb7374e5",
+        "bank1.asm": "7d88c2da0eeb9c144e35b1c85fc96ba24ef10e705093d177fe189e4a361bb011",
+        "bank2.asm": "22aae3ad0111ea377d697da927d6568410eb0b10e1db81e01e8b523fa95ccc97",
+        "bank3.asm": "c6df4fbb82034817efd0438895f4d0c34d4af313b547b45f936a187ec37eecdf"
+      },
+      {
+        "bank0.asm": "b2b3d94c697fd82b5bc480c630d380cef556cf3eab8bb2a99bab7b3fdb7374e5",
+        "bank1.asm": "7d88c2da0eeb9c144e35b1c85fc96ba24ef10e705093d177fe189e4a361bb011",
+        "bank2.asm": "0c5ab06ae05d58a10cf8bb4c54831bf3f3dad530e8dd1cb5d9fe3e089ed587d3",
+        "bank3.asm": "c6df4fbb82034817efd0438895f4d0c34d4af313b547b45f936a187ec37eecdf"
+      }
+    ]
+  },
+  "upstream_manifest": "087e40d10a6699ec16375029d3b945c416eed5e9216aaa5bc68ba052eace364b",
+  "upstream_receipt": "2e7d403a914435192c960874fd9ad0ea0861284cdf6e330dbf80301dca18cfc1",
+  "variant": "HUD_FAST_RAM2_BCD",
+  "wrapper_sha256": "07a6d81350696dde15ae0e41efbf837f1bf2b092e2ddfb78a4d6b5c0fd0d74bd"
+}

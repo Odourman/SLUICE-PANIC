@@ -1,0 +1,296 @@
+{
+  "counts": {
+    "live-build": 3,
+    "positive": 3,
+    "provenance": 2,
+    "rebound": 25,
+    "strict": 1,
+    "transport": 1
+  },
+  "details": [
+    {
+      "actual": "HUD_FAST_RAM2_BCD_NATIVE_GATE_PASS",
+      "expected": "HUD_FAST_RAM2_BCD_NATIVE_GATE_PASS",
+      "id": "positive-a",
+      "mode": "positive",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "actual": "HUD_FAST_RAM2_BCD_NATIVE_GATE_PASS",
+      "expected": "HUD_FAST_RAM2_BCD_NATIVE_GATE_PASS",
+      "id": "positive-b",
+      "mode": "positive",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "actual": "REJECTED: patch identity HUD_FAST.diff",
+      "expected": "patch identity",
+      "id": "patch-frozen-id",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: patch identity RAM2.diff",
+      "expected": "patch identity",
+      "id": "patch-sequence-ram2",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: source transform",
+      "expected": "source transform",
+      "id": "candidate-source",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: candidate ROM",
+      "expected": "candidate ROM",
+      "id": "wrong-variant",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: candidate ROM",
+      "expected": "candidate ROM",
+      "id": "changed-rom",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: frozen native output",
+      "expected": "frozen native output",
+      "id": "wrong-bank-bytes",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: frozen native output",
+      "expected": "frozen native output",
+      "id": "bank-order",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: frozen native output",
+      "expected": "frozen native output",
+      "id": "changed-symbol",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: [Errno 2] No such file or directory: '/workspace/scratch/88fcbe8064c7/fish-bqi/evidence/hud-bq-negative-krq1ex_w/missing-symbol/a/bank0.sym'",
+      "expected": "No such file or directory",
+      "id": "missing-symbol",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: [Errno 2] No such file or directory: '/workspace/scratch/88fcbe8064c7/fish-bqi/evidence/hud-bq-negative-krq1ex_w/missing-listing/a/bank0.lst'",
+      "expected": "No such file or directory",
+      "id": "missing-listing",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: listing first line",
+      "expected": "listing first line",
+      "id": "empty-listing",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: listing source header",
+      "expected": "listing source header",
+      "id": "foreign-listing",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: frozen native output",
+      "expected": "frozen native output",
+      "id": "modified-listing-body",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: listing source header",
+      "expected": "listing source header",
+      "id": "wrong-listing-bank-header",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: listing source header",
+      "expected": "listing source header",
+      "id": "wrong-listing-origin-header",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: extra listing header",
+      "expected": "extra listing header",
+      "id": "extra-listing-file-header",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: qualified tool profile",
+      "expected": "qualified tool profile",
+      "id": "wrong-tool-rebound",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: unqualified tool binary",
+      "expected": "unqualified tool binary",
+      "id": "wrong-tool-binary",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: qualified tool profile",
+      "expected": "qualified tool profile",
+      "id": "wrong-profile",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: process records",
+      "expected": "process records",
+      "id": "wrong-argv",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: process records",
+      "expected": "process records",
+      "id": "wrong-cwd",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: native transcript",
+      "expected": "native transcript",
+      "id": "faked-log",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: [Errno 2] No such file or directory: '/workspace/scratch/88fcbe8064c7/fish-bqi/evidence/hud-bq-negative-krq1ex_w/incomplete-pair/b/bank0.asm'",
+      "expected": "No such file or directory",
+      "id": "incomplete-pair",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: inventory",
+      "expected": "inventory",
+      "id": "unexpected-extra-artifact",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: receipt",
+      "expected": "receipt",
+      "id": "wrong-scope-variant-receipt",
+      "mode": "rebound",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: duplicate JSON key",
+      "expected": "duplicate JSON key",
+      "id": "duplicate-manifest-key",
+      "mode": "strict",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: nonregular item",
+      "expected": "nonregular item",
+      "id": "link-instead-of-artifact",
+      "mode": "transport",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: manifest mismatch",
+      "expected": "REJECTED:",
+      "id": "wrong-pinned-upstream",
+      "mode": "provenance",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: source exact transform",
+      "expected": "REJECTED:",
+      "id": "wrong-pinned-lane",
+      "mode": "provenance",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: qualified Python version",
+      "expected": "qualified Python version",
+      "id": "wrong-live-python",
+      "mode": "live-build",
+      "no_publication": true,
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: wrong DASM binary",
+      "expected": "wrong DASM binary",
+      "id": "wrong-live-dasm",
+      "mode": "live-build",
+      "no_publication": true,
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "REJECTED: existing/stale output",
+      "expected": "existing/stale output",
+      "id": "no-overwrite",
+      "mode": "live-build",
+      "passed": true,
+      "returncode": 1
+    },
+    {
+      "actual": "HUD_FAST_RAM2_BCD_NATIVE_GATE_PASS",
+      "expected": "HUD_FAST_RAM2_BCD_NATIVE_GATE_PASS",
+      "id": "positive-original-remains",
+      "mode": "positive",
+      "passed": true,
+      "returncode": 0
+    }
+  ],
+  "passed": 35,
+  "total": 35
+}
